@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOURDOMAIN.ca/</loc><lastmod>2026-11-26</lastmod><priority>1.0</priority></url>
-  <url><loc>https://YOURDOMAIN.ca/blog/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://YOURDOMAIN.ca/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
+  <url><loc>https://YOURDOMAIN.ca/blog/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://YOURDOMAIN.ca/blog/hamilton-or-niagara-how-to-decide-where-to-buy.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://YOURDOMAIN.ca/blog/what-a-home-evaluation-is-and-how-its-done.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://YOURDOMAIN.ca/blog/selling-in-markham-and-buying-in-niagara-how-to-time-two-moves.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://YOURDOMAIN.ca/blog/buying-your-first-home-in-ontario.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://YOURDOMAIN.ca/blog/how-to-price-your-home-to-sell.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://YOURDOMAIN.ca/blog/running-the-numbers-on-a-rental-property.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>

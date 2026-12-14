@@ -43,8 +43,8 @@ article.post li{margin-bottom:8px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .card{background:var(--paper);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .18s}
 .card:hover{transform:translateY(-3px)}
-.card .ci{aspect-ratio:16/10;background:var(--navy)}
-.card .ci img{width:100%;height:100%;object-fit:cover}
+.card .ci{aspect-ratio:16/10;background:var(--navy);position:relative;overflow:hidden}
+.card .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .cb{padding:24px}
 .card h2{font-size:22px;margin:10px 0 10px}
 .card p{font-size:15px;color:var(--muted)}
