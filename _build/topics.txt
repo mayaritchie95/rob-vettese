@@ -1,0 +1,19 @@
+# One topic per line, in the order they'll be published: Category | Topic
+# Categories: Buying, Selling, Investing, Relocating, Market Insights
+# Topics already published are skipped automatically. Add new lines any time.
+Buying | Hamilton or Niagara: How to Decide Where to Buy
+Selling | What a Home Evaluation Is and How It's Done
+Relocating | Selling in Markham and Buying in Niagara: How to Time Two Moves
+Buying | Bridge Financing Explained for Move-Up Buyers
+Investing | Duplex or Single-Family Rental: Which Fits Your Goals?
+Market Insights | Understanding Your MPAC Property Assessment
+Selling | Pre-Listing Home Inspections: Are They Worth It?
+Buying | How Multiple-Offer Situations Work in Ontario
+Investing | A Landlord's First-Year Checklist for Ontario Rentals
+Buying | Buying a Condo: What to Look For in the Status Certificate
+Relocating | Commuting From Niagara to Hamilton, Burlington and the GTA
+Buying | Buying in Burlington: What First-Time Buyers Should Know
+Selling | Should You Renovate Before You Sell?
+Investing | How to Evaluate a Fixer-Upper Before You Buy
+Market Insights | What Rising or Falling Interest Rates Mean for Buyers and Sellers
+Selling | Selling a Tenanted Property in Ontario: What to Know

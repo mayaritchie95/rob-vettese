@@ -1,0 +1,4 @@
+_build
+.github
+blog/posts.json
+README-blog.md

@@ -133,8 +133,10 @@
    ],
    "sameAs": [
     "https://www.instagram.com/robvettese/",
-    "https://www.realtor.ca/agent/2094752/rob-vettese-261-martindale-rd-unit-14c-st-catharines-ontario-l2w1a2"
-   ]
+    "https://www.realtor.ca/agent/2094752/rob-vettese-261-martindale-rd-unit-14c-st-catharines-ontario-l2w1a2",
+    "https://maps.app.goo.gl/k2gL56pMi4iX2fJy5"
+   ],
+   "hasMap": "https://maps.app.goo.gl/k2gL56pMi4iX2fJy5"
   },
   {
    "@type": "Person",
@@ -535,7 +537,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 .fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--brass);box-shadow:0 0 0 4px rgba(176,141,87,.14)}
 .form .btn{margin-top:22px}
 .direct{margin-top:clamp(96px,11vw,150px)}
-.direct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:40px;border-top:1px solid var(--line)}
+.direct-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:40px;border-top:1px solid var(--line)}
 .dc{background:var(--paper);border-radius:var(--r);padding:40px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .35s var(--ease)}
 .dc:hover{transform:translateY(-4px)}
 .dc i{width:52px;height:52px;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--navy);margin-bottom:22px}
@@ -794,6 +796,13 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 .go-link:hover svg{transform:translateX(3px)}
 @media (max-width:860px){.regions{grid-template-columns:1fr}.region:first-child{flex-direction:column}.region:first-child .region-img{flex:none;aspect-ratio:16/9;min-height:0}.region:first-child .region-body{padding:28px 26px}}
 
+#taxcalc .fi select{background-color:var(--cream)}
+#taxcalc{margin-top:20px}
+.gbtn{margin-top:28px;height:46px;font-size:14px}
+.gbtn svg{width:16px;height:16px}
+.dc i svg{width:20px;height:20px}
+@media (max-width:1180px){.direct-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.direct-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1087,6 +1096,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
         <button class="r-item" type="button" data-interest="Home evaluation"><span class="r-thumb"><svg><use href="#i-val"/></svg></span><span><h3>What's My Home Worth?</h3><p>A realistic price range based on recent sales near you.</p></span><span class="circle"><svg><use href="#i-arrow"/></svg></span></button>
         <button class="r-item" type="button" data-interest="Neighbourhood sold prices"><span class="r-thumb"><svg><use href="#i-sold"/></svg></span><span><h3>What Did My Neighbour Sell For?</h3><p>Curious about a recent sale on your street? I can pull the sold data.</p></span><span class="circle"><svg><use href="#i-arrow"/></svg></span></button>
         <a class="r-item" href="#calculator"><span class="r-thumb"><svg><use href="#i-calc"/></svg></span><span><h3>Mortgage Calculator</h3><p>Estimate your monthly payment before you start your search.</p></span><span class="circle"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="r-item" href="#taxcalc"><span class="r-thumb"><svg><use href="#i-home"/></svg></span><span><h3>Property Tax Calculator</h3><p>Estimate annual property taxes in Niagara, Hamilton, Burlington or Markham.</p></span><span class="circle"><svg><use href="#i-arrow"/></svg></span></a>
         <button class="r-item" type="button" data-interest="Investing"><span class="r-thumb"><svg><use href="#i-chart"/></svg></span><span><h3>Investment Property Review</h3><p>Thinking about a rental? Let's run the numbers together.</p></span><span class="circle"><svg><use href="#i-arrow"/></svg></span></button>
       </div>
       <div class="alert-card img shade rv-up" data-slot="alerts" data-label="Stock image · Lifestyle / interior"><img src="assets/photos/alerts.jpg" alt="Bright, cozy living space with armchair and coffee" loading="lazy" decoding="async">
@@ -1125,6 +1135,33 @@ section[id],#calculator,#top{scroll-margin-top:90px}
         <p class="cnote">Estimate only, using Canadian semi-annual compounding. Doesn't include mortgage default insurance (required with less than 20% down), property taxes, condo fees or closing costs. Talk to a lender or mortgage broker for exact numbers.</p>
       </div>
     </div>
+    <div class="calc rv-up" id="taxcalc">
+      <div class="calc-in">
+        <span class="eyebrow">Property Tax Calculator</span>
+        <h3>Estimate Your Annual Property Taxes</h3>
+        <p>Choose a municipality and enter your MPAC assessed value. That's the value on your assessment notice, not your home's market price.</p>
+        <div class="rg"><div class="rg-top"><label for="t-mun">Municipality</label></div>
+          <div class="fi"><select id="t-mun">
+            <option value="1.842187" data-src="City of St. Catharines, 2026 urban residential rate">St. Catharines (urban)</option>
+            <option value="1.557234" data-src="City of Hamilton By-law 26-064, former City of Hamilton, urban with full-time fire">Hamilton (former city, urban)</option>
+            <option value="1.01529" data-src="City of Burlington 2026 Approved Budget, urban residential (City + Halton + Education)">Burlington (urban)</option>
+            <option value="0.722889" data-src="City of Markham, 2026 residential rate (City + York Region + Education)">Markham</option>
+            <option value="" data-src="Enter the total residential rate from your municipality's website or tax bill">Other: enter your own rate</option>
+          </select></div></div>
+        <div class="rg"><div class="rg-top"><label for="t-val">MPAC assessed value</label><span class="money-in"><span>$</span><input type="text" id="t-val" inputmode="numeric" autocomplete="off" value="400,000" aria-label="Assessed value in dollars"></span></div></div>
+        <div class="rg" style="margin-bottom:0"><div class="rg-top"><label for="t-rate">Total residential tax rate</label><span class="money-in"><input type="text" id="t-rate" inputmode="decimal" autocomplete="off" value="1.842187" aria-label="Tax rate in percent" style="width:8ch"><span>%</span></span></div></div>
+      </div>
+      <div class="calc-out on-dark">
+        <span class="eyebrow">Estimated property tax</span>
+        <div class="big" id="t-year">$0</div>
+        <div class="per">per year</div>
+        <div class="crow">
+          <div><span>Per month</span><b id="t-month"></b></div>
+          <div><span>Rate used</span><b id="t-ruse"></b></div>
+        </div>
+        <p class="cnote"><span id="t-src"></span>. Estimate only. Rates change every year and can vary by area within a municipality. Your actual bill may also include local charges, and Ontario assessments may differ from today's market value. Check your municipality's website or tax bill for exact figures.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1140,6 +1177,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
         <button class="circle" type="button" id="rvNext" aria-label="Next review"><svg><use href="#i-right"/></svg></button>
         <span class="rv-count" aria-live="polite"><b id="rvNum">01</b> / <span id="rvTot">06</span></span>
       </div>
+      <a class="btn line-light gbtn" href="https://maps.app.goo.gl/k2gL56pMi4iX2fJy5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9L6.4 14zM12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.7 9.4 5.9 12 5.9z"/></svg>See Rob's Google reviews</a>
     </div>
     <div class="rv-main" id="rvMain"></div>
   </div>
@@ -1179,7 +1217,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
         <h3>RE/MAX Niagara Realty Ltd., Brokerage</h3>
         <p>Meet in person at the office, at your home, or wherever is easiest for you.</p>
         <div class="ct-lines">
-          <div><svg><use href="#i-pin"/></svg>261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2</div>
+          <a href="https://maps.app.goo.gl/k2gL56pMi4iX2fJy5" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2</a>
           <a href="tel:+14165400175"><svg><use href="#i-phone"/></svg>+1 (416) 540-0175</a>
           <a href="mailto:Robv@remaxniagara.ca"><svg><use href="#i-mail"/></svg>Robv@remaxniagara.ca</a>
         </div>
@@ -1212,6 +1250,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
       <div class="direct-grid">
         <a class="dc rv-up" href="tel:+14165400175"><i><svg><use href="#i-phone"/></svg></i><h3>Call or Text</h3><p>The quickest way to reach me.</p><span>+1 (416) 540-0175<svg><use href="#i-right"/></svg></span></a>
         <a class="dc rv-up" href="mailto:Robv@remaxniagara.ca"><i><svg><use href="#i-mail"/></svg></i><h3>Email</h3><p>For detailed questions or documents.</p><span>Robv@remaxniagara.ca<svg><use href="#i-right"/></svg></span></a>
+        <a class="dc rv-up" href="https://maps.app.goo.gl/k2gL56pMi4iX2fJy5" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9L6.4 14zM12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.7 9.4 5.9 12 5.9z"/></svg></i><h3>Google</h3><p>Find the office on Google Maps, read reviews or leave one.</p><span>Rob on Google<svg><use href="#i-right"/></svg></span></a>
         <a class="dc rv-up" href="https://www.instagram.com/robvettese/" target="_blank" rel="noopener"><i><svg><use href="#i-ig"/></svg></i><h3>Instagram</h3><p>Follow along or send a direct message.</p><span>@robvettese<svg><use href="#i-right"/></svg></span></a>
       </div>
     </div>
@@ -1263,7 +1302,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
         </div>
         <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#listings">Properties</a></li><li><a href="#reviews">Reviews</a></li><li><a href="blog/">Blog</a></li><li><a href="#faq">FAQs</a></li><li><a href="#contact">Contact</a></li></ul></div>
         <div><h4>Areas I Serve</h4><ul><li><a href="#areas">Niagara Region</a></li><li><a href="#areas">Hamilton</a></li><li><a href="#areas">Burlington</a></li><li><a href="#areas">GTA &amp; Markham</a></li></ul></div>
-        <div><h4>Contact</h4><ul><li><a href="tel:+14165400175">+1 (416) 540-0175</a></li><li><a href="mailto:Robv@remaxniagara.ca">Robv@remaxniagara.ca</a></li><li>RE/MAX Niagara Realty Ltd., Brokerage<br>261 Martindale Rd., Unit 14C<br>St. Catharines, ON L2W 1A2</li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="tel:+14165400175">+1 (416) 540-0175</a></li><li><a href="mailto:Robv@remaxniagara.ca">Robv@remaxniagara.ca</a></li><li><a href="https://maps.app.goo.gl/k2gL56pMi4iX2fJy5" target="_blank" rel="noopener">Google reviews &amp; directions</a></li><li>RE/MAX Niagara Realty Ltd., Brokerage<br>261 Martindale Rd., Unit 14C<br>St. Catharines, ON L2W 1A2</li></ul></div>
       </div>
       <div class="f-legal">
         <p>© <span id="yr">2026</span> Rob Vettese, Real Estate Agent, RE/MAX Niagara Realty Ltd., Brokerage, 261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2. Each office independently owned and operated. Not intended to solicit buyers or sellers currently under contract. The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA.</p>
@@ -1394,6 +1433,14 @@ section[id],#calculator,#top{scroll-margin-top:90px}
   $('amort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;years=+b.dataset.y;$('amort').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});moveInd($('amort'));calc()});
   calc();
 
+  // Property tax calculator
+  (function(){var mun=$('t-mun'),val=$('t-val'),rate=$('t-rate');
+    function num(x){return parseFloat(String(x).replace(/[^0-9.]/g,''))||0}
+    function run(){var v=num(val.value),r=num(rate.value);var y=v*r/100;$('t-year').textContent=money(y);$('t-month').textContent=money(y/12);$('t-ruse').textContent=r?r.toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+'%':'—';$('t-src').textContent='Source: '+mun.selectedOptions[0].dataset.src}
+    mun.addEventListener('change',function(){if(mun.value){rate.value=mun.value}else{rate.value='';rate.focus()}run()});
+    val.addEventListener('input',run);rate.addEventListener('input',function(){run()});
+    val.addEventListener('blur',function(){var v=num(val.value);val.value=v?Math.round(v).toLocaleString('en-CA'):''});
+    run()})();
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   // Reveal on scroll
