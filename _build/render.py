@@ -46,6 +46,8 @@ article.post li{margin-bottom:8px}
 .card .ci{aspect-ratio:16/10;background:var(--navy);position:relative;overflow:hidden}
 .card .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .cb{padding:24px}
+.cmeta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cmeta time{font-size:13px;color:var(--muted)}
 .card h2{font-size:22px;margin:10px 0 10px}
 .card p{font-size:15px;color:var(--muted)}
 .bhead{padding:64px 0 48px;max-width:720px}
@@ -119,7 +121,7 @@ def words(b): return len(re.sub('<[^>]+>',' ',b).split())
 
 author={"@type":"Person","name":"Rob Vettese","jobTitle":"Real Estate Agent","worksFor":{"@type":"RealEstateAgent","name":BROK}}
 def card(p,depth=''):
-    return f'''<a class="card" href="{depth}{p['slug']}.html"><div class="ci"><img src="../assets/photos/{p['img']}" alt="{p['imgalt']}" loading="lazy" decoding="async"></div><div class="cb"><span class="eyebrow">{p['cat']}</span><h2>{p['title']}</h2><p>{p['desc']}</p></div></a>'''
+    return f'''<a class="card" href="{depth}{p['slug']}.html"><div class="ci"><img src="../assets/photos/{p['img']}" alt="{p['imgalt']}" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">{p['cat']}</span><time datetime="{p['date']}">{fmt_date(p['date'])}</time></div><h2>{p['title']}</h2><p>{p['desc']}</p></div></a>'''
 
 for p in POSTS:
     canon=f"{DOMAIN}/blog/{p['slug']}.html"
@@ -129,7 +131,7 @@ for p in POSTS:
 <article class="post">
   <span class="eyebrow">{p['cat']}</span>
   <h1>{p['title']}</h1>
-  <p class="meta">By Rob Vettese · {fmt_date(p['date'])} · {mins} min read</p>
+  <p class="meta">By Rob Vettese · <time datetime="{p['date']}">{fmt_date(p['date'])}</time> · {mins} min read</p>
   <div class="post-hero"><img src="../assets/photos/{p['img']}" alt="{p['imgalt']}" fetchpriority="high"></div>
   {p['body']}
   <div class="cta"><div><h2>Have Questions? Let's Talk.</h2><p>Call, text or send me a message. I'll get back to you personally.</p></div><a class="btn" href="../index.html#contact">Book a Consultation</a></div>
