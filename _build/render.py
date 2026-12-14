@@ -19,7 +19,7 @@ a{color:var(--navy)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .top{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top .wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.top img{height:36px;width:auto}
+.top img{height:42px;width:auto}
 .top nav{display:flex;align-items:center;gap:26px;font-size:15px}
 .top nav a{text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:var(--pill);background:var(--navy);color:var(--cream)!important;text-decoration:none;font-size:15px;font-weight:500;border:1px solid var(--navy);white-space:nowrap}
@@ -97,7 +97,7 @@ def shell(title,desc,canon,body,schema,depth='../'):
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol></defs></svg>
 <header class="top"><div class="wrap">
-  <a href="{depth}index.html" aria-label="Rob Vettese — home"><img src="{depth}assets/logo-horizontal-navy.png" alt="Rob Vettese" width="1662" height="444"></a>
+  <a href="{depth}index.html" aria-label="Rob Vettese — home"><img src="{depth}assets/logo-horizontal-navy.png" alt="Rob Vettese" width="1247" height="325"></a>
   <nav aria-label="Main"><a href="{depth}index.html#about" class="hide-m">About</a><a href="{depth}index.html#listings" class="hide-m">Properties</a><a href="{depth}blog/">Blog</a><a href="{depth}index.html#contact" class="btn">Book a Consultation</a></nav>
 </div></header>
 <main>
