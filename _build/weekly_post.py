@@ -126,7 +126,7 @@ def main():
         if (datetime.date.fromisoformat(TODAY) - latest).days < 5:
             print(f'Latest post is from {latest}; skipping this week.')
             return
-    if any(p['date'] == TODAY for p in posts):
+    if os.environ.get('FORCE') != '1' and any(p['date'] == TODAY for p in posts):
         print(f'A post is already dated {TODAY}; nothing to do.')
         return
     cat, topic = next_topic(posts)
