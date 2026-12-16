@@ -803,6 +803,21 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 .dc i svg{width:20px;height:20px}
 @media (max-width:1180px){.direct-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.direct-grid{grid-template-columns:1fr}}
+
+/* Latest from the blog (rendered by _build/render.py) */
+.hp-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hp-post{background:var(--paper);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .18s}
+.hp-post:hover{transform:translateY(-3px)}
+.hp-post .ci{aspect-ratio:16/10;background:var(--navy);position:relative;overflow:hidden}
+.hp-post .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hp-post .cb{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hp-post .cmeta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hp-post time{font-size:13px;color:var(--muted)}
+.hp-post h3{font-size:21px;line-height:1.25}
+.hp-post p{font-size:15px;color:var(--muted)}
+.hp-more{margin-top:36px;text-align:center}
+@media (max-width:980px){.hp-posts{grid-template-columns:1fr 1fr}.hp-posts>a:nth-child(3){display:none}}
+@media (max-width:640px){.hp-posts{grid-template-columns:1fr}.hp-posts>a:nth-child(3){display:flex}}
 </style>
 </head>
 <body>
@@ -1017,7 +1032,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
       <div class="g"><b>03</b><h3>Search &amp; Tour</h3><p>I'll send you homes that fit, book showings, and give you my honest take on each one.</p></div>
       <div class="g"><b>04</b><h3>Offer &amp; Negotiate</h3><p>We review comparable sales together, decide on price and conditions, and I negotiate for you.</p></div>
       <div class="g"><b>05</b><h3>Conditions to Closing</h3><p>Inspection, financing and paperwork. I keep everything on track and keep you informed until you get the keys.</p></div>
-          <div class="g g-dl"><b>Free guide</b><h3>The Buyer's Guide</h3><p>Everything in these steps, in more detail: costs to budget for, what to ask at showings, and how offers work.</p><a href="#contact" data-interest="Buyer's Guide" class="btn sm">Request a copy<svg><use href="#i-arrow"/></svg></a><small class="soon">Download coming soon</small></div>
+          <div class="g g-dl"><b>Free guide</b><h3>The Buyer's Guide</h3><p>Everything in these steps, in more detail: costs to budget for, what to ask at showings, and how offers work.</p><a href="assets/guides/rob-vettese-buyers-guide.pdf?v=20261216" download class="btn sm">Download the PDF<svg><use href="#i-arrow"/></svg></a><small class="soon">20 pages · prints as a booklet</small></div>
     </div>
     <div class="guide" id="g-sell">
       <div class="g"><b>01</b><h3>Pricing Consultation</h3><p>I'll walk you through recent nearby sales and give you a realistic price range for today's market.</p></div>
@@ -1025,7 +1040,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
       <div class="g"><b>03</b><h3>List &amp; Show</h3><p>Your home goes on MLS®, and I manage showings and share feedback with you along the way.</p></div>
       <div class="g"><b>04</b><h3>Review Offers</h3><p>We go over every offer together, terms as well as price, and I negotiate to protect your interests.</p></div>
       <div class="g"><b>05</b><h3>Sold to Closed</h3><p>I handle the details through conditions and closing and keep you updated at every step.</p></div>
-      <div class="g g-dl"><b>Free guide</b><h3>The Seller's Guide</h3><p>How pricing works, what to fix before listing, how to prepare for showings, and what happens after you accept an offer.</p><a href="#contact" data-interest="Seller's Guide" class="btn sm">Request a copy<svg><use href="#i-arrow"/></svg></a><small class="soon">Download coming soon</small></div>
+      <div class="g g-dl"><b>Free guide</b><h3>The Seller's Guide</h3><p>How pricing works, what to fix before listing, how to prepare for showings, and what happens after you accept an offer.</p><a href="assets/guides/rob-vettese-sellers-guide.pdf?v=20261216" download class="btn sm">Download the PDF<svg><use href="#i-arrow"/></svg></a><small class="soon">16 pages · prints as a booklet</small></div>
     </div>
     </div>
     <div class="band-foot rv-up">
@@ -1274,6 +1289,20 @@ section[id],#calculator,#top{scroll-margin-top:90px}
       <article class="region rv-up"><div class="region-body"><span class="num">03</span><h3>Burlington</h3><p>Helping buyers and sellers in Burlington, including those moving between Halton and Niagara.</p><a href="#contact" class="go-link">Ask about Burlington<svg><use href="#i-arrow"/></svg></a></div></article>
       <article class="region rv-up"><div class="region-body"><span class="num">04</span><h3>GTA &amp; Markham</h3><p>Markham is where I grew up. I work with clients across the GTA, and with families moving between the GTA and Niagara.</p><a href="#contact" class="go-link">Ask about the GTA<svg><use href="#i-arrow"/></svg></a></div></article>
     </div>
+  </div>
+</section>
+
+<!-- LATEST FROM THE BLOG -->
+<section class="section pt0" id="blog">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">From the Blog</span><h2>Latest Real Estate Insights</h2></div>
+      <p class="lead">Practical advice on buying, selling and investing in Niagara, Hamilton, Burlington and the GTA. New posts every week.</p>
+    </div>
+<!-- LATEST-POSTS:START -->
+    <div class="hp-posts"><a class="hp-post" href="blog/bridge-financing-explained-for-move-up-buyers.html"><div class="ci"><img src="assets/photos/alerts.jpg" alt="Bright living space with armchair" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">Buying</span><time datetime="2026-12-14">December 14, 2026</time></div><h3>Bridge Financing Explained for Move-Up Buyers</h3><p>Bridge financing can cover the gap when your purchase closes before your sale. Here's how it works, what to ask, and the alternatives to consider.</p></div></a><a class="hp-post" href="blog/selling-in-markham-and-buying-in-niagara-how-to-time-two-moves.html"><div class="ci"><img src="assets/photos/areas.jpg" alt="Waterfront homes in the Niagara Region" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">Relocating</span><time datetime="2026-12-14">December 14, 2026</time></div><h3>Selling in Markham and Buying in Niagara: How to Time Two Moves</h3><p>Moving from Markham or the GTA to Niagara? How to decide whether to sell or buy first, what bridge financing is, and how to line up both closings.</p></div></a><a class="hp-post" href="blog/what-a-home-evaluation-is-and-how-its-done.html"><div class="ci"><img src="assets/photos/listing-2.jpg" alt="Home lit at night" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">Selling</span><time datetime="2026-12-14">December 14, 2026</time></div><h3>What a Home Evaluation Is and How It's Done</h3><p>What goes into a home evaluation, how it differs from an appraisal or an online estimate, and how to prepare so you get a realistic number.</p></div></a></div>
+<!-- LATEST-POSTS:END -->
+    <div class="hp-more"><a class="btn line" href="blog/">See all blog posts<svg><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 

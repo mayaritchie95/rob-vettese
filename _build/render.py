@@ -8,7 +8,8 @@ CFG=json.load(open(os.path.join(HERE,'config.json')))
 DOMAIN=CFG['domain'].rstrip('/')
 BROK=CFG['brokerage']; ADDR=CFG['address']
 POSTS=json.load(open(SITE+'blog/posts.json'))
-POSTS.sort(key=lambda p:p['date'],reverse=True)
+# newest first; on the same date, the post added later to posts.json comes first
+POSTS=[p for i,p in sorted(enumerate(POSTS),key=lambda x:(x[1]['date'],x[0]),reverse=True)]
 CSS='''
 :root{--navy:#1B2A41;--navy-2:#22344E;--cream:#F5F1E8;--paper:#FBF9F4;--brass:#B08D57;--brass-ink:#7E6237;--charcoal:#3A3D42;--muted:#5F6167;--line:rgba(27,42,65,.12);--pill:999px;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -154,4 +155,13 @@ latest=POSTS[0]['date'] if POSTS else datetime.date.today().isoformat()
 urls=[('',"1.0",latest),('blog/',"0.8",latest)]+[(f"blog/{p['slug']}.html","0.7",p['date']) for p in POSTS]+[('privacy.html',"0.3","2026-11-26"),('terms.html',"0.3","2026-11-26"),('accessibility.html',"0.3","2026-11-26")]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{DOMAIN}/{u}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n' for u,pr,lm in urls)+'</urlset>\n'
 open(SITE+'sitemap.xml','w').write(sm)
+
+# Homepage "Latest From the Blog": newest three posts between the markers in index.html
+def hp_card(p):
+    return f'''<a class="hp-post" href="blog/{p['slug']}.html"><div class="ci"><img src="assets/photos/{p['img']}" alt="{html.escape(p['imgalt'])}" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">{p['cat']}</span><time datetime="{p['date']}">{fmt_date(p['date'])}</time></div><h3>{p['title']}</h3><p>{p['desc']}</p></div></a>'''
+idx_path=SITE+'index.html'
+home=open(idx_path).read()
+block='<!-- LATEST-POSTS:START -->\n    <div class="hp-posts">'+''.join(hp_card(p) for p in POSTS[:3])+'</div>\n<!-- LATEST-POSTS:END -->'
+new=re.sub(r'<!-- LATEST-POSTS:START -->.*?<!-- LATEST-POSTS:END -->',lambda m:apply(block),home,flags=re.S)
+if new!=home: open(idx_path,'w').write(new)
 print('rendered',len(POSTS),'posts')
