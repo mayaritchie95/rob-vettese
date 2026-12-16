@@ -818,6 +818,24 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 .hp-more{margin-top:36px;text-align:center}
 @media (max-width:980px){.hp-posts{grid-template-columns:1fr 1fr}.hp-posts>a:nth-child(3){display:none}}
 @media (max-width:640px){.hp-posts{grid-template-columns:1fr}.hp-posts>a:nth-child(3){display:flex}}
+
+.g-dl{grid-template-columns:92px 1fr auto}
+.g-dl .g-cover{grid-column:1;grid-row:1/4;align-self:center;display:block;border-radius:4px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .18s}
+.g-dl .g-cover:hover{transform:translateY(-3px)}
+.g-dl .g-cover img{display:block;width:92px;height:auto}
+.g-dl b,.g-dl h3,.g-dl p{grid-column:2}
+.g-dl .btn,.g-dl .soon{grid-column:3}
+@media (max-width:860px){.g-dl{grid-template-columns:72px 1fr;column-gap:18px}.g-dl .g-cover{grid-row:1/3;align-self:start}.g-dl .g-cover img{width:72px}.g-dl b,.g-dl h3{grid-column:2}.g-dl p,.g-dl .btn,.g-dl .soon{grid-column:1/-1}}
+.about-guides{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.about-guides small{display:block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-ink,#7E6237);margin-bottom:14px}
+.about-guides .gbtns{display:flex;flex-wrap:wrap;gap:12px}
+.about-guides .gbtn{height:auto;margin:0;display:flex;align-items:center;gap:14px;padding:8px 18px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--paper,#FBF9F4);text-decoration:none;color:var(--navy);transition:border-color .18s,transform .18s}
+.about-guides .gbtn:hover{border-color:var(--brass);transform:translateY(-2px)}
+.about-guides .gbtn img{width:32px;height:49px;object-fit:cover;flex:none;border-radius:3px;box-shadow:0 4px 10px rgba(27,42,65,.18)}
+.about-guides .gbtn span{display:flex;flex-direction:column;line-height:1.3;font-weight:500;font-size:15px}
+.about-guides .gbtn em{font-style:normal;font-size:12.5px;font-weight:400;color:var(--muted)}
+.about-guides .gbtn svg{width:18px;height:18px;margin-left:auto;padding-left:6px;box-sizing:content-box;flex:none;color:var(--brass)}
+@media (max-width:520px){.about-guides .gbtn{width:100%}}
 </style>
 </head>
 <body>
@@ -829,6 +847,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></symbol>
@@ -950,6 +969,13 @@ section[id],#calculator,#top{scroll-margin-top:90px}
         <a href="#contact" class="btn">Let's talk<svg><use href="#i-arrow"/></svg></a>
         <a href="#reviews" class="btn line">Client reviews</a>
       </div>
+      <div class="about-guides">
+        <small>Free guides</small>
+        <div class="gbtns">
+          <a class="gbtn" href="assets/guides/rob-vettese-buyers-guide.pdf?v=20261216b" download><img src="assets/guides/buyers-guide-cover.jpg" alt="" width="330" height="510" loading="lazy" decoding="async"><span>Buyer's Guide<em>PDF · 20 pages</em></span><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="gbtn" href="assets/guides/rob-vettese-sellers-guide.pdf?v=20261216b" download><img src="assets/guides/sellers-guide-cover.jpg" alt="" width="330" height="510" loading="lazy" decoding="async"><span>Seller's Guide<em>PDF · 16 pages</em></span><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1032,7 +1058,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
       <div class="g"><b>03</b><h3>Search &amp; Tour</h3><p>I'll send you homes that fit, book showings, and give you my honest take on each one.</p></div>
       <div class="g"><b>04</b><h3>Offer &amp; Negotiate</h3><p>We review comparable sales together, decide on price and conditions, and I negotiate for you.</p></div>
       <div class="g"><b>05</b><h3>Conditions to Closing</h3><p>Inspection, financing and paperwork. I keep everything on track and keep you informed until you get the keys.</p></div>
-          <div class="g g-dl"><b>Free guide</b><h3>The Buyer's Guide</h3><p>Everything in these steps, in more detail: costs to budget for, what to ask at showings, and how offers work.</p><a href="assets/guides/rob-vettese-buyers-guide.pdf?v=20261216b" download class="btn sm">Download the PDF<svg><use href="#i-arrow"/></svg></a><small class="soon">20 pages · prints as a booklet</small></div>
+          <div class="g g-dl"><a class="g-cover" href="assets/guides/rob-vettese-buyers-guide.pdf?v=20261216b" download aria-label="Download the Buyer's Guide (PDF)"><img src="assets/guides/buyers-guide-cover.jpg" alt="Cover of Rob Vettese's Ontario Home Buyer's Guide" width="330" height="510" loading="lazy" decoding="async"></a><b>Free guide</b><h3>The Buyer's Guide</h3><p>Everything in these steps, in more detail: costs to budget for, what to ask at showings, and how offers work.</p><a href="assets/guides/rob-vettese-buyers-guide.pdf?v=20261216b" download class="btn sm">Download the PDF<svg><use href="#i-dl"/></svg></a><small class="soon">20 pages · prints as a booklet</small></div>
     </div>
     <div class="guide" id="g-sell">
       <div class="g"><b>01</b><h3>Pricing Consultation</h3><p>I'll walk you through recent nearby sales and give you a realistic price range for today's market.</p></div>
@@ -1040,7 +1066,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
       <div class="g"><b>03</b><h3>List &amp; Show</h3><p>Your home goes on MLS®, and I manage showings and share feedback with you along the way.</p></div>
       <div class="g"><b>04</b><h3>Review Offers</h3><p>We go over every offer together, terms as well as price, and I negotiate to protect your interests.</p></div>
       <div class="g"><b>05</b><h3>Sold to Closed</h3><p>I handle the details through conditions and closing and keep you updated at every step.</p></div>
-      <div class="g g-dl"><b>Free guide</b><h3>The Seller's Guide</h3><p>How pricing works, what to fix before listing, how to prepare for showings, and what happens after you accept an offer.</p><a href="assets/guides/rob-vettese-sellers-guide.pdf?v=20261216b" download class="btn sm">Download the PDF<svg><use href="#i-arrow"/></svg></a><small class="soon">16 pages · prints as a booklet</small></div>
+      <div class="g g-dl"><a class="g-cover" href="assets/guides/rob-vettese-sellers-guide.pdf?v=20261216b" download aria-label="Download the Seller's Guide (PDF)"><img src="assets/guides/sellers-guide-cover.jpg" alt="Cover of Rob Vettese's Ontario Home Seller's Guide" width="330" height="510" loading="lazy" decoding="async"></a><b>Free guide</b><h3>The Seller's Guide</h3><p>How pricing works, what to fix before listing, how to prepare for showings, and what happens after you accept an offer.</p><a href="assets/guides/rob-vettese-sellers-guide.pdf?v=20261216b" download class="btn sm">Download the PDF<svg><use href="#i-dl"/></svg></a><small class="soon">16 pages · prints as a booklet</small></div>
     </div>
     </div>
     <div class="band-foot rv-up">
