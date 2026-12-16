@@ -36,7 +36,7 @@ FONT_CSS = ''.join(
     for w in (300, 400, 500, 600, 700))
 
 CSS = FONT_CSS + '''
-:root{--navy:#1B2A41;--navy2:#22344E;--cream:#F5F1E8;--paper:#FBF9F4;--sand:#EDE7DA;--brass:#B08D57;--ink:#1B2A41;--text:#3A3D42;--muted:#5F6167;--line:rgba(27,42,65,.14)}
+:root{--navy:#1B2A41;--navy2:#22344E;--cream:#F5F1E8;--paper:#FBF9F4;--sand:#EDE7DA;--brass:#B08D57;--ink:#1B2A41;--text:#3A3D42;--muted:#5F6167;--line:#DFE1E4}
 @page{size:5.5in 8.5in;margin:0.6in 0 0.7in 0;
   @bottom-center{content:counter(page);font:600 7.5pt Manrope,sans-serif;color:#8A8C90}}
 @page :left{@bottom-left{content:"Rob Vettese  ·  robvettese.com";font:500 6.4pt Manrope,sans-serif;color:#9A9CA0;letter-spacing:.03em;padding-left:.58in}}
@@ -96,28 +96,28 @@ td.blank{min-width:1.1in}
 .full:first-child{break-before:auto}
 .cover{background:var(--navy);color:var(--cream)}
 .cover .photo{position:absolute;left:0;right:0;top:0;height:4.55in;background-size:cover;background-position:center}
-.cover .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,42,65,.05) 40%,rgba(27,42,65,1) 100%)}
-.cover .logo{position:absolute;top:.42in;left:.5in;width:1.9in;padding:7pt 9pt;background:rgba(245,241,232,.94);border-radius:4pt}
+.cover .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5pt;background:var(--brass)}
+.cover .logo{position:absolute;top:.42in;left:.5in;width:1.9in;padding:7pt 9pt;background:#F5F1E8;border-radius:4pt}
 .cover .logo img{width:100%;display:block}
-.cover .body{position:absolute;left:.5in;right:.5in;top:4.35in}
+.cover .body{position:absolute;left:.5in;right:.5in;top:4.95in}
 .cover .eyebrow{color:var(--brass)}
 .cover h1{color:var(--cream);font-size:31pt;font-weight:400;letter-spacing:-.035em;line-height:1.02;margin:8pt 0 10pt}
-.cover .sub{font-size:9.5pt;color:rgba(245,241,232,.78);line-height:1.55;max-width:3.6in}
-.cover .foot{position:absolute;left:.5in;right:.5in;bottom:.45in;display:flex;justify-content:space-between;align-items:flex-end;border-top:.6pt solid rgba(245,241,232,.22);padding-top:9pt;font-size:7pt;color:rgba(245,241,232,.7);line-height:1.45}
+.cover .sub{font-size:9.5pt;color:#C5C5C3;line-height:1.55;max-width:3.6in}
+.cover .foot{position:absolute;left:.5in;right:.5in;bottom:.45in;display:flex;justify-content:space-between;align-items:flex-end;border-top:.6pt solid #4B5666;padding-top:9pt;font-size:7pt;color:#B4B5B6;line-height:1.45}
 .cover .foot strong{color:var(--cream);font-size:8.4pt;display:block;font-weight:600}
 .back{background:var(--navy);color:var(--cream);padding:.7in .55in}
 .back h2{color:var(--cream);font-size:24pt;font-weight:400;margin:8pt 0 10pt}
-.back p{color:rgba(245,241,232,.8);font-size:9pt}
-.back .card{margin-top:18pt;background:var(--navy2);border:.6pt solid rgba(245,241,232,.15);border-radius:6pt;padding:14pt;display:grid;grid-template-columns:1fr 1.05in;gap:14pt;align-items:center}
+.back p{color:#C9C9C7;font-size:9pt}
+.back .card{margin-top:18pt;background:var(--navy2);border:.6pt solid #3C485A;border-radius:6pt;padding:14pt;display:grid;grid-template-columns:1fr 1.05in;gap:14pt;align-items:center}
 .back .card dl{font-size:8.4pt;line-height:1.5}
 .back .card dt{font-size:6.2pt;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-top:6pt}
 .back .card dt:first-child{margin-top:0}
 .back .card dd{color:var(--cream)}
 .back .qr{background:var(--cream);padding:6pt;border-radius:4pt}
 .back .qr img{width:100%;display:block}
-.back .qrcap{font-size:6.2pt;text-align:center;color:rgba(245,241,232,.6);margin-top:4pt}
+.back .qrcap{font-size:6.2pt;text-align:center;color:#9EA1A5;margin-top:4pt}
 .back .logo{position:absolute;left:.55in;bottom:1.45in;width:2.1in}
-.back .legal{position:absolute;left:.55in;right:.55in;bottom:.45in;font-size:6pt;line-height:1.5;color:rgba(245,241,232,.5);border-top:.6pt solid rgba(245,241,232,.18);padding-top:7pt}
+.back .legal{position:absolute;left:.55in;right:.55in;bottom:.45in;font-size:6pt;line-height:1.5;color:#888E94;border-top:.6pt solid #424E5F;padding-top:7pt}
 /* welcome */
 .welcome .sig{font-weight:600;color:var(--ink);margin-top:6pt}
 .about{display:grid;grid-template-columns:1.25in 1fr;gap:12pt;margin-top:12pt;padding-top:12pt;border-top:.6pt solid var(--line);align-items:start}
