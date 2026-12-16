@@ -73,7 +73,8 @@ th{background:var(--navy);color:var(--cream);font-weight:600;text-align:left;pad
 th:first-child{border-radius:3pt 0 0 0}th:last-child{border-radius:0 3pt 0 0}
 td{padding:3.8pt 6pt;border-bottom:.6pt solid var(--line);vertical-align:top}
 tr:nth-child(even) td{background:var(--paper)}
-td.num,th.num{text-align:right;white-space:nowrap}
+td.num,th.num{text-align:right}
+td.num{white-space:nowrap}
 td.blank{min-width:1.1in}
 .step{display:grid;grid-template-columns:22pt 1fr;column-gap:9pt;margin:13pt 0 4pt;break-inside:avoid-page}
 .step .n{width:22pt;height:22pt;border-radius:50%;background:var(--navy);color:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:9pt}
@@ -147,7 +148,8 @@ def ul(items, cls=''):
 
 
 def table(head, rows, num_cols=()):
-    h = ''.join(f'<th class="{"num" if i in num_cols else ""}">{c}</th>' for i, c in enumerate(head))
+    h = ''.join(f'<th class="{"num" if i in num_cols else ""}">{tc(c)}</th>' for i, c in enumerate(head))
+    rows = [[re.sub(r'^<strong>(.*)</strong>$', lambda m: '<strong>' + tc(m.group(1)) + '</strong>', c) for c in r] for r in rows]
     b = ''.join('<tr>' + ''.join(
         f'<td class="{"num" if i in num_cols else ""}{" blank" if c == "" else ""}">{c}</td>' for i, c in enumerate(r)) + '</tr>' for r in rows)
     return f'<table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
@@ -187,12 +189,12 @@ def cover(title, sub, photo, eyebrow):
 
 def back(heading, text):
     return f'''<div class="full back">
-  <span class="eyebrow">Let's talk</span>
+  <span class="eyebrow">Let's Talk</span>
   <h2>{heading}</h2>
   <p>{text}</p>
   <div class="card">
-    <dl><dt>Call or text</dt><dd>416-540-0175</dd><dt>Email</dt><dd>robv@remaxniagara.ca</dd><dt>Website</dt><dd>{SITE}</dd><dt>Instagram</dt><dd>@robvettese</dd><dt>Office</dt><dd>261 Martindale Rd., Unit 14C<br>St. Catharines, ON L2W 1A2</dd></dl>
-    <div><div class="qr"><img src="{qr_uri('https://' + SITE)}" alt="QR code to robvettese.com"></div><div class="qrcap">Scan to visit {SITE}</div></div>
+    <dl><dt>Call or Text</dt><dd>416-540-0175</dd><dt>Email</dt><dd>robv@remaxniagara.ca</dd><dt>Website</dt><dd>{SITE}</dd><dt>Instagram</dt><dd>@robvettese</dd><dt>Office</dt><dd>261 Martindale Rd., Unit 14C<br>St. Catharines, ON L2W 1A2</dd></dl>
+    <div><div class="qr"><img src="{qr_uri('https://' + SITE)}" alt="QR code to robvettese.com"></div><div class="qrcap">Scan to Visit {SITE}</div></div>
   </div>
   <img class="logo" src="{uri(ASSETS + '/logo-horizontal-light.png', 'image/png')}" alt="Rob Vettese">
   <div class="legal">Rob Vettese, Real Estate Agent, {BROK}, 261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2. Each office independently owned and operated. Not intended to solicit buyers or sellers currently under contract. This guide is general information, not legal, tax, mortgage or financial advice. Rules and programs change; confirm current details with your lawyer, lender, accountant or the official source. REALTOR® and MLS® are trademarks of The Canadian Real Estate Association.</div>
@@ -213,11 +215,11 @@ def toc(doc, pages):
         items.append(f'<li><span class="no">{n:02d}</span><span class="t">{tc(title)}</span><span class="pg">{pages.get(sid, "")}</span></li>')
         for s_id, s_title in subs:
             items.append(f'<li class="sub"><span class="t">{tc(s_title)}</span><span class="pg">{pages.get(s_id, "")}</span></li>')
-    return f'<section class="section"><div class="sec-head"><span class="eyebrow">Inside this guide</span><h2>Contents</h2></div><ul class="toc">{"".join(items)}</ul></section>'
+    return f'<section class="section"><div class="sec-head"><span class="eyebrow">Inside This Guide</span><h2>Contents</h2></div><ul class="toc">{"".join(items)}</ul></section>'
 
 
 def notes_page():
-    return '<section class="section notes"><div class="sec-head"><span class="eyebrow">Your notes</span><h2>Notes</h2></div><div class="lines">' + '<div></div>' * 19 + '</div></section>'
+    return '<section class="section notes"><div class="sec-head"><span class="eyebrow">Your Notes</span><h2>Notes</h2></div><div class="lines">' + '<div></div>' * 19 + '</div></section>'
 
 
 def assemble(doc, cov, wel, pages, backpage, pad):
@@ -228,6 +230,9 @@ def assemble(doc, cov, wel, pages, backpage, pad):
 
 async def render(html_str, pdf_path):
     tmp = os.path.join(HERE, os.path.basename(pdf_path) + '.html')
+    # run-in labels at the start of list items and paragraphs read as mini headings: title-case them
+    html_str = re.sub(r'(<(?:li|p)(?: [^>]*)?>(?:<span class=when>[^<]*</span>)?<strong>)([^<]+)(</strong>)',
+                      lambda m: m.group(1) + tc(m.group(2)) + m.group(3), html_str)
     open(tmp, 'w').write(title_case(html_str))
     async with async_playwright() as p:
         b = await p.chromium.launch()

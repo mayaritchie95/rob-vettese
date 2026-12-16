@@ -50,7 +50,7 @@ async def buyers(b):
             '<strong>Monthly budget.</strong> Add up the mortgage payment, property tax, home insurance, utilities and maintenance. Condo buyers add monthly fees. Rural buyers add well, septic and fuel costs.',
             '<strong>Savings.</strong> You need three pots of money: the down payment, closing costs (roughly 1.5% to 4% of the price, see Taxes and closing costs), and an emergency buffer for repairs and moving.',
             "<strong>Your comfort number.</strong> Decide the monthly payment you can live with while still saving, travelling and handling surprises. Use that number, not the lender's maximum, to set your price range."]) +
-        tip('Pro tip', "Being approved for a certain amount doesn't mean you should spend it. My goal is to help you balance affordability with the lifestyle you want.")))
+        tip('Pro Tip', "Being approved for a certain amount doesn't mean you should spend it. My goal is to help you balance affordability with the lifestyle you want.")))
 
     d.add(step(2, 'Get pre-approved', 's2',
         "<p>A mortgage pre-approval is one of the most important steps in today's market. Meet a mortgage broker or lender before you shop.</p>"
@@ -69,7 +69,7 @@ async def buyers(b):
             '<strong>Mortgage default insurance:</strong> required with less than 20% down.',
             '<strong>Amortization:</strong> first-time buyers and buyers of new builds can get 30 years on an insured mortgage, for a small extra premium. It lowers payments but raises total interest.']) +
         '<p class="note">A pre-approval is an estimate, not a guarantee of financing. Your lender still has to approve the specific home you buy (see step 7).</p>' +
-        tip('Trusted connections', 'I can connect you with trusted local mortgage professionals who explain your options clearly and help you choose the right strategy.')))
+        tip('Trusted Connections', 'I can connect you with trusted local mortgage professionals who explain your options clearly and help you choose the right strategy.')))
 
     d.add(step(3, 'Work with a Realtor', 's3',
         '<p>The right representation makes a measurable difference, especially in competitive markets.</p>'
@@ -81,7 +81,7 @@ async def buyers(b):
             "Manage paperwork, deadlines and communication with the seller's side, your lender, your lawyer and your inspector.",
             'Protect your interests from your first showing to closing day.']) +
         "<p><strong>How I'm paid.</strong> In most sales, the seller's brokerage shares its commission with the buyer's brokerage, so many buyers pay nothing directly. Your representation agreement sets out what my brokerage is paid and what happens if a seller offers less. We'll go through it together before you sign.</p>" +
-        tip('Before you sign', 'Read the agreement closely: the services included, the term, the area it covers, and how the brokerage is paid.')))
+        tip('Before You Sign', 'Read the agreement closely: the services included, the term, the area it covers, and how the brokerage is paid.')))
 
     d.add(step(4, 'Start the home search', 's4',
         '<p>We begin with a strategy session to define your goals, budget and must-haves, using your needs, wants and deal-breakers list.</p>'
@@ -93,7 +93,7 @@ async def buyers(b):
             'Spot red flags, such as signs of water damage, an aging roof or furnace, or rental equipment.',
             'Weigh resale factors like location, layout and parking, even for a long-term home.',
             "Adjust the plan as we learn what works and what doesn't."]) +
-        tip('No pressure', "You'll never be pressured to buy. My role is to help you make the right decision, not a rushed one.")))
+        tip('No Pressure', "You'll never be pressured to buy. My role is to help you make the right decision, not a rushed one.")))
 
     d.add(step(5, 'Make a smart offer', 's5',
         '<p>Once you find the right home, we build a strong, well-protected offer. Your offer is an Agreement of Purchase and Sale, and it is legally binding once accepted.</p>'
@@ -153,7 +153,7 @@ async def buyers(b):
             'Review and sign your final documents, including the statement of adjustments.',
             'Transfer your remaining funds to your lawyer.',
             "Confirm possession details: what time you get the keys and how they'll be handed over."], 'check') +
-        tip('Closing day', 'On closing day, funds move, the deed is registered in your name, and you receive the keys to your new home.')))
+        tip('Closing Day', 'On closing day, funds move, the deed is registered in your name, and you receive the keys to your new home.')))
     d.end()
 
     # 3
@@ -200,7 +200,7 @@ async def buyers(b):
         ['Appraisal', 'Sometimes paid by the lender; otherwise a few hundred dollars'],
         ['Adjustments', 'You repay the seller for prepaid property tax, condo fees or fuel'],
         ['PST on mortgage insurance', '8% of the premium, paid in cash at closing']]))
-    d.add(tip('Mortgage insurance example', 'On a $650,000 home with $40,000 down, the CMHC premium at 4.00% is $24,400 on a 25-year amortization. It can be added to the mortgage. The $1,952 of PST cannot. A 30-year amortization adds 0.20% to the premium rate.'))
+    d.add(tip('Mortgage Insurance Example', 'On a $650,000 home with $40,000 down, the CMHC premium at 4.00% is $24,400 on a 25-year amortization. It can be added to the mortgage. The $1,952 of PST cannot. A 30-year amortization adds 0.20% to the premium rate.'))
     d.add("<h3>HST</h3><p>Most resale homes have no HST on the price. New and substantially renovated homes do, at 13%. Large rebates are available; see the incentives section. Check whether a builder's price includes HST and assumes you qualify for the rebates.</p>")
     d.add('<h3>Non-resident buyers</h3>' + ul([
         '<strong>Non-Resident Speculation Tax:</strong> 25% of the price, anywhere in Ontario, for buyers who are not Canadian citizens or permanent residents. Limited exemptions and rebates apply.',
@@ -337,7 +337,7 @@ async def sellers(b):
           ('Open houses', 'with sign-in and follow-up'),
           ('Agent outreach', 'to local agents who have active buyers')]
     d.add('<h3>Here are the services offered</h3>' + ul([f'<strong>{a}</strong> {x}' for a, x in mk]))
-    d.add(tip('Luxury listings', 'Luxury listings also get cinematic video, lifestyle storytelling about the home and the area, and targeted outreach to out-of-town buyers from the GTA and beyond.'))
+    d.add(tip('Luxury Listings', 'Luxury listings also get cinematic video, lifestyle storytelling about the home and the area, and targeted outreach to out-of-town buyers from the GTA and beyond.'))
     d.add('<h3 id="showings">Showings</h3><p>Showings are where buyers fall in love, so a few minutes of prep before each one goes a long way.</p>'
           '<div class="two keep"><div><h4>How it works</h4>' + ul([
               'Buyer agents book through an online showing system. You approve times by text or app.',
@@ -382,7 +382,7 @@ async def sellers(b):
         ['Sale price', '$800,000'], ['Commission', '− $'], ['Legal fees and disbursements', '− $'],
         ['Mortgage balance', '− $'], ['Mortgage discharge penalty', '− $'], ['Moving and staging', '− $'],
         ['Tax and utility adjustments', '± $'], ['<strong>Estimated net proceeds</strong>', '<strong>$</strong>']], (1,)) + '</div>')
-    d.add(tip('About taxes', "If the home is your principal residence, you generally don't pay capital gains tax on the sale. Investment properties, cottages and sellers who don't live in Canada follow different rules. Talk to your accountant and lawyer about your situation."))
+    d.add(tip('About Taxes', "If the home is your principal residence, you generally don't pay capital gains tax on the sale. Investment properties, cottages and sellers who don't live in Canada follow different rules. Talk to your accountant and lawyer about your situation."))
     d.end()
 
     d.section('docs', 'Documents to gather', flow=True, lede=
@@ -425,7 +425,7 @@ async def sellers(b):
     d.sections[-1] = ('closing', d.sections[-1][1], 'Closing day and after', [('faq', 'Frequently asked questions')])
     d.end()
 
-    quotes = ('<div style="margin-top:12pt;padding-top:10pt;border-top:.6pt solid var(--line)"><span class="eyebrow">What my clients say</span><div style="height:6pt"></div><div class="quotes">'
+    quotes = ('<div style="margin-top:12pt;padding-top:10pt;border-top:.6pt solid var(--line)"><span class="eyebrow">What My Clients Say</span><div style="height:6pt"></div><div class="quotes">'
               '<div class="quote"><p>“One of the things we appreciated most was his honest advice on pricing our home realistically for the current market. His knowledge of the local market helped us make an informed decision and gave us confidence that we were taking the right approach.”</p><cite>Teresa Buckle · Seller, Ridgeway</cite></div>'
               '<div class="quote"><p>“When we decided to sell the property, we automatically only thought of Rob. He worked hard for us in this market and made sure that we got the best deal possible.”</p><cite>Jim Ginwalla · Investment property owner</cite></div></div></div>')
     cov = b.cover("Ontario Home Seller's Guide",
