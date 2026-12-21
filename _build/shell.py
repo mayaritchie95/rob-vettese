@@ -9,7 +9,7 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 HOME = open(os.path.join(ROOT, 'index.html')).read()
-V = '20261221d'
+V = '20261221e'
 
 
 def grab(start, end, s=HOME):

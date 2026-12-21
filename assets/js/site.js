@@ -119,12 +119,16 @@
   if($('search'))$('search').addEventListener('submit',function(e){e.preventDefault();location.href='recip.html'});
 
   // Forms: every form with data-form="Subject" sends its labelled fields to Rob
-  function fieldsOf(form){var out=[];form.querySelectorAll('input,select,textarea').forEach(function(f){
-    if(f.type==='submit'||f.type==='button'||!f.name&&!f.id)return;
-    var lab=f.getAttribute('aria-label')||(f.id&&form.querySelector('label[for="'+f.id+'"]')||{}).textContent||f.name||f.id;
-    var v=f.type==='checkbox'?(f.checked?'Yes':'No'):f.value;
-    if(f.type==='checkbox'&&f.required)return;
-    out.push([lab.trim(),v])});return out}
+  function fieldsOf(form){var out=[],groups={},order=[];form.querySelectorAll('input,select,textarea').forEach(function(f){
+    if(f.type==='submit'||f.type==='button')return;
+    var lab=(f.getAttribute('aria-label')||(f.id&&form.querySelector('label[for="'+f.id+'"]')||{}).textContent||'').trim();
+    if(f.type==='checkbox'){
+      var g=f.name&&f.name.indexOf(': ')>0?f.name.split(': ')[0]:null;
+      if(g){if(!(g in groups)){groups[g]=[];order.push([g,out.length]);out.push(null)}if(f.checked)groups[g].push(f.name.split(': ')[1]);return}
+      if(lab)out.push([lab,f.checked?'Yes':'No']);return}
+    if(lab&&f.value.trim())out.push([lab,f.value.trim()])});
+  order.forEach(function(o){out[o[1]]=[o[0],groups[o[0]].join(', ')||'Any']});
+  return out.filter(Boolean)}
   document.querySelectorAll('form[data-form]').forEach(function(form){
     form.addEventListener('submit',function(e){e.preventDefault();
       var subject=form.dataset.form+' — robvettese.com',fields=fieldsOf(form),note=form.querySelector('.fmsg');

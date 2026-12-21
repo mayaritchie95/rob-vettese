@@ -246,8 +246,8 @@ def cta(h, p, btns):
     return f'<section class="pcta on-dark"><div class="wrap rv-up"><h2>{h}</h2><p>{p}</p><div class="btns">{btns}</div></div></section>'
 
 
-CONSENT = ('<label class="consent"><input type="checkbox" required><span>I agree that Rob Vettese and RE/MAX Niagara Realty Ltd., Brokerage may use the information I\'ve provided to respond to my request, as described in the <a href="privacy.html">Privacy Policy</a>.</span></label>'
-           '<label class="consent"><input type="checkbox" id="{id}-mkt"><span>Optional: Yes, I\'d like to receive emails from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage (261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2, Robv@remaxniagara.ca, +1 416-540-0175), such as listing alerts and market updates. I can unsubscribe at any time.</span></label>')
+CONSENT = ('<label class="consent"><input type="checkbox" required aria-label="Consent to be contacted"><span>I agree that Rob Vettese and RE/MAX Niagara Realty Ltd., Brokerage may use the information I\'ve provided to respond to my request, as described in the <a href="privacy.html">Privacy Policy</a>.</span></label>'
+           '<label class="consent"><input type="checkbox" id="{id}-mkt" aria-label="Email updates opt-in"><span>Optional: Yes, I\'d like to receive emails from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage (261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2, Robv@remaxniagara.ca, +1 416-540-0175), such as listing alerts and market updates. I can unsubscribe at any time.</span></label>')
 
 
 def contact_fields(p):

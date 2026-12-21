@@ -896,8 +896,8 @@ section[id],#calculator,#top{scroll-margin-top:90px}
               <select id="c-int"><option>Buying</option><option>Selling</option><option>Investing</option><option>Home Evaluation</option><option>Neighbourhood Sold Prices</option><option>Listing Alerts</option><option>Buyer's Guide</option><option>Seller's Guide</option><option>Something Else</option></select></div>
             <div class="fi full"><label for="c-msg">Message</label><textarea id="c-msg" placeholder="Tell me a little about your goals and timeline…"></textarea></div>
           </div>
-          <label class="consent"><input type="checkbox" required><span>I agree that Rob Vettese and RE/MAX Niagara Realty Ltd., Brokerage may use the information I've provided to respond to my inquiry, as described in the <a href="privacy.html">Privacy Policy</a>.</span></label>
-          <label class="consent"><input type="checkbox" id="c-mkt"><span>Optional: Yes, I'd like to receive emails from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage (261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2, Robv@remaxniagara.ca, +1 416-540-0175), such as listing alerts and market updates. I can unsubscribe at any time.</span></label>
+          <label class="consent"><input type="checkbox" required aria-label="Consent to be contacted"><span>I agree that Rob Vettese and RE/MAX Niagara Realty Ltd., Brokerage may use the information I've provided to respond to my inquiry, as described in the <a href="privacy.html">Privacy Policy</a>.</span></label>
+          <label class="consent"><input type="checkbox" id="c-mkt" aria-label="Email updates opt-in"><span>Optional: Yes, I'd like to receive emails from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage (261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2, Robv@remaxniagara.ca, +1 416-540-0175), such as listing alerts and market updates. I can unsubscribe at any time.</span></label>
           <button class="btn" type="submit">Send Message<svg><use href="#i-arrow"/></svg></button>
           <div class="fmsg" id="contactMsg" role="status"></div>
         </form>
@@ -927,7 +927,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
         <h2>Real Estate Insights, in Your Inbox</h2>
         <form id="newsForm" data-form="Newsletter Sign-Up">
           <div class="pillform"><input type="email" required placeholder="Your email address" aria-label="Email Address"><button class="btn" type="submit">Subscribe</button></div>
-          <label class="consent"><input type="checkbox" required><span>Yes, I'd like market updates by email from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage, 261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2 · Robv@remaxniagara.ca. I can unsubscribe at any time.</span></label>
+          <label class="consent"><input type="checkbox" required aria-label="Email updates opt-in"><span>Yes, I'd like market updates by email from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage, 261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2 · Robv@remaxniagara.ca. I can unsubscribe at any time.</span></label>
           <div class="fmsg" id="newsMsg" role="status"></div>
         </form>
       </div>
@@ -950,6 +950,6 @@ section[id],#calculator,#top{scroll-margin-top:90px}
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=20261221d" defer></script>
+<script src="assets/js/site.js?v=20261221e" defer></script>
 </body>
 </html>

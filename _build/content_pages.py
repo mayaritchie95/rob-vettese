@@ -48,6 +48,7 @@ INVESTOR_FAQ = [
 
 def run(b):
     legal(b)
+    not_found(b)
     A, steps, faq, tools, quote, icards, dots, cta = b.a, b.steps, b.faq, b.tools, b.quote, b.icards, b.dots, b.cta
     BTN_CALL = f'<a href="{b.TEL}" class="btn line-light">Call {b.PHONE}</a>'
 
@@ -401,3 +402,18 @@ def legal(b):
     for n, m in meta.items():
         body = '<div class="legal-doc">' + open(b.ROOT + f'/_build/legal/{n}.html').read() + '</div>'
         b.build(f'{n}.html', m['title'], m['desc'], [('Legal', None), (m['h1'], None)], m['h1'], None, None, body, aside=False, plain=True)
+
+
+def not_found(b):
+    body = f'''<div style="max-width:640px"><p style="font-size:17px;line-height:1.7">The page you're looking for may have moved. Try one of these instead, or get in touch and I'll help you find it.</p>
+{b.tools([("i-home", "Homepage", "Start from the beginning", "index.html"), ("i-search", "Search Listings", "Every MLS® listing", "recip.html"),
+          ("i-val", "Free Home Evaluation", "What your home could sell for", "home-evaluation.html"), ("i-mail", "Contact Rob", "Call, text or send a message", "contact.html")])}</div>'''
+    b.build('404.html', 'Page Not Found | Rob Vettese', 'The page you were looking for could not be found.', [('Page Not Found', None)],
+            'Page Not Found', "Sorry, that page doesn't exist.", None, body, aside=False, plain=True)
+    b.BUILT.remove('404.html')
+    p = b.ROOT + '/404.html'
+    s = open(p).read().replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
+    # links must work from any URL depth, so make them root-relative
+    import re
+    s = re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="/', s)
+    open(p, 'w').write(s)

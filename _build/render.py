@@ -107,7 +107,7 @@ for p in POSTS:
 </div>
 <section class="related"><div class="wrap"><h2>More From the Blog</h2><div class="grid" style="padding-bottom:0">{''.join(card(q) for q in rel)}</div></div></section>'''
     schema={"@context":"https://schema.org","@type":"BlogPosting","headline":p['title'],"description":p['desc'],"datePublished":p['date'],"dateModified":p['date'],"author":author,"publisher":{"@type":"RealEstateAgent","name":"Rob Vettese, "+BROK},"image":f"{DOMAIN}/assets/photos/{p['img']}","mainEntityOfPage":canon,"inLanguage":"en-CA"}
-    out=shell(f"{p['title']} | Rob Vettese Real Estate Blog",p['desc'],canon,body,schema)
+    out=shell(f"{p['title']} | Rob Vettese",p['desc'],canon,body,schema)
     open(f"{SITE}blog/{p['slug']}.html",'w').write(apply(out))
 
 idx_body=f'''<div class="wrap">
