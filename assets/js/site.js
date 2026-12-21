@@ -107,7 +107,7 @@
   document.querySelectorAll('[data-interest]').forEach(function(el){el.addEventListener('click',function(e){
     if(!sel){if(el.tagName==='BUTTON'){location.href='contact.html?interest='+encodeURIComponent(el.dataset.interest)}return}
     setInterest(el.dataset.interest);
-    if(el.tagName==='BUTTON'){e.preventDefault();$('contact').scrollIntoView({behavior:'smooth'})}
+    if(el.tagName==='BUTTON'){e.preventDefault();window.__rvScroll=1;$('contact').scrollIntoView({behavior:'smooth'})}
   })});
 
   // FAQ
@@ -116,7 +116,7 @@
   });
 
   // Search → listings (MLS® placeholder until IDX is connected)
-  if($('search'))$('search').addEventListener('submit',function(e){e.preventDefault();var l=$('listings');if(l)l.scrollIntoView({behavior:'smooth'})});
+  if($('search'))$('search').addEventListener('submit',function(e){e.preventDefault();location.href='recip.html'});
 
   // Forms: every form with data-form="Subject" sends its labelled fields to Rob
   function fieldsOf(form){var out=[];form.querySelectorAll('input,select,textarea').forEach(function(f){

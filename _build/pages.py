@@ -23,7 +23,7 @@ PHONE = '+1 (416) 540-0175'
 TEL = 'tel:+14165400175'
 EMAIL = 'Robv@remaxniagara.ca'
 GBP = 'https://maps.app.goo.gl/k2gL56pMi4iX2fJy5'
-V = '20261221'
+V = '20261221c'
 GUIDES = {
     'buyers': ("Buyer's Guide", 'assets/guides/rob-vettese-buyers-guide.pdf', 'assets/guides/buyers-guide-cover.jpg', 20),
     'sellers': ("Seller's Guide", 'assets/guides/rob-vettese-sellers-guide.pdf', 'assets/guides/sellers-guide-cover.jpg', 16),
@@ -39,21 +39,21 @@ MBAR_P = shell.mbar()
 
 PAGE_CSS = '''
 /* ---------- inner pages ---------- */
-.phero{position:relative;margin:0 12px;border-radius:28px;overflow:hidden;background:var(--navy);color:var(--cream);min-height:clamp(320px,38vw,460px);display:flex;align-items:flex-end}
+.phero{position:relative;margin:0 12px;border-radius:24px;overflow:hidden;background:var(--navy);color:var(--cream);min-height:clamp(220px,22vw,300px);display:flex;align-items:flex-end}
 .phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,42,65,.92) 0%,rgba(27,42,65,.72) 45%,rgba(27,42,65,.35) 100%)}
 .phero.plain{min-height:0}
-.phero .wrap{position:relative;z-index:1;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(44px,6vw,72px);width:100%}
-.crumb{display:flex;gap:10px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,241,232,.7);margin-bottom:18px;list-style:none;flex-wrap:wrap}
+.phero .wrap{position:relative;z-index:1;padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(32px,4vw,48px);width:100%}
+.crumb{display:flex;gap:10px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,241,232,.7);margin-bottom:12px;list-style:none;flex-wrap:wrap}
 .crumb a{color:inherit}.crumb a:hover{color:var(--cream)}
 .crumb li+li::before{content:"/";margin-right:10px;color:var(--brass)}
-.phero h1{color:var(--cream);font-size:clamp(40px,5.6vw,76px);font-weight:300;letter-spacing:-.04em;line-height:1.02;max-width:900px}
-.phero p{color:rgba(245,241,232,.8);font-size:clamp(16px,1.4vw,19px);max-width:620px;margin-top:18px;line-height:1.6}
+.phero h1{color:var(--cream);font-size:clamp(32px,3.6vw,50px);font-weight:300;letter-spacing:-.03em;line-height:1.08;max-width:820px}
+.phero p{color:rgba(245,241,232,.78);font-size:clamp(15px,1.15vw,17px);max-width:580px;margin-top:10px;line-height:1.6}
 .phero .btns{margin-top:28px}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(40px,5vw,80px);align-items:start}
 .pl-main>*+*{margin-top:clamp(56px,6vw,80px)}
 .pl-main>.prose+.gcard,.pl-main>.prose+.pform{margin-top:30px}
-.pl-main h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:14px}
+.pl-main h2{font-size:clamp(26px,2.6vw,36px);margin-bottom:12px}
 .pl-main h2::after{content:"";display:block;width:48px;height:2px;background:var(--brass);margin-top:16px}
 .pl-main h2.nb::after{display:none}
 .pl-main>.blk>p,.pl-main .prose p{font-size:16.5px;line-height:1.75;margin-top:14px;color:var(--charcoal)}
@@ -116,7 +116,7 @@ PAGE_CSS = '''
 .brk-card{display:flex;align-items:center;justify-content:center;background:var(--navy);border-radius:22px;padding:34px;margin-top:26px}
 .brk-card img{width:min(420px,100%);height:auto}
 .pcta{margin:0 12px 12px;border-radius:28px;background:var(--navy);color:var(--cream);text-align:center;padding:clamp(70px,9vw,110px) 0}
-.pcta h2{color:var(--cream);font-size:clamp(34px,4.4vw,58px);font-weight:300;letter-spacing:-.035em}
+.pcta h2{color:var(--cream);font-size:clamp(28px,3.2vw,44px);font-weight:300;letter-spacing:-.035em}
 .pcta p{color:rgba(245,241,232,.75);max-width:620px;margin:16px auto 0;font-size:17px;line-height:1.6}
 .pcta .btns{justify-content:center;margin-top:30px}
 .pform{background:var(--paper);border-radius:22px;padding:clamp(24px,3vw,38px);margin-top:26px}
@@ -127,8 +127,9 @@ PAGE_CSS = '''
 .chk{display:flex;flex-wrap:wrap;gap:8px}
 .chk label{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;background:var(--cream);min-height:40px}
 .chk input{accent-color:var(--navy);width:16px;height:16px}
-.mrp-embed{min-height:640px;margin-top:10px}
-.phero.plain+.section{padding-top:clamp(40px,5vw,64px)}
+.mrp-embed{min-height:640px;margin-top:10px;width:100%}
+
+.phero+.section{padding-top:clamp(48px,6vw,80px)}
 .idx-note{font-size:13px;color:var(--muted);margin-top:28px;line-height:1.6}
 .tm-grid{columns:2;column-gap:18px}
 .tm-grid>.tm-card{break-inside:avoid;margin-bottom:18px;display:block}

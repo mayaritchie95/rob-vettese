@@ -1,0 +1,8 @@
+<script>/* Stop the MLS® search from jumping the page down to itself. Upward scrolls (e.g. back to the top of results) still work. */
+(function(){var W=window,E=Element.prototype,y=function(){return W.pageYOffset||document.documentElement.scrollTop||0},ok=function(t){if(W.__rvScroll){W.__rvScroll=0;return true}return t<=y()+4};
+var st=W.scrollTo,sb=W.scrollBy,siv=E.scrollIntoView;
+W.scrollTo=W.scroll=function(a,b){var t=typeof a==='object'&&a?a.top:b;if(t==null||ok(t))return st.apply(W,arguments)};
+W.scrollBy=function(a,b){var d=typeof a==='object'&&a?a.top:b;if(!(d>0)||W.__rvScroll)return sb.apply(W,arguments)};
+E.scrollIntoView=function(){if(ok(this.getBoundingClientRect().top+y()))return siv.apply(this,arguments)};
+var d=Object.getOwnPropertyDescriptor(E,'scrollTop');[document.documentElement,document.body].forEach(function(n){if(!n)return;Object.defineProperty(n,'scrollTop',{configurable:true,get:function(){return d.get.call(this)},set:function(v){if(ok(v))d.set.call(this,v)}})});
+if('scrollRestoration' in history)history.scrollRestoration='manual'})();</script>

@@ -183,7 +183,7 @@ def cover(title, sub, photo, eyebrow):
   <div class="photo" style="background-image:url('{uri(photo, "image/jpeg")}')"></div>
   <div class="logo"><img src="{uri(ASSETS + '/logo-horizontal-navy.png', 'image/png')}" alt="Rob Vettese"></div>
   <div class="body"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><p class="sub">{sub}</p></div>
-  <div class="foot"><div><strong>Rob Vettese</strong>Real Estate Agent<br>{BROK}</div><div style="text-align:right">416-540-0175<br>robv@remaxniagara.ca<br>{SITE}</div></div>
+  <div class="foot"><div><strong>Rob Vettese</strong>REALTOR®<br>{BROK}</div><div style="text-align:right">416-540-0175<br>robv@remaxniagara.ca<br>{SITE}</div></div>
 </div>'''
 
 
@@ -197,7 +197,7 @@ def back(heading, text):
     <div><div class="qr"><img src="{qr_uri('https://' + SITE)}" alt="QR code to robvettese.com"></div><div class="qrcap">Scan to Visit {SITE}</div></div>
   </div>
   <img class="logo" src="{uri(ASSETS + '/logo-horizontal-light.png', 'image/png')}" alt="Rob Vettese">
-  <div class="legal">Rob Vettese, Real Estate Agent, {BROK}, 261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2. Each office independently owned and operated. Not intended to solicit buyers or sellers currently under contract. This guide is general information, not legal, tax, mortgage or financial advice. Rules and programs change; confirm current details with your lawyer, lender, accountant or the official source. REALTOR® and MLS® are trademarks of The Canadian Real Estate Association.</div>
+  <div class="legal">Rob Vettese, REALTOR®, {BROK}, 261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2. Each office independently owned and operated. Not intended to solicit buyers or sellers currently under contract. This guide is general information, not legal, tax, mortgage or financial advice. Rules and programs change; confirm current details with your lawyer, lender, accountant or the official source. REALTOR® and MLS® are trademarks of The Canadian Real Estate Association.</div>
 </div>'''
 
 

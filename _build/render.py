@@ -86,7 +86,7 @@ def fmt_date(d):
     dt=datetime.date.fromisoformat(d); return dt.strftime('%B ')+str(dt.day)+dt.strftime(', %Y')
 def words(b): return len(re.sub('<[^>]+>',' ',b).split())
 
-author={"@type":"Person","name":"Rob Vettese","jobTitle":"Real Estate Agent","worksFor":{"@type":"RealEstateAgent","name":BROK}}
+author={"@type":"Person","name":"Rob Vettese","jobTitle":"REALTOR®","worksFor":{"@type":"RealEstateAgent","name":BROK}}
 def card(p,depth=''):
     return f'''<a class="card" href="{depth}{p['slug']}.html"><div class="ci"><img src="../assets/photos/{p['img']}" alt="{p['imgalt']}" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">{p['cat']}</span><time datetime="{p['date']}">{fmt_date(p['date'])}</time></div><h2>{p['title']}</h2><p>{p['desc']}</p></div></a>'''
 
@@ -102,7 +102,7 @@ for p in POSTS:
   <div class="post-hero"><img src="../assets/photos/{p['img']}" alt="{p['imgalt']}" fetchpriority="high"></div>
   {p['body']}
   <div class="cta"><div><h2>Have Questions? Let's Talk.</h2><p>Call, text or send me a message. I'll get back to you personally.</p></div><a class="btn" href="../contact.html">Book a Consultation</a></div>
-  <p class="note">This article is general information, not legal, tax, financial or mortgage advice. Programs and rules change, so confirm current details with the official source or a qualified professional. Rob Vettese, Real Estate Agent, {BROK}.</p>
+  <p class="note">This article is general information, not legal, tax, financial or mortgage advice. Programs and rules change, so confirm current details with the official source or a qualified professional. Rob Vettese, REALTOR®, {BROK}.</p>
 </article>
 </div>
 <section class="related"><div class="wrap"><h2>More From the Blog</h2><div class="grid" style="padding-bottom:0">{''.join(card(q) for q in rel)}</div></div></section>'''

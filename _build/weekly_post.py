@@ -35,7 +35,7 @@ IMAGE_ALTS = {
     'areas.jpg': 'Waterfront homes in the Niagara Region', 'listing-3.jpg': 'Brick and stone home at dusk',
 }
 
-ABOUT_ROB = """Rob Vettese is a real estate agent with RE/MAX Niagara Realty Ltd., Brokerage, office at 261 Martindale Rd., Unit 14C, St. Catharines.
+ABOUT_ROB = """Rob Vettese is a REALTOR® with RE/MAX Niagara Realty Ltd., Brokerage, office at 261 Martindale Rd., Unit 14C, St. Catharines.
 Facts you may use (do not invent others): started in real estate in 2017 as a Leasing Representative at Orangelist while earning a
 Business Administration degree from Brock University; licensed REALTOR(R) since 2020; has guided over 100 clients; several awards for sales
 achievements; an investor himself; originally from Markham; has lived in Niagara for more than 12 years; serves the Niagara Region,

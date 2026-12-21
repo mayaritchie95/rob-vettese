@@ -76,7 +76,7 @@ def run(b):
 {quote("Buying a home can be overwhelming, but Rob made it look easy.", "Keydler Garcia · Buyer")}
 </section>
 <section class="blk" id="faq"><h2>Frequently Asked Questions</h2>{faq(BUYER_FAQ)}</section>'''
-    b.build('buying.html', 'Buying a Home in Niagara | Rob Vettese, Real Estate Agent',
+    b.build('buying.html', 'Buying a Home in Niagara | Rob Vettese, REALTOR®',
             "Buying a home in Niagara, Hamilton, Burlington or the GTA? Rob Vettese explains every step, from pre-approval to closing day. Free Buyer's Guide.",
             [('Buy', None)], 'Buying a Home', 'Clear guidance from pre-approval to closing day, so you can buy with confidence.',
             'dusk-4.jpg', body, schema=b.faq_schema(BUYER_FAQ),
@@ -108,7 +108,7 @@ def run(b):
 {quote("One of the things we appreciated most was his honest advice on pricing our home realistically for the current market.", "Teresa Buckle · Seller, Ridgeway")}
 </section>
 <section class="blk" id="faq"><h2>Frequently Asked Questions</h2>{faq(SELLER_FAQ)}</section>'''
-    b.build('selling.html', 'Selling Your Home in Niagara | Rob Vettese, Real Estate Agent',
+    b.build('selling.html', 'Selling Your Home in Niagara | Rob Vettese, REALTOR®',
             "Selling in Niagara, Hamilton, Burlington or the GTA? Honest pricing, a clear plan and full marketing from Rob Vettese. Free Seller's Guide and home evaluation.",
             [('Sell', None)], 'Selling Your Home', 'Honest pricing, a plan to get your home ready, and regular updates from listing to closing.',
             'listing-3.jpg', body, schema=b.faq_schema(SELLER_FAQ),
@@ -166,15 +166,15 @@ def run(b):
 <p><a class="go-link" href="investing.html">Investing with Rob<svg><use href="#i-arrow"/></svg></a></p>
 </section>
 <section class="blk prose rv-up"><h2>Backed by RE/MAX</h2>
-<p>I'm a Real Estate Agent with RE/MAX Niagara Realty Ltd., Brokerage, at 261 Martindale Rd. in St. Catharines. You get one-on-one service from me, with the reach and resources of the RE/MAX network behind every listing and every search.</p>
+<p>I'm a REALTOR® with RE/MAX Niagara Realty Ltd., Brokerage, at 261 Martindale Rd. in St. Catharines. You get one-on-one service from me, with the reach and resources of the RE/MAX network behind every listing and every search.</p>
 <div class="brk-card"><img src="assets/remax-niagara-white.webp" alt="RE/MAX Niagara Realty Ltd., Brokerage. Independently owned and operated." width="900" height="150" loading="lazy" decoding="async"></div>
 <div class="btns" style="margin-top:28px">{A('contact.html', "Let's Connect")}{A('testimonials.html', 'Read Client Reviews', 'btn line', False)}</div>
 </section>'''
-    b.build('about.html', 'About Rob Vettese | Real Estate Agent, RE/MAX Niagara Realty',
+    b.build('about.html', 'About Rob Vettese | REALTOR®, RE/MAX Niagara Realty',
             'Meet Rob Vettese: REALTOR® since 2020, Brock University graduate, investor and member of the Investment Team with RE/MAX Niagara Realty Ltd., Brokerage in St. Catharines.',
             [('About', None)], 'About Rob', 'Honest advice, an investor\'s perspective, and service that continues long after closing day.',
             'dusk-1.jpg', body,
-            schema={"@context": "https://schema.org", "@type": "Person", "name": "Rob Vettese", "jobTitle": "Real Estate Agent",
+            schema={"@context": "https://schema.org", "@type": "Person", "name": "Rob Vettese", "jobTitle": "REALTOR®",
                     "worksFor": {"@type": "RealEstateAgent", "name": b.BROK}, "alumniOf": "Brock University", "telephone": "+1-416-540-0175", "email": b.EMAIL,
                     "url": b.DOMAIN + "/about.html", "sameAs": ["https://www.instagram.com/robvettese/", b.GBP]},
             after=cta("I Look Forward to Working With You", "Whether you're months away or ready now, I'm happy to answer your questions.",
@@ -185,7 +185,7 @@ def run(b):
 <p class="lead">Buyers, sellers and investors I've had the chance to work with, in their own words. You can read more, or leave a review, on Google.</p></div>
 <div class="tm-grid" id="rvAll"></div>
 <div class="btns" style="margin-top:40px;justify-content:center"><a class="btn" href="{b.GBP}" target="_blank" rel="noopener">See Rob's Google Reviews<svg><use href="#i-arrow"/></svg></a></div>'''
-    b.build('testimonials.html', 'Client Reviews | Rob Vettese, Real Estate Agent in Niagara',
+    b.build('testimonials.html', 'Client Reviews | Rob Vettese, REALTOR® in Niagara',
             'Read reviews from buyers, sellers and investors who worked with Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage.',
             [('About', 'about.html'), ('Testimonials', None)], 'Testimonials', 'What clients say about working with me.',
             'dusk-5.jpg', body, aside=False,
@@ -197,7 +197,7 @@ def run(b):
     ct = ct[ct.index('<div class="ct">'):ct.index('</section>')]
     ct = ct.rsplit('</div>', 1)[0]  # drop the wrap's closing div
     body = f'<div id="contact">{ct}</div>'
-    b.build('contact.html', 'Contact Rob Vettese | Real Estate Agent, St. Catharines',
+    b.build('contact.html', 'Contact Rob Vettese | REALTOR®, St. Catharines',
             'Call, text, email or send Rob Vettese a message. RE/MAX Niagara Realty Ltd., Brokerage, 261 Martindale Rd., Unit 14C, St. Catharines, ON.',
             [('Contact', None)], "Let's Talk", "Whether you're months away or ready now, I'm happy to answer your questions.",
             'contact.jpg', body, aside=False)
@@ -303,15 +303,16 @@ def run(b):
     # ------------------------------------------------------------ IDX
     IDX_SEARCH = 'https://idx.myrealpage.com/wps/rest/67716/l/idx2/recip/tmpl~v2,idx_v2_map_pos~43.174295648745584%7C-79.27433400000001,idx_v2_map_radius~2/-/idx.browse.searchform/in.js'
     IDX_MAP = 'https://idx.myrealpage.com/wps/rest/67716/l/idx2/recip/tmpl~v2,idx_v2_map_pos~43.17429829749145%7C-79.27433400000001,idx_v2_map_radius~2/-/idx.search/in.js'
+    GUARD = open(b.ROOT + '/_build/idx_guard.html').read()
     note = '<p class="idx-note">Listing data is provided by the MLS® system and is deemed reliable but not guaranteed. Not intended to solicit buyers or sellers currently under contract.</p>'
     b.build('recip.html', 'Search MLS® Listings | Niagara, Hamilton & GTA | Rob Vettese',
             'Search MLS® listings for homes for sale across Niagara, Hamilton, Burlington and the GTA with Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage.',
             [('Properties', None), ('Search Listings', None)], 'Search Listings', 'Every MLS® listing across Niagara and beyond.', None,
-            f'<div class="mrp-embed"><script id="mrpscript" src="{IDX_SEARCH}" async></script></div>{note}', aside=False, plain=True)
+            f'<div class="mrp-embed">{GUARD}<script id="mrpscript" src="{IDX_SEARCH}" async></script></div>{note}', aside=False, plain=True)
     b.build('map-search.html', 'Map Search | Homes for Sale in Niagara | Rob Vettese',
             'Explore homes for sale on a map, neighbourhood by neighbourhood, across Niagara, Hamilton, Burlington and the GTA.',
             [('Properties', 'recip.html'), ('Map Search', None)], 'Map Search', 'Explore homes for sale neighbourhood by neighbourhood.', None,
-            f'<div class="mrp-embed"><script id="mrpscript" src="{IDX_MAP}" async></script></div>{note}', aside=False, plain=True)
+            f'<div class="mrp-embed">{GUARD}<script id="mrpscript" src="{IDX_MAP}" async></script></div>{note}', aside=False, plain=True)
 
     # ------------------------------------------------------------ AREAS
     AREAS = [
@@ -377,7 +378,7 @@ def run(b):
         ("i-sold", "Neighbour Sold Prices", "What homes on your street sold for", "neighbour-sold.html"),
         ("i-chart", "Investment Property Review", "Let's run the numbers on a rental", "investing.html")])}
 </section>'''
-        b.build(slug, f'Homes for Sale in {name} | Rob Vettese, Real Estate Agent',
+        b.build(slug, f'Homes for Sale in {name} | Rob Vettese, REALTOR®',
                 f'Buying, selling or investing in {name}? Local advice, homes for sale and free home evaluations from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage.',
                 [('Areas', 'areas.html'), (name, None)], name, lede, img, body,
                 schema={"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Rob Vettese, " + b.BROK, "areaServed": name,

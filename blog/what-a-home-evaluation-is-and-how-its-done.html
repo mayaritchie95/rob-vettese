@@ -32,17 +32,17 @@
   --r:18px;--r-sm:12px;--pill:999px;--wrap:1280px;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+:where(*:not(.mrp-embed *)){box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Manrope,system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.6;letter-spacing:-.01em;color:var(--charcoal);background:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-h1,h2,h3,h4{font-weight:400;color:var(--ink);letter-spacing:-.035em;line-height:1.06}
-h1{font-size:clamp(44px,6.4vw,92px)}
-h2{font-size:clamp(34px,4.4vw,60px)}
-h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.025em;line-height:1.2}
-p{color:var(--muted)}
+:where(img:not(.mrp-embed *)){display:block;max-width:100%}
+:where(a:not(.mrp-embed *)){color:inherit;text-decoration:none}
+:where(button:not(.mrp-embed *)){font:inherit}
+:where(h1:not(.mrp-embed *)),:where(h2:not(.mrp-embed *)),:where(h3:not(.mrp-embed *)),:where(h4:not(.mrp-embed *)){font-weight:400;color:var(--ink);letter-spacing:-.035em;line-height:1.06}
+:where(h1:not(.mrp-embed *)){font-size:clamp(44px,6.4vw,92px)}
+:where(h2:not(.mrp-embed *)){font-size:clamp(34px,4.4vw,60px)}
+:where(h3:not(.mrp-embed *)){font-size:clamp(22px,2vw,28px);letter-spacing:-.025em;line-height:1.2}
+:where(p:not(.mrp-embed *)){color:var(--muted)}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
 .section{padding:clamp(96px,12vw,168px) 0}
 .pt0{padding-top:0}
@@ -731,7 +731,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 @media (max-width:860px){.blog .grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.blog .grid{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a Home Evaluation Is and How It's Done", "description": "What goes into a home evaluation, how it differs from an appraisal or an online estimate, and how to prepare so you get a realistic number.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "name": "Rob Vettese", "jobTitle": "Real Estate Agent", "worksFor": {"@type": "RealEstateAgent", "name": "RE/MAX Niagara Realty Ltd., Brokerage"}}, "publisher": {"@type": "RealEstateAgent", "name": "Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage"}, "image": "https://www.robvettese.com/assets/photos/listing-2.jpg", "mainEntityOfPage": "https://www.robvettese.com/blog/what-a-home-evaluation-is-and-how-its-done.html", "inLanguage": "en-CA"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a Home Evaluation Is and How It's Done", "description": "What goes into a home evaluation, how it differs from an appraisal or an online estimate, and how to prepare so you get a realistic number.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "name": "Rob Vettese", "jobTitle": "REALTOR®", "worksFor": {"@type": "RealEstateAgent", "name": "RE/MAX Niagara Realty Ltd., Brokerage"}}, "publisher": {"@type": "RealEstateAgent", "name": "Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage"}, "image": "https://www.robvettese.com/assets/photos/listing-2.jpg", "mainEntityOfPage": "https://www.robvettese.com/blog/what-a-home-evaluation-is-and-how-its-done.html", "inLanguage": "en-CA"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to Content</a>
@@ -755,7 +755,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
   <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16zM10 20.5a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></symbol>
   <symbol id="i-sold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 21V3M5 5h13l-2 4 2 4H5"/></symbol>
-  <symbol id="i-val" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M12 11v6M10 12.5c0-.8.9-1.5 2-1.5s2 .7 2 1.5-.9 1.2-2 1.5-2 .7-2 1.5.9 1.5 2 1.5 2-.7 2-1.5"/></symbol>
+  <symbol id="i-val" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M14 11.6c-.4-.6-1.1-1-2-1-1.1 0-2 .6-2 1.45s.9 1.25 2 1.5 2 .65 2 1.5-.9 1.45-2 1.45c-.9 0-1.6-.4-2-1M12 9.4v1.2M12 16v1.2"/></symbol>
 </defs></svg>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -821,7 +821,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 
 <p>If you'd like to know what your home could be worth, I'm happy to prepare an evaluation for you, with no pressure and no obligation.</p>
   <div class="cta"><div><h2>Have Questions? Let's Talk.</h2><p>Call, text or send me a message. I'll get back to you personally.</p></div><a class="btn" href="../contact.html">Book a Consultation</a></div>
-  <p class="note">This article is general information, not legal, tax, financial or mortgage advice. Programs and rules change, so confirm current details with the official source or a qualified professional. Rob Vettese, Real Estate Agent, RE/MAX Niagara Realty Ltd., Brokerage.</p>
+  <p class="note">This article is general information, not legal, tax, financial or mortgage advice. Programs and rules change, so confirm current details with the official source or a qualified professional. Rob Vettese, REALTOR®, RE/MAX Niagara Realty Ltd., Brokerage.</p>
 </article>
 </div>
 <section class="related"><div class="wrap"><h2>More from the Blog</h2><div class="grid" style="padding-bottom:0"><a class="card" href="bridge-financing-explained-for-move-up-buyers.html"><div class="ci"><img src="../assets/photos/alerts.jpg" alt="Bright living space with armchair" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">Buying</span><time datetime="2026-12-14">December 14, 2026</time></div><h2>Bridge Financing Explained for Move-Up Buyers</h2><p>Bridge financing can cover the gap when your purchase closes before your sale. Here's how it works, what to ask, and the alternatives to consider.</p></div></a><a class="card" href="selling-in-markham-and-buying-in-niagara-how-to-time-two-moves.html"><div class="ci"><img src="../assets/photos/areas.jpg" alt="Waterfront homes in the Niagara Region" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">Relocating</span><time datetime="2026-12-14">December 14, 2026</time></div><h2>Selling in Markham and Buying in Niagara: How to Time Two Moves</h2><p>Moving from Markham or the GTA to Niagara? How to decide whether to sell or buy first, what bridge financing is, and how to line up both closings.</p></div></a><a class="card" href="hamilton-or-niagara-how-to-decide-where-to-buy.html"><div class="ci"><img src="../assets/photos/listing-1.jpg" alt="Modern home at dusk" loading="lazy" decoding="async"></div><div class="cb"><div class="cmeta"><span class="eyebrow">Buying</span><time datetime="2026-12-14">December 14, 2026</time></div><h2>Hamilton or Niagara: How to Decide Where to Buy</h2><p>Torn between Hamilton and Niagara for your next home? Here are the questions I walk buyers through: commute, lifestyle, home types and the true monthly cost.</p></div></a></div></div></section>
@@ -851,12 +851,12 @@ section[id],#calculator,#top{scroll-margin-top:90px}
       </div>
       <div class="f-brk"><img src="../assets/remax-niagara-white.webp" alt="RE/MAX Niagara Realty Ltd., Brokerage. Independently owned and operated." width="900" height="150" loading="lazy" decoding="async"></div>
       <div class="f-legal">
-        <p>© <span id="yr">2026</span> Rob Vettese, Real Estate Agent, RE/MAX Niagara Realty Ltd., Brokerage, 261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2. Each office independently owned and operated. Not intended to solicit buyers or sellers currently under contract. The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA.</p>
+        <p>© <span id="yr">2026</span> Rob Vettese, REALTOR®, RE/MAX Niagara Realty Ltd., Brokerage, 261 Martindale Rd., Unit 14C, St. Catharines, ON L2W 1A2. Each office independently owned and operated. Not intended to solicit buyers or sellers currently under contract. The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA.</p>
         <nav class="legal-links" aria-label="Legal"><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Use</a><a href="../accessibility.html">Accessibility</a></nav>
       </div>
     </div>
   </div>
 </footer>
-<script src="../assets/js/site.js?v=20261221b" defer></script>
+<script src="../assets/js/site.js?v=20261221c" defer></script>
 </body>
 </html>
