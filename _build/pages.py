@@ -31,32 +31,11 @@ GUIDES = {
 }
 
 # ---------------------------------------------------------------- homepage parts
-HOME = open(os.path.join(ROOT, 'index.html')).read()
-
-
-def grab(start, end, s=HOME):
-    a = s.index(start)
-    b = s.index(end, a) + len(end)
-    return s[a:b]
-
-
-STYLE = grab('<style>', '</style>')
-SPRITE = grab('<svg width="0" height="0"', '</defs></svg>')
-HEADER = grab('<header class="nav" id="nav">', '</header>')
-FOOTER = grab('<footer class="footer">', '</footer>')
-MBAR = grab('<nav class="mbar"', '</nav>')
-HEAD_LINKS = grab('<link rel="icon"', '>') + '\n' + grab('<link rel="apple-touch-icon"', '>') + '\n' + \
-    grab('<link rel="preconnect" href="https://fonts.googleapis.com">', '</noscript>')
-
-
-def fix_anchors(block):
-    """Homepage-only #anchors become links back to the homepage section."""
-    block = block.replace('href="#contact"', 'href="contact.html"')
-    return re.sub(r'href="#(?!i-)([a-z][\w-]*)"', r'href="index.html#\1"', block)
-
-
-FOOTER_P = fix_anchors(FOOTER)
-MBAR_P = MBAR.replace('href="#contact"', 'href="contact.html"')
+import shell  # noqa: E402
+STYLE, SPRITE = shell.STYLE, shell.SPRITE
+HEAD_LINKS = shell.head_links()
+FOOTER_P = shell.footer()
+MBAR_P = shell.mbar()
 
 PAGE_CSS = '''
 /* ---------- inner pages ---------- */
@@ -149,6 +128,7 @@ PAGE_CSS = '''
 .chk label{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;background:var(--cream);min-height:40px}
 .chk input{accent-color:var(--navy);width:16px;height:16px}
 .mrp-embed{min-height:640px;margin-top:10px}
+.phero.plain+.section{padding-top:clamp(40px,5vw,64px)}
 .idx-note{font-size:13px;color:var(--muted);margin-top:28px;line-height:1.6}
 .tm-grid{columns:2;column-gap:18px}
 .tm-grid>.tm-card{break-inside:avoid;margin-bottom:18px;display:block}
@@ -170,6 +150,16 @@ PAGE_CSS = '''
 .area-card h3{font-size:24px;margin-bottom:8px}
 .area-card p{font-size:15px;color:var(--muted);line-height:1.6}
 .area-card .go-link{margin-top:14px}
+/* legal pages */
+.legal-doc{max-width:820px}
+.legal-doc .date{color:var(--muted);font-size:15px;margin-bottom:28px}
+.legal-doc .box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:36px}
+.legal-doc h2{font-size:clamp(22px,2.2vw,26px);font-weight:500;margin:44px 0 12px}
+.legal-doc h3{font-size:19px;font-weight:500;margin:26px 0 8px}
+.legal-doc p{margin-bottom:14px;font-size:16.5px;line-height:1.75;color:var(--charcoal)}
+.legal-doc ul{margin:0 0 16px 22px;list-style:disc}
+.legal-doc li{margin-bottom:6px;line-height:1.7}
+.legal-doc a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1020px){.pl{grid-template-columns:minmax(0,1fr)}.side{position:static;display:grid;grid-template-columns:1fr 1fr}.scard .sc-img{display:none}}
 @media (max-width:760px){.tm-grid{columns:1}.cards2,.cards3,.towns-grid,.areas-list{grid-template-columns:1fr}.side{grid-template-columns:1fr}.gcard{grid-template-columns:96px 1fr}.gcard .gtxt{grid-column:1/-1}.pform .fg{grid-template-columns:1fr}.st{grid-template-columns:44px 1fr;padding:20px}.phero::after{background:linear-gradient(0deg,rgba(27,42,65,.94) 0%,rgba(27,42,65,.7) 60%,rgba(27,42,65,.45) 100%)}}
 '''
@@ -306,9 +296,7 @@ def page(slug, title, desc, crumbs, h1, sub, img, body, aside=True, hero_btns=''
           [{"@type": "ListItem", "position": i + 2, "name": t, "item": f'{DOMAIN}/{u or slug}'} for i, (t, u) in enumerate(crumbs)]}
     schemas = [bc] + ([schema] if isinstance(schema, dict) else (schema or []))
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
-    header = HEADER.replace('href="#contact"', 'href="contact.html"')
-    # mark the current section in the nav
-    header = header.replace(f'<a href="{slug}">', f'<a href="{slug}" class="on" aria-current="page">', 1)
+    header = shell.header(slug)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -343,7 +331,7 @@ def page(slug, title, desc, crumbs, h1, sub, img, body, aside=True, hero_btns=''
 </main>
 {MBAR_P}
 {FOOTER_P}
-<script src="assets/js/site.js?v={V}" defer></script>
+{shell.script()}
 </body>
 </html>
 '''

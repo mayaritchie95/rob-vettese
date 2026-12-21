@@ -76,6 +76,11 @@
     // Dropdowns: open on hover (CSS) and on keyboard/tap via the toggle button
     nav.querySelectorAll('.has-dd > button').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var li=b.parentElement,o=!li.classList.contains('dd-open');nav.querySelectorAll('.has-dd').forEach(function(x){x.classList.remove('dd-open');x.querySelector('button').setAttribute('aria-expanded',false)});li.classList.toggle('dd-open',o);b.setAttribute('aria-expanded',o)})});
     document.addEventListener('click',function(e){if(!e.target.closest('.has-dd'))nav.querySelectorAll('.has-dd').forEach(function(x){x.classList.remove('dd-open')})});
+    // Touch screens (tablets in landscape): first tap on a menu label opens its dropdown, second tap follows the link
+    if(window.matchMedia('(hover: none)').matches){
+      nav.querySelectorAll('.has-dd > a').forEach(function(a){a.addEventListener('click',function(e){var li=a.parentElement;
+        if(!li.classList.contains('dd-open')){e.preventDefault();nav.querySelectorAll('.has-dd').forEach(function(x){x.classList.remove('dd-open')});li.classList.add('dd-open');li.querySelector('button').setAttribute('aria-expanded',true)}})});
+    }
     document.addEventListener('keydown',function(e){if(e.key==='Escape')nav.querySelectorAll('.has-dd').forEach(function(x){x.classList.remove('dd-open')})});
   }
 

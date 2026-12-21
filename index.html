@@ -842,12 +842,13 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 .nav-links>li{position:relative;display:flex;align-items:center}
 .has-dd>button{background:none;border:0;padding:6px 2px 6px 3px;margin-left:1px;color:var(--navy);cursor:pointer;display:inline-flex;min-height:32px;align-items:center}
 .has-dd>button svg{width:13px;height:13px;transition:transform .18s}
-.dd{position:absolute;top:100%;left:-18px;min-width:240px;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(27,42,65,.14);padding:10px;margin-top:10px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s;z-index:70}
-.dd::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-.dd a{display:block;padding:10px 12px;border-radius:9px;font-size:14.5px;white-space:nowrap}
+.dd{position:absolute;top:100%;left:50%;min-width:236px;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(27,42,65,.14);padding:8px;margin-top:14px;opacity:0;visibility:hidden;transform:translate(-50%,-4px);transition:opacity .16s,transform .16s,visibility .16s;z-index:70}
+.dd::after{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;background:var(--paper);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.dd a{display:block;text-align:left;padding:10px 14px;border-radius:9px;font-size:14.5px;white-space:nowrap}
 .dd a::after{display:none}
 .dd a:hover,.dd a:focus-visible{background:var(--cream)}
-.has-dd:hover>.dd,.has-dd:focus-within>.dd,.has-dd.dd-open>.dd{opacity:1;visibility:visible;transform:none}
+.has-dd:hover>.dd,.has-dd:focus-within>.dd,.has-dd.dd-open>.dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .has-dd:hover>button svg,.has-dd.dd-open>button svg{transform:rotate(180deg)}
 .nav-links a.on{color:var(--brass-ink)}
 @media (max-width:1240px){.nav-tel{display:none}.nav-l{gap:30px}.nav-links{gap:18px}}
@@ -896,6 +897,8 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 /* Brokerage logo in footer */
 .f-brk{padding:32px 0;border-top:1px solid var(--line-light);display:flex;justify-content:flex-start}
 .f-brk img{width:min(300px,70vw);height:auto;opacity:.92}
+
+.home-idx{min-height:120px;margin-bottom:40px}
 </style>
 </head>
 <body>
@@ -1062,6 +1065,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
       <div><span class="eyebrow">Properties</span><h2>Search Homes for Sale</h2></div>
       <p class="lead">Browse every MLS® listing across Niagara, Hamilton, Burlington and the GTA.</p>
     </div>
+    <div class="mrp-embed home-idx"><!-- myRealPage: IDX search --><script id="mrpscript" src="https://idx.myrealpage.com/wps/rest/67716/l/idx2/recip/tmpl~v2,idx_v2_map_pos~43.174295648745584%7C-79.27433400000001,idx_v2_map_radius~2/-/idx.browse.searchform/in.js" async></script></div>
     <div class="listings">
       <a class="lst idx rv-up" href="recip.html">
         <div class="img"><img src="assets/photos/listing-1.jpg" alt="Modern home at dusk" loading="lazy" decoding="async"></div>
@@ -1329,6 +1333,6 @@ section[id],#calculator,#top{scroll-margin-top:90px}
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261221" defer></script>
+<script src="assets/js/site.js?v=20261221b" defer></script>
 </body>
 </html>

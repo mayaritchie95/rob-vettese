@@ -47,6 +47,7 @@ INVESTOR_FAQ = [
 
 
 def run(b):
+    legal(b)
     A, steps, faq, tools, quote, icards, dots, cta = b.a, b.steps, b.faq, b.tools, b.quote, b.icards, b.dots, b.cta
     BTN_CALL = f'<a href="{b.TEL}" class="btn line-light">Call {b.PHONE}</a>'
 
@@ -391,3 +392,11 @@ def run(b):
             [('Areas', None)], 'Areas I Serve', 'My office is in St. Catharines, and I help clients across the Niagara Region and surrounding areas.',
             'areas.jpg', f'<div class="areas-list">{cards}</div>', aside=False,
             after=cta("Not Sure Where to Look?", "Tell me what matters to you, and I'll help you compare areas honestly.", A('contact.html', 'Book a Consultation', 'btn cream') + BTN_CALL))
+
+
+def legal(b):
+    import json
+    meta = json.load(open(b.ROOT + '/_build/legal/meta.json'))
+    for n, m in meta.items():
+        body = '<div class="legal-doc">' + open(b.ROOT + f'/_build/legal/{n}.html').read() + '</div>'
+        b.build(f'{n}.html', m['title'], m['desc'], [('Legal', None), (m['h1'], None)], m['h1'], None, None, body, aside=False, plain=True)
