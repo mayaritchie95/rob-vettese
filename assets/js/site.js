@@ -6,37 +6,37 @@
   var EMAIL='Robv@remaxniagara.ca';
   var $=function(id){return document.getElementById(id)};
   var reviews;window.RV_REVIEWS=reviews=[
-    {name:"Vanja Klimowicz",meta:"Buyer",title:"Attentive, Professional and Proactive",text:[
+    {name:"Vanja K.",meta:"Buyer",title:"Attentive, Professional and Proactive",text:[
       "We had the pleasure of working with Rob for over a year in our search for a new home. From day one, Rob was incredibly attentive to our needs, even as our priorities shifted and the market evolved throughout the process. He was consistently professional, courteous, and always seemed to have an answer to our questions or took the time to find one.",
       "We particularly appreciated the extensive market research he conducted on our behalf and the insight he provided along the way. As we narrowed our search and ultimately found the right home, Rob was proactive in moving things along in a timely manner while working to secure the best possible deal for us.",
       "We’re excited to settle into our new home and are incredibly grateful for all of Rob’s time and effort! We’ll certainly be working with him again in the future and would highly recommend him to anyone looking to buy or sell a home."]},
-    {name:"Teresa Buckle",meta:"Seller · Ridgeway, ON",title:"An Outstanding Real Estate Agent",text:[
+    {name:"Teresa B.",meta:"Seller · Ridgeway, ON",title:"An Outstanding Real Estate Agent",text:[
       "Rob Vettese is truly an exceptional real estate agent, and we couldn’t have asked for a better person to guide us through the sale of our home in Ridgeway, Ontario. His professionalism was absolutely amazing from start to finish. We were so impressed with his knowledge, honesty, communication, and the confidence he gave us throughout the entire process. Rob genuinely cares about his clients, and that really shines through in everything he does.",
       "One of the things we appreciated most was his honest advice on pricing our home realistically for the current market. His knowledge of the local market helped us make an informed decision and gave us confidence that we were taking the right approach.",
       "Throughout the sale, Rob kept us informed, answered our questions, and reassured us every step of the way. We always felt we were in good hands and truly appreciated his patience, dedication, and genuine care. He made what can often be a stressful experience feel so much easier.",
       "We would wholeheartedly recommend Rob to anyone looking to buy or sell a home in Ridgeway or the surrounding area. If you’re looking for an agent who is 100% professional, knowledgeable, trustworthy, and committed to his clients, Rob is absolutely the person to call.",
       "Thank you, Rob, for everything you did for us. We truly appreciate your hard work and dedication, and we wouldn’t hesitate to recommend you to our family and friends. You made a real difference in our experience, and we are so grateful to have had you as our agent! ❤️"]},
-    {name:"Jainil Sanghvi",meta:"Investor · Niagara Region",title:"Data Driven and Highly Experienced",text:[
+    {name:"Jainil S.",meta:"Investor · Niagara Region",title:"Data Driven and Highly Experienced",text:[
       "Rob is one of the best realtors in the area. He is really data driven and highly experienced in the local market (with his experience as an investor for a long time and as a realtor helping others reach their goals). Love his attention to details and the hard working nature. He truly has his clients' needs as the top priority. With us having serious doubts about the timing of investment and worries about interest rate hikes, he guided us through everything with focus on data and the overall market trends. That gave us a lot of confidence on our decision.",
       "We would recommend him for anyone who is buying or selling residential real estate in the Niagara region"]},
-    {name:"Jim Ginwalla",meta:"Investment Property Owner",title:"No Nonsense, Down to Business",text:[
+    {name:"Jim G.",meta:"Investment Property Owner",title:"No Nonsense, Down to Business",text:[
       "Rob has looked after our investment property for years and ensured that only the best tenants were selected. Every single tenant paid every months rent on time, and this is totally attributed to his strict selection standards. When we decided to sell the property, we automatically only thought of Rob. He worked hard for us in this market and made sure that we got the best deal possible.",
       "If you are looking for an experienced, realtor with a no nonsense/down to business attitude, Rob’s the right person for you. My family and I highly recommend his services!"]},
-    {name:"Keydler Garcia",meta:"Buyer",title:"Rob Made It Look Easy",text:[
+    {name:"Keydler G.",meta:"Buyer",title:"Rob Made It Look Easy",text:[
       "Buying a home can be overwhelming, but Rob made it look easy. Their guidance and support were top-notch throughout the entire process. They went above and beyond to ensure everything stayed on track and kept me informed every step of the way. If you are looking for someone who is patient, expert, and truly cares about their clients, look no further!"]},
-    {name:"Kristin Lawrie",meta:"Seller & Buyer",title:"Easy and Stress Free",text:[
+    {name:"Kristin L.",meta:"Seller & Buyer",title:"Easy and Stress Free",text:[
       "Rob was a pleasure to work with and I would highly recommend him and his team! He is extremely knowledgeable and went above and beyond to ensure our needs were met throughout the process of selling and buying our new home. He was able to connect us with contractors for renovations and other trustworthy professionals when needed, which made the entire process easy and stress free. He truly puts his clients first and is someone you can trust!",
       "Thank you, Rob!"]},
     {name:"Advanced Exhibitions",meta:"Seller · 2026",title:"Sold Within Three Weeks",text:[
       "Working with Rob to sell my property was a great experience. He's professional, reliable, and always on top of market trends. Selling in 2026 wasn't easy, but Rob sold my home within three weeks at the price he had promised. When issues came up, he handled them quickly and kept them from becoming bigger problems. He also connected me with trusted contractors who got the property market-ready fast. I highly recommend him!"]}
   ];
   var pulls=[
-    {q:"From day one, Rob was incredibly attentive to our needs.",n:"Vanja Klimowicz",m:"Buyer"},
-    {q:"His professionalism was absolutely amazing from start to finish.",n:"Teresa Buckle",m:"Seller · Ridgeway"},
-    {q:"He is really data driven and highly experienced in the local market.",n:"Jainil Sanghvi",m:"Investor · Niagara"},
-    {q:"Buying a home can be overwhelming, but Rob made it look easy.",n:"Keydler Garcia",m:"Buyer"},
-    {q:"He worked hard for us in this market and made sure that we got the best deal possible.",n:"Jim Ginwalla",m:"Investment Property Owner"},
-    {q:"He truly puts his clients first and is someone you can trust!",n:"Kristin Lawrie",m:"Seller & Buyer"},
+    {q:"From day one, Rob was incredibly attentive to our needs.",n:"Vanja K.",m:"Buyer"},
+    {q:"His professionalism was absolutely amazing from start to finish.",n:"Teresa B.",m:"Seller · Ridgeway"},
+    {q:"He is really data driven and highly experienced in the local market.",n:"Jainil S.",m:"Investor · Niagara"},
+    {q:"Buying a home can be overwhelming, but Rob made it look easy.",n:"Keydler G.",m:"Buyer"},
+    {q:"He worked hard for us in this market and made sure that we got the best deal possible.",n:"Jim G.",m:"Investment Property Owner"},
+    {q:"He truly puts his clients first and is someone you can trust!",n:"Kristin L.",m:"Seller & Buyer"},
     {q:"He's professional, reliable, and always on top of market trends.",n:"Advanced Exhibitions",m:"Seller"}
   ];
   var esc=function(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML};

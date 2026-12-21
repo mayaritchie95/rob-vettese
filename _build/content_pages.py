@@ -73,7 +73,7 @@ def run(b):
         ("i-home", "Property Tax Calculator", "Annual taxes in Niagara, Hamilton, Burlington or Markham", "mortgage-calculator.html#taxcalc")])}
 </section>
 <section class="blk"><h2>What Buyers Say</h2>
-{quote("Buying a home can be overwhelming, but Rob made it look easy.", "Keydler Garcia · Buyer")}
+{quote("Buying a home can be overwhelming, but Rob made it look easy.", "Keydler G. · Buyer")}
 </section>
 <section class="blk" id="faq"><h2>Frequently Asked Questions</h2>{faq(BUYER_FAQ)}</section>'''
     b.build('buying.html', 'Buying a Home in Niagara | Rob Vettese, REALTOR®',
@@ -105,7 +105,7 @@ def run(b):
         ("i-home", "Property Tax Calculator", "Useful when you're planning your next move", "mortgage-calculator.html#taxcalc")])}
 </section>
 <section class="blk"><h2>What Sellers Say</h2>
-{quote("One of the things we appreciated most was his honest advice on pricing our home realistically for the current market.", "Teresa Buckle · Seller, Ridgeway")}
+{quote("One of the things we appreciated most was his honest advice on pricing our home realistically for the current market.", "Teresa B. · Seller, Ridgeway")}
 </section>
 <section class="blk" id="faq"><h2>Frequently Asked Questions</h2>{faq(SELLER_FAQ)}</section>'''
     b.build('selling.html', 'Selling Your Home in Niagara | Rob Vettese, REALTOR®',
@@ -138,7 +138,7 @@ def run(b):
         ("Lease and Manage", "From marketing the unit to screening and placing a tenant, I help you start on the right foot.")])}
 </section>
 <section class="blk"><h2>What Investors Say</h2>
-{quote("Rob has looked after our investment property for years and ensured that only the best tenants were selected.", "Jim Ginwalla · Investment Property Owner")}
+{quote("Rob has looked after our investment property for years and ensured that only the best tenants were selected.", "Jim G. · Investment Property Owner")}
 </section>
 <section class="blk" id="faq"><h2>Frequently Asked Questions</h2>{faq(INVESTOR_FAQ)}</section>'''
     b.build('investing.html', 'Real Estate Investing in Niagara | Rob Vettese, Investment Team',

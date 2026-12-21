@@ -428,8 +428,8 @@ async def sellers(b):
     d.end()
 
     quotes = ('<div style="margin-top:12pt;padding-top:10pt;border-top:.6pt solid var(--line)"><span class="eyebrow">What My Clients Say</span><div style="height:6pt"></div><div class="quotes">'
-              '<div class="quote"><p>“One of the things we appreciated most was his honest advice on pricing our home realistically for the current market. His knowledge of the local market helped us make an informed decision and gave us confidence that we were taking the right approach.”</p><cite>Teresa Buckle · Seller, Ridgeway</cite></div>'
-              '<div class="quote"><p>“When we decided to sell the property, we automatically only thought of Rob. He worked hard for us in this market and made sure that we got the best deal possible.”</p><cite>Jim Ginwalla · Investment property owner</cite></div></div></div>')
+              '<div class="quote"><p>“One of the things we appreciated most was his honest advice on pricing our home realistically for the current market. His knowledge of the local market helped us make an informed decision and gave us confidence that we were taking the right approach.”</p><cite>Teresa B. · Seller, Ridgeway</cite></div>'
+              '<div class="quote"><p>“When we decided to sell the property, we automatically only thought of Rob. He worked hard for us in this market and made sure that we got the best deal possible.”</p><cite>Jim G. · Investment property owner</cite></div></div></div>')
     cov = b.cover("Ontario Home Seller's Guide",
                   'Pricing, prep, marketing, offers, costs and closing day, with a clear plan at every step.',
                   os.path.join(b.ASSETS, 'photos/sell.jpg'), 'Current as of December 2026')
