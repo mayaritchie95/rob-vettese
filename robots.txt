@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://robvettese.com/sitemap.xml
+Sitemap: https://www.robvettese.com/sitemap.xml

@@ -19,7 +19,7 @@ This is the same setup as Christian Sorrell's site: GitHub Actions writes one po
 1. **GitHub:** create a private repo (for example `robvettese-site`) and upload everything in this folder, including the hidden `.github` folder and `.vercelignore`.
 2. **API key:** use Maya's Anthropic key (the same one behind `SELL_WITH_SORRELL_BLOGS`), or create a new one in the same Anthropic Console account. In the repo, go to **Settings → Secrets and variables → Actions → New repository secret**, name it `ROB_VETTESE_BLOGS` (same pattern as `SELL_WITH_SORRELL_BLOGS` on Christian's repo), and paste the key.
 3. **Vercel:** create a new project from the repo. Framework preset: **Other**. No build command, and the output directory is the repo root. Add Rob's domain under **Settings → Domains**.
-4. **Domain:** in `_build/config.json`, change `https://robvettese.com` to Rob's real domain. Do the same in `index.html`, `robots.txt` and `sitemap.xml`.
+4. **Domain:** in `_build/config.json`, change `https://www.robvettese.com` to Rob's real domain. Do the same in `index.html`, `robots.txt` and `sitemap.xml`.
 5. **Test:** go to **Actions → Weekly blog post → Run workflow**. A new post should appear in the repo and on the site within a few minutes.
 
 ## Day to day
