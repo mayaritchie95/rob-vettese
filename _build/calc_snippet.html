@@ -1,0 +1,50 @@
+    <div class="calc rv-up" id="calculator">
+      <div class="calc-in">
+        <span class="eyebrow">Mortgage calculator</span>
+        <h3>Estimate Your Monthly Payment</h3>
+        <p>Type a price or move the sliders to see an estimate.</p>
+        <div class="rg"><div class="rg-top"><label for="m-price-in">Purchase Price</label><span class="money-in"><span>$</span><input type="text" id="m-price-in" inputmode="numeric" autocomplete="off" value="750,000" aria-label="Purchase price in dollars"></span></div><input type="range" aria-label="Purchase price slider" id="m-price" min="200000" max="3000000" step="5000" value="750000"></div>
+        <div class="rg"><div class="rg-top"><label for="m-down">Down Payment</label><output id="o-down"></output></div><input type="range" id="m-down" min="5" max="50" step="1" value="20"></div>
+        <div class="rg"><div class="rg-top"><label for="m-rate">Interest Rate</label><output id="o-rate"></output></div><input type="range" id="m-rate" min="1" max="9" step="0.05" value="4.5"></div>
+        <div class="rg" style="margin-bottom:0"><div class="rg-top"><label>Amortization</label></div>
+          <div class="amort" id="amort" data-seg><span class="seg-ind" aria-hidden="true"></span><button type="button" data-y="20">20 Years</button><button type="button" class="on" data-y="25">25 Years</button><button type="button" data-y="30">30 Years</button></div></div>
+      </div>
+      <div class="calc-out on-dark">
+        <span class="eyebrow">Estimated payment</span>
+        <div class="big" id="o-pay">$0</div>
+        <div class="per">per month</div>
+        <div class="crow">
+          <div><span>Down Payment</span><b id="o-downamt"></b></div>
+          <div><span>Mortgage Amount</span><b id="o-loan"></b></div>
+          <div><span>Total Interest Over Amortization</span><b id="o-int"></b></div>
+        </div>
+        <p class="cnote">Estimate only, using Canadian semi-annual compounding. Doesn't include mortgage default insurance (required with less than 20% down), property taxes, condo fees or closing costs. Talk to a lender or mortgage broker for exact numbers.</p>
+      </div>
+    </div>
+    <div class="calc rv-up" id="taxcalc">
+      <div class="calc-in">
+        <span class="eyebrow">Property Tax Calculator</span>
+        <h3>Estimate Your Annual Property Taxes</h3>
+        <p>Choose a municipality and enter your MPAC assessed value. That's the value on your assessment notice, not your home's market price.</p>
+        <div class="rg"><div class="rg-top"><label for="t-mun">Municipality</label></div>
+          <div class="fi"><select id="t-mun">
+            <option value="1.842187" data-src="City of St. Catharines, 2026 urban residential rate">St. Catharines (Urban)</option>
+            <option value="1.557234" data-src="City of Hamilton By-law 26-064, former City of Hamilton, urban with full-time fire">Hamilton (Former City, Urban)</option>
+            <option value="1.01529" data-src="City of Burlington 2026 Approved Budget, urban residential (City + Halton + Education)">Burlington (Urban)</option>
+            <option value="0.722889" data-src="City of Markham, 2026 residential rate (City + York Region + Education)">Markham</option>
+            <option value="" data-src="Enter the total residential rate from your municipality's website or tax bill">Other: Enter Your Own Rate</option>
+          </select></div></div>
+        <div class="rg"><div class="rg-top"><label for="t-val">MPAC Assessed Value</label><span class="money-in"><span>$</span><input type="text" id="t-val" inputmode="numeric" autocomplete="off" value="400,000" aria-label="Assessed value in dollars"></span></div></div>
+        <div class="rg" style="margin-bottom:0"><div class="rg-top"><label for="t-rate">Total Residential Tax Rate</label><span class="money-in"><input type="text" id="t-rate" inputmode="decimal" autocomplete="off" value="1.842187" aria-label="Tax rate in percent" style="width:8ch"><span>%</span></span></div></div>
+      </div>
+      <div class="calc-out on-dark">
+        <span class="eyebrow">Estimated property tax</span>
+        <div class="big" id="t-year">$0</div>
+        <div class="per">per year</div>
+        <div class="crow">
+          <div><span>Per Month</span><b id="t-month"></b></div>
+          <div><span>Rate Used</span><b id="t-ruse"></b></div>
+        </div>
+        <p class="cnote"><span id="t-src"></span>. Estimate only. Rates change every year and can vary by area within a municipality. Your actual bill may also include local charges, and Ontario assessments may differ from today's market value. Check your municipality's website or tax bill for exact figures.</p>
+      </div>
+    </div>

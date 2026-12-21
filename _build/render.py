@@ -1,6 +1,6 @@
 """Renders blog/index.html, every post page and sitemap.xml from blog/posts.json.
 Run from the repo root: python _build/render.py"""
-import sys, json, re, html, os, datetime
+import json, os, sys, re, html, datetime
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from titlecase import apply
 SITE=os.path.dirname(HERE)+'/'
@@ -101,16 +101,16 @@ def shell(title,desc,canon,body,schema,depth='../'):
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol></defs></svg>
 <header class="top"><div class="wrap">
   <a href="{depth}index.html" aria-label="Rob Vettese — home"><img src="{depth}assets/logo-horizontal-navy.png?v=20261214b" alt="Rob Vettese" width="1669" height="450"></a>
-  <nav aria-label="Main"><a href="{depth}index.html#about" class="hide-m">About</a><a href="{depth}index.html#listings" class="hide-m">Properties</a><a href="{depth}blog/">Blog</a><a href="{depth}index.html#contact" class="btn">Book a Consultation</a></nav>
+  <nav aria-label="Main"><a href="{depth}recip.html" class="hide-m">Properties</a><a href="{depth}buying.html" class="hide-m">Buy</a><a href="{depth}selling.html" class="hide-m">Sell</a><a href="{depth}investing.html" class="hide-m">Invest</a><a href="{depth}about.html" class="hide-m">About</a><a href="{depth}blog/">Blog</a><a href="{depth}contact.html" class="btn">Book a Consultation</a></nav>
 </div></header>
 <main>
 {body}
 </main>
-<nav class="mbar" aria-label="Quick contact"><a class="btn line" href="tel:+14165400175"><svg width="16" height="16"><use href="#i-phone"/></svg>Call</a><a class="btn" href="{depth}index.html#contact">Book a Consultation</a></nav>
+<nav class="mbar" aria-label="Quick contact"><a class="btn line" href="tel:+14165400175"><svg width="16" height="16"><use href="#i-phone"/></svg>Call</a><a class="btn" href="{depth}contact.html">Book a Consultation</a></nav>
 <footer class="foot"><div class="wrap">
   <p>© 2026 Rob Vettese, Real Estate Agent, {BROK}, {ADDR}. Each office independently owned and operated. Not intended to solicit buyers or sellers currently under contract.</p>
   <p>The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA.</p>
-  <nav aria-label="Legal"><a href="{depth}index.html">Home</a><a href="{depth}blog/">Blog</a><a href="{depth}privacy.html">Privacy Policy</a><a href="{depth}terms.html">Terms of Use</a><a href="{depth}accessibility.html">Accessibility</a></nav>
+  <nav aria-label="Legal"><a href="{depth}index.html">Home</a><a href="{depth}about.html">About</a><a href="{depth}contact.html">Contact</a><a href="{depth}blog/">Blog</a><a href="{depth}privacy.html">Privacy Policy</a><a href="{depth}terms.html">Terms of Use</a><a href="{depth}accessibility.html">Accessibility</a></nav>
 </div></footer>
 </body>
 </html>
@@ -135,7 +135,7 @@ for p in POSTS:
   <p class="meta">By Rob Vettese · <time datetime="{p['date']}">{fmt_date(p['date'])}</time> · {mins} min read</p>
   <div class="post-hero"><img src="../assets/photos/{p['img']}" alt="{p['imgalt']}" fetchpriority="high"></div>
   {p['body']}
-  <div class="cta"><div><h2>Have Questions? Let's Talk.</h2><p>Call, text or send me a message. I'll get back to you personally.</p></div><a class="btn" href="../index.html#contact">Book a Consultation</a></div>
+  <div class="cta"><div><h2>Have Questions? Let's Talk.</h2><p>Call, text or send me a message. I'll get back to you personally.</p></div><a class="btn" href="../contact.html">Book a Consultation</a></div>
   <p class="note">This article is general information, not legal, tax, financial or mortgage advice. Programs and rules change, so confirm current details with the official source or a qualified professional. Rob Vettese, Real Estate Agent, {BROK}.</p>
 </article>
 </div>
@@ -152,7 +152,7 @@ schema={"@context":"https://schema.org","@type":"Blog","name":"Rob Vettese Real 
 open(SITE+'blog/index.html','w').write(apply(shell("Real Estate Blog | Rob Vettese, Niagara, Hamilton, Burlington & GTA","Guides and advice on buying, selling and investing in real estate in Niagara, Hamilton, Burlington and the GTA, from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage.",f"{DOMAIN}/blog/",idx_body,schema)))
 
 latest=POSTS[0]['date'] if POSTS else datetime.date.today().isoformat()
-urls=[('',"1.0",latest),('blog/',"0.8",latest)]+[(f"blog/{p['slug']}.html","0.7",p['date']) for p in POSTS]+[('privacy.html',"0.3","2026-11-26"),('terms.html',"0.3","2026-11-26"),('accessibility.html',"0.3","2026-11-26")]
+urls=[('',"1.0",latest),('blog/',"0.8",latest)]+[(f"blog/{p['slug']}.html","0.7",p['date']) for p in POSTS]+[(u,"0.8",datetime.date.today().isoformat()) for u in (json.load(open(SITE+'_build/pages.json')) if os.path.exists(SITE+'_build/pages.json') else [])]+[('privacy.html',"0.3","2026-11-26"),('terms.html',"0.3","2026-11-26"),('accessibility.html',"0.3","2026-11-26")]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{DOMAIN}/{u}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n' for u,pr,lm in urls)+'</urlset>\n'
 open(SITE+'sitemap.xml','w').write(sm)
 

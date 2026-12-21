@@ -3,8 +3,10 @@ import os
 
 
 async def main(b):
-    await buyers(b)
-    await sellers(b)
+    import sys
+    which = sys.argv[1:] or ['buyers', 'sellers', 'investors']
+    for w in which:
+        await globals()[w](b)
 
 
 def step(n, title, sid, body):
@@ -439,3 +441,179 @@ async def sellers(b):
     d.toc_extra = quotes
     bk = b.back("Let's talk about your home", "Ready to find out what your home is worth? Book a free, no-pressure pricing consultation. I'll come see your home, prepare a market analysis and show you a sample net proceeds sheet with your numbers.")
     await b.build(d, cov, wel, bk, 'rob-vettese-sellers-guide.pdf')
+
+
+async def investors(b):
+    ul, table, tip = b.ul, b.table, b.tip
+    d = b.Doc("Investor's Guide")
+
+    d.section('start', 'Start here: how a rental property pays you',
+              'A rental property is a small business. It can pay you in more than one way at once, but only if the numbers work on the day you buy it. This guide teaches a method you can use on any property, rather than figures that will be out of date by next year.')
+    d.add(table(['Return', 'What it is', 'What to watch'], [
+        ['<strong>Cash flow</strong>', 'Rent left over after every cost, including the mortgage', 'Vacancy, repairs and rate changes at renewal'],
+        ['<strong>Principal paydown</strong>', 'The part of each mortgage payment that builds your equity', "It's real, but it isn't cash in your pocket"],
+        ['<strong>Appreciation</strong>', 'Growth in the property\'s value over time', 'Never guaranteed, and values can fall'],
+        ['<strong>Leverage</strong>', 'Using a mortgage so your down payment controls a larger asset', 'It magnifies losses as well as gains']]))
+    d.add('<h3>The rules I follow</h3>' + ul([
+        '<strong>Buy on today\'s numbers.</strong> A property should carry itself, or come close, at today\'s rent and today\'s rate. Future growth is a bonus, not the plan.',
+        '<strong>Count every cost.</strong> Vacancy, repairs and big-ticket replacements happen even when they don\'t happen every month.',
+        '<strong>Test a worse year.</strong> Run the numbers again with a higher rate and a month or two of vacancy. If the deal falls apart, it was too thin.',
+        '<strong>Keep a reserve.</strong> Money set aside after closing turns a furnace or a vacancy into an inconvenience, not a crisis.',
+        '<strong>Follow the rules.</strong> Ontario\'s landlord rules, zoning and the Building Code aren\'t optional, and shortcuts tend to cost more later.']))
+    d.end()
+
+    d.section('strategy', 'Set your strategy', flow=True, lede=
+              'Before we look at a single listing, get clear on what you want the property to do for you. The right property for one investor is the wrong one for another.')
+    d.add('<h3>Answer these first</h3>' + ul([
+        '<strong>What\'s the goal?</strong> Monthly income, long-term growth, a place for family, or a project you\'ll add value to.',
+        '<strong>How long will you hold?</strong> Buying and selling cost money, so most rentals work best as long-term holds.',
+        '<strong>How hands-on will you be?</strong> Self-managing saves money but takes time. Professional management costs a share of the rent.',
+        '<strong>How much cash can you commit?</strong> Down payment, closing costs, any renovation, and a reserve.',
+        '<strong>What\'s your comfort with risk?</strong> Older homes, larger buildings and construction projects carry more of it.']))
+    d.add(table(['Strategy', 'How it works', 'Suits investors who'], [
+        ['<strong>Cash flow</strong>', 'Buy where rent comfortably covers costs from day one', 'Want steady income and lower stress'],
+        ['<strong>Long-term growth</strong>', 'Buy in strong locations and hold for years', 'Have a long horizon and can handle thinner cash flow'],
+        ['<strong>Value-add</strong>', 'Buy below potential, renovate or add a unit, then rent at market', 'Have extra cash, time and a reliable team'],
+        ['<strong>Live in one unit</strong>', 'Buy a duplex or a home with a suite and rent the other unit', 'Want to start smaller and learn as a landlord']]))
+    d.end()
+
+    d.section('types', 'Choosing a property type', lede='Each property type has its own strengths and trade-offs. Match the property to your time, cash and comfort with risk.')
+    d.add(table(['Type', 'Strengths', 'Watch out for'], [
+        ['<strong>Single-family home</strong>', 'Simplest to finance, manage and resell; family tenants often stay longer', 'One rent covers everything, so a vacancy hurts'],
+        ['<strong>House with a legal second unit</strong>', 'Two rents on one lot, and broad resale appeal', 'The unit must be legal: permits, fire separation and safe exits'],
+        ['<strong>Duplex or triplex</strong>', 'Several rents under one roof; one vacancy is easier to absorb', 'Fire safety, separate meters, parking and noise between units'],
+        ['<strong>Condo</strong>', 'Lower maintenance and a more hands-off experience', 'Condo fees, special assessments and rental rules in the declaration'],
+        ['<strong>Small multi-unit building</strong>', 'Scale in one purchase, valued largely on income', 'Five or more units usually means commercial financing'],
+        ['<strong>Pre-construction</strong>', 'New systems and a builder warranty', 'Closing delays, HST, no rent until occupancy, and assignment rules']]))
+    d.add(tip('In Niagara', 'Near Brock University, hospitals and transit, demand often comes from students, health care workers and local families. Each group wants something different, so think about who will rent the unit before you buy it.'))
+    d.end()
+
+    d.section('numbers', 'Running the numbers',
+              'Run every deal the same way, then trust the result. These are the measures I use, in plain words.')
+    d.add(table(['Measure', 'How to work it out', 'What it tells you'], [
+        ['<strong>Net operating income (NOI)</strong>', 'Rent, less vacancy, less operating costs', 'What the property earns before the mortgage'],
+        ['<strong>Cap rate</strong>', 'NOI ÷ purchase price', 'A way to compare properties at different prices'],
+        ['<strong>Cash flow</strong>', 'NOI, less mortgage payments', 'What\'s left for you each year'],
+        ['<strong>Cash-on-cash return</strong>', 'Yearly cash flow ÷ cash you put in', 'The return on your own money']]))
+    d.add(tip('Pro Tip', 'When you\'re ready to buy, I pull current sold prices, achieved rents and listings for the exact street and property type you\'re considering, and we build the analysis from live numbers.'))
+    d.add('<div style="break-inside:avoid"><h3>A worked example</h3><p class="note">Example only. The numbers are made up to show the method, not a forecast or a real property.</p>' + table(
+        ['A $700,000 duplex', 'Per year'], [
+            ['Rent: $2,400 + $1,700 a month', '$49,200'], ['Vacancy allowance (3%)', '− $1,476'],
+            ['Property tax', '− $5,600'], ['Insurance', '− $2,400'], ['Maintenance and repairs (5% of rent)', '− $2,460'],
+            ['Reserve for big replacements (5% of rent)', '− $2,460'], ['Owner-paid utilities', '− $1,200'],
+            ['<strong>Net operating income</strong>', '<strong>$33,604</strong>'], ['Cap rate ($33,604 ÷ $700,000)', '4.8%']], (1,)) + '</div>')
+    d.add('<div style="break-inside:avoid"><h3>Now add the mortgage</h3>' + table(
+        ['With 20% down ($140,000), $560,000 mortgage, 25 years', 'At 4.5%', 'At 6.5%'], [
+            ['Mortgage payments per year', '$37,193', '$45,012'],
+            ['<strong>Cash flow per year</strong>', '<strong>− $3,589</strong>', '<strong>− $11,408</strong>'],
+            ['Principal paid down in year one', 'About $12,500', ''],
+        ], (1, 2)) + '</div>')
+    d.add('<p>On these numbers, the duplex doesn\'t carry itself with 20% down, even though about $12,500 of the first year\'s payments go to principal. That\'s the point of running it honestly before you offer. To make it work, you\'d need a lower price, a larger down payment (at 35% down, cash flow turns positive at 4.5%), higher legal rents, or a plan to add value. If none of those are realistic, it\'s a pass.</p>')
+    d.add(tip('Cash you need to close', 'Down payment $140,000, plus land transfer tax of $10,475 and roughly $3,500 for legal, title insurance and inspection: about $154,000 before any renovation or reserve.'))
+    d.end()
+
+    d.section('financing', 'Financing a rental property', flow=True, lede=
+              'Lenders look at rental properties differently from a home you live in. Talk to a mortgage broker who works with investors before you start shopping.')
+    d.add(ul([
+        '<strong>Down payment:</strong> for a property you won\'t live in, lenders generally require at least 20%. Mortgage default insurance usually isn\'t available for these purchases.',
+        '<strong>Living in one unit:</strong> if you\'ll live in one unit of a two- to four-unit property, smaller down payments may be available. Confirm the current rules for your situation.',
+        '<strong>Stress test:</strong> federally regulated lenders qualify you at the higher of 5.25% or your rate plus 2%.',
+        '<strong>Rental income:</strong> lenders count only part of the rent, and methods vary from lender to lender. Ask which method yours uses.',
+        '<strong>Five or more units:</strong> usually commercial financing, based more on the building\'s income and your experience.',
+        '<strong>Renewal:</strong> your rate can change at renewal. Make sure the property still works at a higher rate.',
+        '<strong>Ownership:</strong> personal name, a partnership or a corporation each have tax and financing effects. Get advice from an accountant and lawyer before you buy.']))
+    d.add('<h3 id="closingcosts">Closing costs on a rental</h3><p>Land transfer tax is calculated on the price in tiers. The first-time buyer refund generally only applies to a home you\'ll live in.</p>' + table(
+        ['Portion of purchase price', 'Rate'], [['First $55,000', '0.5%'], ['$55,000 to $250,000', '1.0%'], ['$250,000 to $400,000', '1.5%'],
+                                              ['$400,000 to $2,000,000', '2.0%'], ['Over $2,000,000 (one or two single-family residences)', '2.5%']], (1,)))
+    d.add(ul(['Legal fees, title insurance, inspection and appraisal.',
+              'Adjustments for property tax, utilities, and rent and rent deposits when tenants are in place.',
+              'Fire safety and electrical checks on multi-unit properties.',
+              'Buyers who aren\'t Canadian citizens or permanent residents pay Ontario\'s 25% Non-Resident Speculation Tax, and most face a federal purchase ban. Get legal advice first.']))
+    d.sections[-1] = ('financing', d.sections[-1][1], 'Financing and closing costs', [('closingcosts', 'Closing costs on a rental')])
+    d.end()
+
+    d.section('tax', 'Taxes to plan for', flow=True, lede='Tax rules for rental property are detailed, and they change. Use this as a checklist of questions for your accountant.')
+    d.add(ul(['<strong>Rental income is taxable.</strong> Report it every year. Many expenses, such as mortgage interest, property tax, insurance, repairs and management, can be deducted.',
+              '<strong>Repairs vs. improvements.</strong> A repair is usually deducted in the year you pay it. An improvement that lasts is usually claimed over time.',
+              '<strong>Selling.</strong> The gain on a rental property is generally taxable when you sell, and depreciation you claimed may be taxed back.',
+              '<strong>Your own home.</strong> Renting out part of your home can affect the principal residence exemption.',
+              '<strong>New builds.</strong> New homes include HST. Rental properties have their own rebate rules and deadlines.',
+              '<strong>Keep records.</strong> Receipts, leases and a separate bank account make tax time, and any audit, much easier.']))
+    d.end()
+
+    d.section('units', 'Adding a second or third unit', flow=True, lede=
+              'Ontario now allows up to three residential units on many urban lots, such as a main home, a basement unit and a garden or garage suite. Done properly, an added unit can change a property\'s numbers.')
+    d.add(ul(['<strong>Check zoning first.</strong> Each municipality sets its own details, such as size, setbacks and parking. Confirm with the municipality before you buy with a plan to add units.',
+              '<strong>Get a building permit.</strong> Building Code requirements cover fire separation, safe exits, ceiling heights, smoke and carbon monoxide alarms, and more.',
+              '<strong>Fire safety.</strong> An existing second unit you buy should meet the Fire Code. Ask whether it was built with permits and inspected.',
+              '<strong>Budget honestly.</strong> Get quotes from contractors who build legal units, and allow for surprises in older homes.',
+              '<strong>Plan the timeline.</strong> Permits, construction and inspections take time, and there\'s no rent from the new unit until it\'s done.']), )
+    d.add(b.warn_box('<strong>Important:</strong> an illegal unit can mean fines, insurance problems, trouble with tenants and a harder sale. If a listing advertises a second unit, we\'ll ask for permits and inspection records.') if hasattr(b, 'warn_box') else
+          '<div class="warn"><strong>Important:</strong> an illegal unit can mean fines, insurance problems, trouble with tenants and a harder sale. If a listing advertises a second unit, we\'ll ask for permits and inspection records.</div>')
+    d.add(tip('The Investment Team', 'On the Investment Team, we have people who plan, budget and build additional units, so you can see what a property could be, and what it will realistically take to get there, before you buy.'))
+    d.end()
+
+    d.section('landlord', 'Ontario landlord rules',
+              'Most residential tenancies in Ontario are covered by the Residential Tenancies Act, and disputes go to the Landlord and Tenant Board. Learn the basics before your first tenant moves in.')
+    d.add(table(['Topic', 'The basics'], [
+        ['Lease', 'Use the Ontario Standard Form of Lease for most residential tenancies. Clauses that break the Act are void, even if signed.'],
+        ['Deposits', 'A rent deposit can\'t be more than one month\'s rent (or one rent period, if shorter). No damage or security deposits. Key deposits must be refundable.'],
+        ['Rent increases', 'Once every 12 months, with at least 90 days\' written notice on the proper form. Most units are capped by the yearly provincial guideline; units first occupied after November 15, 2018 are generally exempt from the guideline.'],
+        ['Entering the unit', 'Usually at least 24 hours\' written notice, with the reason, and entry between 8 a.m. and 8 p.m.'],
+        ['Maintenance', 'Keep the unit in good repair and meeting health, safety and housing standards, even if the tenant knew about a problem.'],
+        ['Ending a tenancy', 'Only for reasons allowed by the Act, with the right notice and form, and an order from the Board if the tenant doesn\'t leave. Ending a tenancy for your own use requires compensation.'],
+        ['Never', 'Change the locks, shut off vital services or remove a tenant\'s belongings without a Board order.']]))
+    d.add('<p class="note">Rules change. Check the current rules with the Landlord and Tenant Board, or a paralegal or lawyer, before you act.</p>')
+    d.end()
+
+    d.section('tenants', 'Finding, screening and managing tenants',
+              'Good tenants and simple systems matter more than perfect timing. This is the part of investing where I\'ve spent the most time with clients.')
+    d.add('<h3>Screening, step by step</h3><ol class="flow" style="list-style:none">' + ''.join(f'<li>{x}</li>' for x in [
+        'Market the unit with good photos, an honest description and the rent clearly stated.',
+        'Take a written application, with consent for a credit check.',
+        'Verify income and employment, and call previous landlords. Confirm the reference really owned the property.',
+        'Meet applicants, and apply the same written criteria to everyone.',
+        'Sign the Ontario Standard Form of Lease, collect the rent deposit, and document the unit\'s condition with photos at move-in.']) + '</ol>')
+    d.add('<p class="note">Screening must follow Ontario\'s Human Rights Code. Keep criteria consistent and based on the tenancy, and keep records of each decision.</p>')
+    d.add('<h3>Running it smoothly</h3>' + ul([
+        '<strong>Reserves:</strong> set aside part of the rent every month for repairs, replacements and vacancy.',
+        '<strong>Insurance:</strong> get a landlord policy, including loss of rental income. A regular homeowner policy isn\'t enough once tenants move in.',
+        '<strong>Maintenance:</strong> service the furnace and air conditioning, clean the eavestroughs, and check smoke and carbon monoxide alarms on a schedule.',
+        '<strong>Communication:</strong> one channel, in writing, answered promptly. Most disputes start as unanswered repair requests.']))
+    d.end()
+
+    d.section('plan', 'Your long-term plan and first 90 days',
+              'Review each property once a year: rent, costs, condition, mortgage terms and how it fits your goals. Then decide whether to hold, refinance or sell.')
+    d.add(table(['Option', 'When it makes sense', 'Watch out for'], [
+        ['<strong>Hold</strong>', 'The property works, and your goals haven\'t changed', 'Deferred maintenance and rent falling behind market'],
+        ['<strong>Refinance</strong>', 'You\'ve built equity and have a sound use for it', 'Higher payments and thinner cash flow'],
+        ['<strong>Sell</strong>', 'Better uses for the money, or your plans have changed', 'Tax on the gain, selling costs and tenant rights']]))
+    d.add('<h3>Your first 90 days</h3><ul class="timeline">' + ''.join(f'<li><span class=when>{w}</span><strong>{t}.</strong> {x}</li>' for w, t, x in [
+        ('Days 1 to 14', 'Get finance-ready', 'Pre-approval with a lender who understands rentals, down payment and closing funds confirmed, and ownership discussed with your accountant.'),
+        ('Days 15 to 30', 'Set the target', 'Choose your strategy, areas and property type, and agree on the numbers a deal must meet.'),
+        ('Days 31 to 60', 'Search and analyze', 'Tour properties and run every one through the same analysis, at today\'s rate and a higher one.'),
+        ('Days 61 to 90', 'Offer and close', 'Write an offer with the right conditions, review leases and permits, arrange landlord insurance, and plan your first tenancy.')]) + '</ul>')
+    d.end()
+
+    d.section('mistakes', 'Common investor mistakes', flow=True)
+    d.add(table(['Mistake', 'What to do instead'], [
+        ['Buying on future appreciation alone', 'Make sure the property works on today\'s numbers'],
+        ['Leaving out vacancy, repairs and reserves', 'Count every cost, even the irregular ones'],
+        ['Buying a unit that isn\'t legal', 'Ask for permits and inspection records before you firm up'],
+        ['Skipping tenant screening', 'Use written criteria and check every reference'],
+        ['Using a homeowner insurance policy', 'Get a landlord policy with rental income coverage'],
+        ['No cash left after closing', 'Keep a reserve for repairs and vacancy'],
+        ['Ignoring the rules to save time', 'Follow the Act, the Code and your municipality\'s rules']]))
+    d.end()
+
+    cov = b.cover("Ontario Real Estate Investor's Guide",
+                  'Strategy, property types, the numbers, financing, landlord rules and your first 90 days, explained in plain language.',
+                  os.path.join(b.ASSETS, 'photos/invest.jpg'), 'Current as of December 2026')
+    wel = b.welcome([
+        'Real estate can be a great long-term investment, but only when the numbers work and the property is run properly. My job is to help you find the right property, test the numbers honestly, and set it up to succeed.',
+        "This guide covers the whole process: strategy, property types, the numbers, financing, taxes, adding units, landlord rules and managing tenants. It teaches a method, not a forecast. When you're ready, let's sit down and look at real properties together."],
+        '– Rob Vettese',
+        ["As an investor myself, I look at every deal through both a practical and a financial lens. I work as part of the Investment Team, so you have people around the table who analyze deals, renovate, build and manage property.",
+         "My real estate career began in 2017, when I started as a Leasing Representative at Orangelist while earning my Business Administration degree from Brock University. I became a licensed REALTOR® in 2020, and since then I've guided over 100 clients through a wide range of transactions, from first homes to luxury sales, earning several awards for my sales achievements."])
+    bk = b.back("Let's run the numbers", "Thinking about a rental or a project? Send me the address or the idea, and we'll look at whether it works, honestly.")
+    await b.build(d, cov, wel, bk, 'rob-vettese-investors-guide.pdf')
