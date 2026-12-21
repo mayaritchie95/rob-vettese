@@ -50,6 +50,7 @@ def run(b):
     legal(b)
     not_found(b)
     A, steps, faq, tools, quote, icards, dots, cta = b.a, b.steps, b.faq, b.tools, b.quote, b.icards, b.dots, b.cta
+    tiles, band_steps, band_cards, split, quote_band, faq_section = b.tiles, b.band_steps, b.band_cards, b.split, b.quote_band, b.faq_section
     BTN_CALL = f'<a href="{b.TEL}" class="btn line-light">Call {b.PHONE}</a>'
 
     # ------------------------------------------------------------ BUYING
@@ -59,28 +60,23 @@ def run(b):
 <p>I work with buyers across the Niagara Region, Hamilton, Burlington and the GTA. As an investor myself, I'll also give you an honest take on resale value, rental potential and the true cost of a home, not just its list price.</p>
 </section>
 {b.guide_card('buyers', 'My step-by-step handbook for buying a home in Ontario, from budget and pre-approval to closing day. No jargon, no surprises.', 'Budget · Pre-Approval · Searching · Offers · Conditions · Closing Costs · First-Time Buyer Incentives · Common Mistakes')}
-<section class="blk"><h2>How We'll Work Together</h2>
-{steps([("Talk About Your Goals", "Budget, must-haves, neighbourhoods and timing. We figure out what really matters to you, and what you can comfortably afford, not just what a bank will approve."),
-        ("Get Pre-Approved", "Speak with a lender or mortgage broker so you know your price range before you start touring. I can connect you with trusted local mortgage professionals."),
-        ("Search and Tour", "I'll set up listing alerts, send you homes that fit, book showings and give you my honest take on each one, including red flags and resale factors."),
-        ("Offer and Negotiate", "We review comparable sales together, decide on price, deposit and conditions, and I negotiate on your behalf."),
-        ("Conditions to Closing", "Financing, inspection and paperwork. I keep everything on track with your lender, lawyer and inspector until you get the keys.")])}
-</section>
 <section class="blk"><h2>Buyer Tools</h2>
-{tools([("i-search", "Search Listings", "Every MLS® listing, filtered your way", "recip.html"),
+{tiles([("i-search", "Search Listings", "Every MLS® listing, filtered your way", "recip.html"),
         ("i-pin", "Map Search", "Explore homes neighbourhood by neighbourhood", "map-search.html"),
         ("i-bell", "Home Finder", "Tell me what you want and I'll send matches", "home-finder.html"),
         ("i-calc", "Mortgage Calculator", "Estimate your monthly payment", "mortgage-calculator.html"),
         ("i-home", "Property Tax Calculator", "Annual taxes in Niagara, Hamilton, Burlington or Markham", "mortgage-calculator.html#taxcalc")])}
-</section>
-<section class="blk"><h2>What Buyers Say</h2>
-{quote("Buying a home can be overwhelming, but Rob made it look easy.", "Keydler G. · Buyer")}
-</section>
-<section class="blk" id="faq"><h2>Frequently Asked Questions</h2>{faq(BUYER_FAQ)}</section>'''
+</section>'''
+    split_buying = split('buy.jpg', 'Why Work With Me', 'Honest Advice, Start to Finish', '<p>I\'ll tell you what I really think about every home we see, including the ones that aren\'t right for you.</p><ul class="dots"><li>Pricing guidance based on real comparable sales</li><li>An investor\'s eye for resale value and hidden costs</li><li>Trusted lenders, lawyers, inspectors and trades</li><li>Clear updates at every step, so nothing catches you off guard</li></ul><div class="btns"><a href="contact.html?interest=Buying" class="btn">Book a Consultation<svg><use href="#i-arrow"/></svg></a></div>', alt='Couple looking at a home')
+    bands_buying = band_steps('Step by Step', "How We'll Work Together", None, [("Talk About Your Goals", "Budget, must-haves, neighbourhoods and timing. We figure out what really matters to you, and what you can comfortably afford, not just what a bank will approve."),
+        ("Get Pre-Approved", "Speak with a lender or mortgage broker so you know your price range before you start touring. I can connect you with trusted local mortgage professionals."),
+        ("Search and Tour", "I'll set up listing alerts, send you homes that fit, book showings and give you my honest take on each one, including red flags and resale factors."),
+        ("Offer and Negotiate", "We review comparable sales together, decide on price, deposit and conditions, and I negotiate on your behalf."),
+        ("Conditions to Closing", "Financing, inspection and paperwork. I keep everything on track with your lender, lawyer and inspector until you get the keys.")]) + split_buying + quote_band('dusk-1.jpg', "Buying a home can be overwhelming, but Rob made it look easy.", "Keydler G. · Buyer") + faq_section(BUYER_FAQ)
     b.build('buying.html', 'Buying a Home in Niagara | Rob Vettese, REALTOR®',
             "Buying a home in Niagara, Hamilton, Burlington or the GTA? Rob Vettese explains every step, from pre-approval to closing day. Free Buyer's Guide.",
             [('Buy', None)], 'Buying a Home', 'Clear guidance from pre-approval to closing day, so you can buy with confidence.',
-            'dusk-4.jpg', body, schema=b.faq_schema(BUYER_FAQ),
+            'dusk-4.jpg', body, bands=bands_buying, schema=b.faq_schema(BUYER_FAQ),
             after=cta('Ready to Start Your Search?', "Let's sit down, talk about your goals and map out your search. No pressure, no obligation.",
                       A('contact.html?interest=Buying', 'Book a Consultation', 'btn cream') + A('home-finder.html', 'Home Finder', 'btn line-light', False)))
 
@@ -91,28 +87,23 @@ def run(b):
 <p>That starts with realistic pricing based on what's actually selling near you, a plan to get your home ready, and marketing built for how buyers search today.</p>
 </section>
 {b.guide_card('sellers', 'Everything you need to know before you list: pricing, preparation, marketing, offers, costs and closing day.', 'Pricing · Room-by-Room Prep · Marketing · Showings · Offers · Costs to Sell · Documents · Closing')}
-<section class="blk"><h2>The Selling Process</h2>
-{steps([("Pricing Consultation", "We walk through your home, talk about your goals and timing, and I prepare a market analysis with a realistic price range for today's market."),
+<section class="blk"><h2>Seller Tools</h2>
+{tiles([("i-val", "Home Evaluation", "Find out what your home could sell for today", "home-evaluation.html"),
+        ("i-sold", "What Did My Neighbour Sell For?", "I'll pull the sold data for any address", "neighbour-sold.html"),
+        ("i-chart", "Marketing Strategy", "How I market your home, step by step", "marketing-strategy.html"),
+        ("i-home", "Property Tax Calculator", "Useful when you're planning your next move", "mortgage-calculator.html#taxcalc")])}
+</section>'''
+    split_selling = split('sell.jpg', 'Why Work With Me', 'Priced Right, Presented Well', '<p>Much of a sale is decided before the first showing: the price, the preparation and the first impression online.</p><ul class="dots"><li>A market analysis built on real sales near you</li><li>A room-by-room prep plan, and help finding trades</li><li>Professional photos, video, floor plans and social media</li><li>Honest feedback and regular updates while you\'re listed</li></ul><div class="btns"><a href="marketing-strategy.html" class="btn">See the Marketing Plan<svg><use href="#i-arrow"/></svg></a></div>', alt='Exterior of a modern farmhouse-style home')
+    bands_selling = band_steps('Step by Step', 'The Selling Process', None, [("Pricing Consultation", "We walk through your home, talk about your goals and timing, and I prepare a market analysis with a realistic price range for today's market."),
         ("Get Market-Ready", "We decide what's worth doing before you list, and what isn't. If you need trades or a stager, I can connect you with people I trust."),
         ("Launch the Marketing", "Professional photos, video, floor plans, MLS® and realtor.ca, social media and agent outreach, all ready on day one."),
         ("Showings and Feedback", "Buyer agents book through an online system, you approve each time, and I share feedback so we can adjust if needed."),
         ("Offers and Negotiation", "We review every offer together, line by line, and I negotiate the best terms: price, deposit, conditions and closing date."),
-        ("Sold to Closed", "Your lawyer takes the lead on closing, and I stay with you through conditions, buyer visits and closing day.")])}
-</section>
-<section class="blk"><h2>Seller Tools</h2>
-{tools([("i-val", "Home Evaluation", "Find out what your home could sell for today", "home-evaluation.html"),
-        ("i-sold", "What Did My Neighbour Sell For?", "I'll pull the sold data for any address", "neighbour-sold.html"),
-        ("i-chart", "Marketing Strategy", "How I market your home, step by step", "marketing-strategy.html"),
-        ("i-home", "Property Tax Calculator", "Useful when you're planning your next move", "mortgage-calculator.html#taxcalc")])}
-</section>
-<section class="blk"><h2>What Sellers Say</h2>
-{quote("One of the things we appreciated most was his honest advice on pricing our home realistically for the current market.", "Teresa B. · Seller, Ridgeway")}
-</section>
-<section class="blk" id="faq"><h2>Frequently Asked Questions</h2>{faq(SELLER_FAQ)}</section>'''
+        ("Sold to Closed", "Your lawyer takes the lead on closing, and I stay with you through conditions, buyer visits and closing day.")]) + split_selling + quote_band('listing-2.jpg', "One of the things we appreciated most was his honest advice on pricing our home realistically for the current market.", "Teresa B. · Seller, Ridgeway") + faq_section(SELLER_FAQ)
     b.build('selling.html', 'Selling Your Home in Niagara | Rob Vettese, REALTOR®',
             "Selling in Niagara, Hamilton, Burlington or the GTA? Honest pricing, a clear plan and full marketing from Rob Vettese. Free Seller's Guide and home evaluation.",
             [('Sell', None)], 'Selling Your Home', 'Honest pricing, a plan to get your home ready, and regular updates from listing to closing.',
-            'listing-3.jpg', body, schema=b.faq_schema(SELLER_FAQ),
+            'listing-3.jpg', body, bands=bands_selling, schema=b.faq_schema(SELLER_FAQ),
             after=cta('Curious What Your Home Is Worth?', "Book a free, no-pressure pricing consultation. I'll come see your home and prepare a market analysis with your numbers.",
                       A('home-evaluation.html', 'Free Home Evaluation', 'btn cream') + A('contact.html?interest=Selling', 'Book a Consultation', 'btn line-light', False)))
 
@@ -130,22 +121,17 @@ def run(b):
          ("i-bell", "Leasing and Tenants", "Marketing, showings, screening and tenant placement using consistent, written criteria."),
          ("i-sold", "Portfolio Planning", "When to buy, hold, refinance or sell, and how each move fits your long-term goals."),
          ("i-calc", "Selling Investment Property", "Pricing, timing and tenant considerations when it's time to sell.")])}
-</section>
-<section class="blk"><h2>How We'll Work Together</h2>
-{steps([("Set the Strategy", "Your goals, budget, time and comfort with risk. Cash flow, long-term growth, or a project you'll add value to."),
+</section>'''
+    split_investing = split('invest.jpg', "An Investor's Perspective", 'Numbers First, Then the Property', '<p>I invest in real estate myself, so I look at every deal the way you will: what it costs to own, what it earns, and what could go wrong.</p><ul class="dots"><li>Realistic rents, vacancy and repairs in every analysis</li><li>Tested at today\'s rate and a higher one</li><li>Unit and renovation potential checked before you buy</li><li>Help finding and screening tenants</li></ul><div class="btns"><a href="#guide" class="btn">Read the Investor\'s Guide<svg><use href="#i-arrow"/></svg></a></div>', alt='Multi-unit residential buildings')
+    bands_investing = band_steps('Step by Step', "How We'll Work Together", None, [("Set the Strategy", "Your goals, budget, time and comfort with risk. Cash flow, long-term growth, or a project you'll add value to."),
         ("Get Finance-Ready", "Pre-approval with a lender who understands rental properties, and a clear picture of your down payment, closing costs and reserves."),
         ("Find and Analyze", "I'll send you properties that fit, then we run the numbers on each one the same way, with realistic rents and every cost included."),
         ("Buy with Protection", "We write an offer with the right conditions: financing, inspection, and a review of leases and rental history where there are tenants."),
-        ("Lease and Manage", "From marketing the unit to screening and placing a tenant, I help you start on the right foot.")])}
-</section>
-<section class="blk"><h2>What Investors Say</h2>
-{quote("Rob has looked after our investment property for years and ensured that only the best tenants were selected.", "Jim G. · Investment Property Owner")}
-</section>
-<section class="blk" id="faq"><h2>Frequently Asked Questions</h2>{faq(INVESTOR_FAQ)}</section>'''
+        ("Lease and Manage", "From marketing the unit to screening and placing a tenant, I help you start on the right foot.")]) + split_investing + quote_band('construction.jpg', "Rob has looked after our investment property for years and ensured that only the best tenants were selected.", "Jim G. · Investment Property Owner") + faq_section(INVESTOR_FAQ)
     b.build('investing.html', 'Real Estate Investing in Niagara | Rob Vettese, Investment Team',
             "Buy, lease and grow income properties in Niagara, Hamilton and the GTA with Rob Vettese and the Investment Team. Deal analysis, tenants and a free Investor's Guide.",
             [('Invest', None)], 'Investing in Real Estate', 'Income properties, value-add projects and long-term plans, built on realistic numbers.',
-            'investments.jpg', body, schema=b.faq_schema(INVESTOR_FAQ),
+            'investments.jpg', body, bands=bands_investing, schema=b.faq_schema(INVESTOR_FAQ),
             after=cta("Let's Run the Numbers Together", "Thinking about a rental or a project? Send me the address or the idea, and we'll look at whether it works.",
                       A('contact.html?interest=Investing', 'Talk to Rob', 'btn cream') + A('#guide', "Investor's Guide", 'btn line-light', False)))
 
@@ -159,9 +145,6 @@ def run(b):
 <p>As an investor myself, I look at every deal through both a practical and a financial lens. I make sure you understand each step, so you can move forward with confidence.</p>
 {dots(["Honest advice grounded in local market data", "Negotiation focused on protecting your interests", "Every detail managed, from first conversation to closing day", "An investor's perspective on numbers and rental potential"])}
 </section>
-<section class="blk prose rv-up"><h2>Rooted in Niagara, Connected to the GTA</h2>
-<p>Originally from Markham, I've called Niagara home for more than 12 years, giving me strong local roots and close ties to the GTA. Outside of work, I stay active with fitness, golf, snowboarding, and cycling, pursuits that reflect the discipline and focus I bring to my business.</p>
-</section>
 <section class="blk prose rv-up"><h2>Part of the Investment Team</h2>
 <p>I work as part of the Investment Team, so clients looking at income properties or projects have people around the table who analyze deals, renovate, build and manage property.</p>
 <p><a class="go-link" href="investing.html">Investing with Rob<svg><use href="#i-arrow"/></svg></a></p>
@@ -171,10 +154,17 @@ def run(b):
 <div class="brk-card"><img src="assets/remax-niagara-white.webp" alt="RE/MAX Niagara Realty Ltd., Brokerage. Independently owned and operated." width="900" height="150" loading="lazy" decoding="async"></div>
 <div class="btns" style="margin-top:28px">{A('contact.html', "Let's Connect")}{A('testimonials.html', 'Read Client Reviews', 'btn line', False)}</div>
 </section>'''
+    bands_about = band_cards('What You Can Expect', 'How I Work With Clients', None, [
+        ('i-chart', 'Honest, Data-Backed Advice', 'Pricing and recommendations grounded in local sales, not guesswork, even when it isn\'t what you hoped to hear.'),
+        ('i-phone', 'Clear Communication', 'Regular updates by phone, text or email, and straight answers to your questions.'),
+        ('i-val', 'An Investor\'s Lens', 'A practical and financial look at every property: resale, rental potential and true costs.'),
+        ('i-home', 'Every Detail Managed', 'From the first conversation to closing day, and still here when you need help after.')], 4) + split('contact.jpg', 'Local Roots', 'Rooted in Niagara, Connected to the GTA',
+        '<p>Originally from Markham, I\'ve called Niagara home for more than 12 years, giving me strong local roots and close ties to the GTA. Outside of work, I stay active with fitness, golf, snowboarding, and cycling, pursuits that reflect the discipline and focus I bring to my business.</p><div class="btns"><a href="areas.html" class="btn">Areas I Serve<svg><use href="#i-arrow"/></svg></a></div>',
+        alt='Waterfall and historic mill in autumn, Niagara Escarpment')
     b.build('about.html', 'About Rob Vettese | REALTOR®, RE/MAX Niagara Realty',
             'Meet Rob Vettese: REALTOR® since 2020, Brock University graduate, investor and member of the Investment Team with RE/MAX Niagara Realty Ltd., Brokerage in St. Catharines.',
             [('About', None)], 'About Rob', 'Honest advice, an investor\'s perspective, and service that continues long after closing day.',
-            'dusk-1.jpg', body,
+            'dusk-1.jpg', body, bands=bands_about,
             schema={"@context": "https://schema.org", "@type": "Person", "name": "Rob Vettese", "jobTitle": "REALTOR®",
                     "worksFor": {"@type": "RealEstateAgent", "name": b.BROK}, "alumniOf": "Brock University", "telephone": "+1-416-540-0175", "email": b.EMAIL,
                     "url": b.DOMAIN + "/about.html", "sameAs": ["https://www.instagram.com/robvettese/", b.GBP]},
@@ -213,17 +203,15 @@ def run(b):
          b.area('he-notes', 'Updates and Details', 'Renovations, roof, furnace, finished basement, anything I should know…') + b.contact_fields('he'))
     body = f'''<section class="blk prose rv-up"><h2>What's My Home Worth?</h2>
 <p>Online estimates can be off by a lot, because they can't see your home. I'll look at recent comparable sales, what's on the market near you and your home's condition and upgrades, then send you an honest, realistic price range. No pressure, and no obligation to list.</p></section>
-{b.form('evalForm', 'Home Evaluation Request', 'Request Your Free Home Evaluation', "Tell me about your home and I'll get back to you personally.", f, 'Request My Evaluation')}
-<section class="blk"><h2>What You'll Get</h2>
-{icards([("i-chart", "Recent Comparable Sales", "Homes like yours that sold nearby, and how long they took."),
+{b.form('evalForm', 'Home Evaluation Request', 'Request Your Free Home Evaluation', "Tell me about your home and I'll get back to you personally.", f, 'Request My Evaluation')}'''
+    bands_tool = band_cards('Your Evaluation', "What You'll Get", None, [("i-chart", "Recent Comparable Sales", "Homes like yours that sold nearby, and how long they took."),
          ("i-search", "Current Competition", "What buyers can choose from right now, and how your home compares."),
          ("i-val", "A Realistic Price Range", "An honest range for today's market, not just the number you want to hear."),
-         ("i-calc", "Your Net Proceeds", "If you're thinking of selling, an estimate of what you'd walk away with.")])}
-</section>'''
+         ("i-calc", "Your Net Proceeds", "If you're thinking of selling, an estimate of what you'd walk away with.")], 4)
     b.build('home-evaluation.html', 'Free Home Evaluation | What Is My Home Worth? | Rob Vettese',
             "Find out what your home is worth in today's market. A free, no-obligation home evaluation for Niagara, Hamilton, Burlington and the GTA from Rob Vettese.",
             [('Sell', 'selling.html'), ('Home Evaluation', None)], 'Free Home Evaluation', 'An honest price range for your home, based on real sales near you.',
-            'listing-1.jpg', body)
+            'listing-1.jpg', body, bands=bands_tool)
 
     # ------------------------------------------------------------ NEIGHBOUR SOLD
     f = (b.inp('ns-addr', 'Address or Street', 'e.g. 12 Maple Ave, or Maple Ave', True, True) +
@@ -232,30 +220,18 @@ def run(b):
          b.contact_fields('ns'))
     body = f'''<section class="blk prose rv-up"><h2>What Did My Neighbour Sell For?</h2>
 <p>Saw a SOLD sign on your street? Sold prices aren't always easy to find online. Send me the address or the street, and I'll pull the sold data from MLS® and send it to you personally, along with a few other recent sales nearby for context.</p></section>
-{b.form('soldForm', 'Neighbour Sold Price Request', 'Request Sold Prices', "I'll reply personally, usually within one business day.", f, 'Send My Request')}
-<section class="blk"><h2>Why It's Worth Knowing</h2>
-{icards([("i-val", "Know Your Home's Value", "Nearby sales are the best guide to what your own home could sell for."),
+{b.form('soldForm', 'Neighbour Sold Price Request', 'Request Sold Prices', "I'll reply personally, usually within one business day.", f, 'Send My Request')}'''
+    bands_tool = band_cards('Sold Prices', "Why It's Worth Knowing", None, [("i-val", "Know Your Home's Value", "Nearby sales are the best guide to what your own home could sell for."),
          ("i-chart", "Follow Your Market", "See whether prices on your street are moving up, down or holding steady."),
-         ("i-home", "Plan Your Next Move", "Useful whether you're thinking of selling, buying nearby or refinancing.")], 3)}
-</section>'''
+         ("i-home", "Plan Your Next Move", "Useful whether you're thinking of selling, buying nearby or refinancing.")], 3)
     b.build('neighbour-sold.html', 'What Did My Neighbour Sell For? | Sold Prices | Rob Vettese',
             'Curious what a home on your street sold for? Rob Vettese will pull the sold data from MLS® and send it to you personally.',
             [('Sell', 'selling.html'), ('Neighbour Sold Prices', None)], 'What Did My Neighbour Sell For?', 'Sold prices on your street, sent to you personally.',
-            'listing-2.jpg', body)
+            'listing-2.jpg', body, bands=bands_tool)
 
     # ------------------------------------------------------------ MARKETING
     body = f'''<section class="blk prose rv-up"><h2>How I Market Your Home</h2>
 <p>Today's buyers find homes on their phones, so that's where I put yours. I offer a full marketing package, not just a sign and an MLS® entry, and every listing starts with a pricing strategy built on real sales.</p></section>
-<section class="blk"><h2>The Marketing Package</h2>
-{icards([("i-val", "Professional Photography", "Edited and ready for every platform."),
-         ("i-search", "Video Walkthrough", "Built for Instagram Reels and short-form video."),
-         ("i-pin", "Drone Photos and Video", "The lot, the neighbourhood and nearby water or wine country."),
-         ("i-area", "Floor Plans", "So buyers understand the layout before they visit."),
-         ("i-home", "MLS® and realtor.ca", "Syndicated to major real estate sites."),
-         ("i-ig", "Social Media Campaign", "On Instagram and Facebook."),
-         ("i-chart", "RE/MAX Network Exposure", "To agents and their buyers."),
-         ("i-bell", "Open Houses and Agent Outreach", "With sign-in and follow-up, plus outreach to local agents with active buyers.")])}
-</section>
 <section class="blk"><h2>Luxury Listings</h2><p style="font-size:16.5px;line-height:1.75;margin-top:14px">Luxury listings also get cinematic video, lifestyle storytelling about the home and the area, and targeted outreach to out-of-town buyers from the GTA and beyond.</p></section>
 <section class="blk"><h2>From Prep to Offers</h2>
 {steps([("Price It Right", "A comparative market analysis sets a price that brings buyers in during the first two weeks, when interest is highest."),
@@ -264,10 +240,18 @@ def run(b):
         ("Showings and Feedback", "Buyer agents book online, you approve each time, and I share feedback so we can adjust if needed."),
         ("Offers", "Set offer date or offers any time, chosen for your home and the market. We review every offer together.")])}
 </section>'''
+    bands_mk = band_cards('What\'s Included', 'The Marketing Package', 'Every listing gets the full package, not just a sign and an MLS® entry.', [("i-val", "Professional Photography", "Edited and ready for every platform."),
+         ("i-search", "Video Walkthrough", "Built for Instagram Reels and short-form video."),
+         ("i-pin", "Drone Photos and Video", "The lot, the neighbourhood and nearby water or wine country."),
+         ("i-area", "Floor Plans", "So buyers understand the layout before they visit."),
+         ("i-home", "MLS® and realtor.ca", "Syndicated to major real estate sites."),
+         ("i-ig", "Social Media Campaign", "On Instagram and Facebook."),
+         ("i-chart", "RE/MAX Network Exposure", "To agents and their buyers."),
+         ("i-bell", "Open Houses and Agent Outreach", "With sign-in and follow-up, plus outreach to local agents with active buyers.")], 4)
     b.build('marketing-strategy.html', 'How I Market Your Home | Marketing Strategy | Rob Vettese',
             'Professional photos, video, drone, floor plans, MLS®, social media and RE/MAX network exposure. How Rob Vettese markets your home in Niagara and beyond.',
             [('Sell', 'selling.html'), ('Marketing Strategy', None)], 'Marketing Strategy', 'A full marketing package, built for how buyers search today.',
-            'hero-1600.jpg', body,
+            'hero-1600.jpg', body, bands=bands_mk,
             after=cta("Let's Talk About Your Home", "Book a free pricing consultation and I'll walk you through the plan for your home.",
                       A('home-evaluation.html', 'Free Home Evaluation', 'btn cream') + A('contact.html?interest=Selling', 'Book a Consultation', 'btn line-light', False)))
 
@@ -373,15 +357,16 @@ def run(b):
         living = 'the Niagara Region' if name == 'Niagara Region' else name
         body = f'''<section class="blk prose rv-up"><h2>Living in {living}</h2>{''.join(f'<p>{p}</p>' for p in intro)}</section>
 <section class="blk"><h2>Communities</h2>{tw}</section>
-<section class="blk"><h2>How I Can Help in {short.replace('the GTA', 'the GTA')}</h2>
-{tools([("i-search", f"Search Homes for Sale", "Every MLS® listing, filtered by area", "recip.html"),
+<section class="blk"><h2>How I Can Help in {short}</h2>
+{tiles([("i-search", f"Search Homes for Sale", "Every MLS® listing, filtered by area", "recip.html"),
         ("i-val", "Free Home Evaluation", "What your home could sell for today", "home-evaluation.html"),
         ("i-sold", "Neighbour Sold Prices", "What homes on your street sold for", "neighbour-sold.html"),
         ("i-chart", "Investment Property Review", "Let's run the numbers on a rental", "investing.html")])}
 </section>'''
+        bands_area = split(img, 'Moving Here?', f'Buying or Selling in {living}', f'<p>Whether you\'re moving to {living}, within it, or out of it, we\'ll compare neighbourhoods, commute, schools and budget, and time your sale and purchase so the move goes smoothly.</p><ul class="dots"><li>Honest advice on neighbourhoods and pricing</li><li>Help timing a sale and a purchase</li><li>Trusted lenders, lawyers, inspectors and trades</li></ul><div class="btns"><a href="contact.html" class="btn">Talk to Rob<svg><use href="#i-arrow"/></svg></a></div>', reverse=True)
         b.build(slug, f'Homes for Sale in {name} | Rob Vettese, REALTOR®',
                 f'Buying, selling or investing in {name}? Local advice, homes for sale and free home evaluations from Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage.',
-                [('Areas', 'areas.html'), (name, None)], name, lede, img, body,
+                [('Areas', 'areas.html'), (name, None)], name, lede, img, body, bands=bands_area,
                 schema={"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Rob Vettese, " + b.BROK, "areaServed": name,
                         "telephone": "+1-416-540-0175", "url": b.DOMAIN + "/" + slug},
                 after=cta(f'Thinking of a Move in {short[0].upper() + short[1:]}?', "Let's talk about your plans, your timing and what's happening in the market right now.",

@@ -823,6 +823,69 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 .legal-doc ul{margin:0 0 16px 22px;list-style:disc}
 .legal-doc li{margin-bottom:6px;line-height:1.7}
 .legal-doc a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- richer inner pages ---------- */
+.facts-wrap{position:relative;z-index:2;margin-top:-34px}
+.phero:not(.plain) .wrap{padding-bottom:clamp(62px,6.5vw,84px)}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(27,42,65,.08);overflow:hidden}
+.facts li{padding:20px 24px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+.facts li:first-child{border-left:0}
+.facts b{font-size:clamp(20px,2vw,26px);font-weight:400;color:var(--navy);letter-spacing:-.02em}
+.facts span{font-size:13px;color:var(--muted)}
+.facts-wrap+.section{padding-top:clamp(48px,6vw,80px)}
+.band-n{background:var(--navy);color:var(--cream);border-radius:28px;margin:0 12px 12px;padding:clamp(64px,8vw,104px) 0;position:relative;overflow:hidden}
+.band-n::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(176,141,87,.25)}
+.band-n::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(176,141,87,.18)}
+.bn-head{max-width:640px;margin-bottom:44px;position:relative;z-index:1}
+.bn-head h2{color:var(--cream);font-size:clamp(28px,3vw,42px);margin:12px 0 10px}
+.bn-head p{color:rgba(245,241,232,.72);font-size:16.5px;line-height:1.65}
+.tl{list-style:none;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px;position:relative;z-index:1}
+.tl::before{content:"";position:absolute;left:0;right:0;top:23px;height:1px;background:rgba(176,141,87,.45)}
+.tl.multi::before{display:none}
+.tl.multi{row-gap:40px}
+.tl-i{position:relative;padding-top:64px}
+.tl-n{position:absolute;top:0;left:0;width:47px;height:47px;border-radius:50%;background:var(--navy);border:1px solid var(--brass);color:var(--brass);display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:.04em}
+.tl-i h3{color:var(--cream);font-size:19px;margin-bottom:8px}
+.tl-i p{color:rgba(245,241,232,.68);font-size:14.5px;line-height:1.65}
+.bcards{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:16px;position:relative;z-index:1}
+.bc{background:rgba(245,241,232,.04);border:1px solid rgba(245,241,232,.12);border-radius:18px;padding:26px;transition:border-color .18s,transform .18s}
+.bc:hover{border-color:var(--brass);transform:translateY(-3px)}
+.bc .ico{width:46px;height:46px;border-radius:50%;border:1px solid rgba(176,141,87,.6);color:var(--brass);display:grid;place-items:center;margin-bottom:16px}
+.bc .ico svg{width:20px;height:20px}
+.bc h3{color:var(--cream);font-size:19px;margin-bottom:8px}
+.bc p{color:rgba(245,241,232,.68);font-size:14.5px;line-height:1.65}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,80px);align-items:center}
+.split.rev .split-img{order:2}
+.split-img{border-radius:24px;overflow:hidden;aspect-ratio:4/4.4;background:var(--navy)}
+.split-img img{width:100%;height:100%;object-fit:cover}
+.split-txt h2{font-size:clamp(28px,3vw,42px);margin:12px 0 14px}
+.split-txt p{font-size:16.5px;line-height:1.75;color:var(--charcoal);margin-top:12px}
+.split-txt .dots{margin-top:16px}
+.split-txt .btns{margin-top:26px}
+.section.split-sec{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.qband{position:relative;margin:0 12px 12px;border-radius:28px;overflow:hidden;color:var(--cream);text-align:center;padding:clamp(80px,10vw,130px) 0;background:var(--navy)}
+.qband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.qband::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(27,42,65,.55),rgba(27,42,65,.92))}
+.qband .wrap{position:relative;z-index:1;max-width:860px}
+.qband .stars{color:var(--brass);letter-spacing:4px;margin:14px 0 18px}
+.qband blockquote{font-size:clamp(24px,2.8vw,38px);font-weight:300;line-height:1.35;letter-spacing:-.02em;color:var(--cream)}
+.qband cite{display:block;margin-top:22px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.go-link.light{color:var(--cream);margin-top:26px;display:inline-flex}
+.faq2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(40px,6vw,96px);align-items:start}
+.faq2-side{position:sticky;top:110px}
+.faq2-side h2{font-size:clamp(28px,3vw,42px);margin:12px 0 12px}
+.faq2-side p{font-size:16px;line-height:1.65;margin-bottom:24px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 56px 24px 24px;border:1px solid var(--line);border-radius:18px;background:var(--paper);transition:border-color .18s,transform .18s,box-shadow .18s}
+.tile:hover{border-color:var(--brass);transform:translateY(-3px);box-shadow:0 14px 30px rgba(27,42,65,.08)}
+.tile .ico{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--brass);display:grid;place-items:center;margin-bottom:8px}
+.tile .ico svg{width:19px;height:19px}
+.tile .t{font-size:17px;font-weight:500;color:var(--navy)}
+.tile .d{font-size:14px;color:var(--muted);line-height:1.5}
+.tile .arr{position:absolute;right:22px;top:26px;width:18px;height:18px;color:var(--brass)}
+@media (max-width:1020px){.tl{grid-template-columns:1fr 1fr}.tl::before{display:none}.bcards{grid-template-columns:1fr 1fr}.faq2{grid-template-columns:1fr}.faq2-side{position:static}}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}.facts-wrap{margin-top:-22px}
+  .tl,.bcards,.tiles,.split{grid-template-columns:1fr}.split.rev .split-img{order:0}.split-img{aspect-ratio:4/3}.tl-i{padding:0 0 0 64px;min-height:47px}.band-n::before,.band-n::after{display:none}}
 @media (max-width:1020px){.pl{grid-template-columns:minmax(0,1fr)}.side{position:static;display:grid;grid-template-columns:1fr 1fr}.scard .sc-img{display:none}}
 @media (max-width:760px){.tm-grid{columns:1}.cards2,.cards3,.towns-grid,.areas-list{grid-template-columns:1fr}.side{grid-template-columns:1fr}.gcard{grid-template-columns:96px 1fr}.gcard .gtxt{grid-column:1/-1}.pform .fg{grid-template-columns:1fr}.st{grid-template-columns:44px 1fr;padding:20px}.phero::after{background:linear-gradient(0deg,rgba(27,42,65,.94) 0%,rgba(27,42,65,.7) 60%,rgba(27,42,65,.45) 100%)}}
 </style>
@@ -873,6 +936,12 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 </header>
 <main id="main">
 <section class="phero"><img src="assets/photos/investments.jpg" alt="" fetchpriority="high" decoding="async"><div class="wrap"><ol class="crumb"><li><a href="index.html">Home</a></li><li>Invest</li></ol><h1>Investing in Real Estate</h1><p>Income properties, value-add projects and long-term plans, built on realistic numbers.</p></div></section>
+<div class="facts-wrap"><div class="wrap"><ul class="facts">
+<li><b>2017</b><span>Started in real estate</span></li>
+<li><b>2020</b><span>Licensed REALTOR®</span></li>
+<li><b>100+</b><span>Clients guided</span></li>
+<li><b>Niagara &amp; GTA</b><span>Office in St. Catharines</span></li>
+</ul></div></div>
 <section class="section"><div class="wrap"><div class="pl"><div class="pl-main"><section class="blk prose rv-up">
 <h2>Part of the Investment Team</h2>
 <p>I work as part of the Investment Team, so you get more than a standard real estate service. When you're looking at an income property or a project, you have people around the table who analyze deals, renovate, build and manage property. Every decision starts with the numbers and a clear plan.</p>
@@ -891,14 +960,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 </div>
 <section class="blk"><h2>What I Can Help With</h2>
 <div class="cards2"><div class="icard rv-up"><span class="ico"><svg><use href="#i-chart"/></svg></span><h3>Deal Analysis</h3><p>Realistic rents, expenses, vacancy and cash flow, tested at today's rate and a higher one, before you make an offer.</p></div><div class="icard rv-up"><span class="ico"><svg><use href="#i-home"/></svg></span><h3>Property Types</h3><p>Single-family rentals, duplexes, houses with legal second units, condos and small multi-unit buildings.</p></div><div class="icard rv-up"><span class="ico"><svg><use href="#i-val"/></svg></span><h3>Value-Add and Construction</h3><p>Renovation planning, additional dwelling units, conversions and infill, with connections to trusted trades.</p></div><div class="icard rv-up"><span class="ico"><svg><use href="#i-bell"/></svg></span><h3>Leasing and Tenants</h3><p>Marketing, showings, screening and tenant placement using consistent, written criteria.</p></div><div class="icard rv-up"><span class="ico"><svg><use href="#i-sold"/></svg></span><h3>Portfolio Planning</h3><p>When to buy, hold, refinance or sell, and how each move fits your long-term goals.</p></div><div class="icard rv-up"><span class="ico"><svg><use href="#i-calc"/></svg></span><h3>Selling Investment Property</h3><p>Pricing, timing and tenant considerations when it's time to sell.</p></div></div>
-</section>
-<section class="blk"><h2>How We'll Work Together</h2>
-<div class="steps"><div class="st rv-up"><b>01</b><div><h3>Set the Strategy</h3><p>Your goals, budget, time and comfort with risk. Cash flow, long-term growth, or a project you'll add value to.</p></div></div><div class="st rv-up"><b>02</b><div><h3>Get Finance-Ready</h3><p>Pre-approval with a lender who understands rental properties, and a clear picture of your down payment, closing costs and reserves.</p></div></div><div class="st rv-up"><b>03</b><div><h3>Find and Analyze</h3><p>I'll send you properties that fit, then we run the numbers on each one the same way, with realistic rents and every cost included.</p></div></div><div class="st rv-up"><b>04</b><div><h3>Buy with Protection</h3><p>We write an offer with the right conditions: financing, inspection, and a review of leases and rental history where there are tenants.</p></div></div><div class="st rv-up"><b>05</b><div><h3>Lease and Manage</h3><p>From marketing the unit to screening and placing a tenant, I help you start on the right foot.</p></div></div></div>
-</section>
-<section class="blk"><h2>What Investors Say</h2>
-<div class="quote-card rv-up"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Rob has looked after our investment property for years and ensured that only the best tenants were selected.”</blockquote><cite>Jim G. · Investment Property Owner</cite></div>
-</section>
-<section class="blk" id="faq"><h2>Frequently Asked Questions</h2><div class="faqs"><div class="qa open"><button aria-expanded="true">How much down payment do I need for a rental property?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>For a property you won't live in, lenders generally require at least 20% down. If you'll live in one unit of a two- to four-unit property, smaller down payments may be available. Rules and lender policies change, so confirm the current options with your mortgage broker before you shop.</p></div></div></div><div class="qa"><button aria-expanded="false">What's a good first investment property?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>It depends on your budget, time and goals. A single-family rental is the simplest to finance and manage. A duplex or a house with a legal second unit spreads the risk across more than one rent. We'll look at what fits your situation and run the numbers on each option.</p></div></div></div><div class="qa"><button aria-expanded="false">Can I add a second or third unit to a property?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>Ontario now allows up to three units on many urban residential lots, but zoning, building permits, the Building Code and the Fire Code all apply, and every municipality has its own details. Confirm with the municipality, and get a realistic construction budget, before you buy with a plan to add units.</p></div></div></div><div class="qa"><button aria-expanded="false">How much can I raise the rent?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>For most units in Ontario, rent can go up once every 12 months, with at least 90 days' written notice on the proper form, and by no more than the yearly provincial guideline. Units first occupied for residential purposes after November 15, 2018 are generally exempt from the guideline, but the 12-month and notice rules still apply.</p></div></div></div><div class="qa"><button aria-expanded="false">Do you help find and screen tenants?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>Yes. I help with leasing: marketing the unit, showings, applications, credit and reference checks, and placing a tenant using consistent, written criteria that follow Ontario's Human Rights Code.</p></div></div></div><div class="qa"><button aria-expanded="false">Is rental income taxable?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>Yes. Rental income must be reported, and many expenses can be deducted against it. Selling a rental property can also trigger tax. Talk to an accountant before you buy, so the ownership structure and record-keeping are set up properly from day one.</p></div></div></div></div></section></div><aside class="side">
+</section></div><aside class="side">
   <div class="scard">
     <div class="sc-img"><img src="assets/rob-vettese-headshot.jpg" alt="Rob Vettese" width="1011" height="1100" loading="lazy" decoding="async"></div>
     <div class="sc-b">
@@ -913,6 +975,16 @@ section[id],#calculator,#top{scroll-margin-top:90px}
     </div>
   </div>
 </aside></div></div></section>
+<section class="band-n on-dark"><div class="wrap">
+<div class="bn-head rv-up"><span class="eyebrow">Step by Step</span><h2>How We'll Work Together</h2></div>
+<ol class="tl" style="--n:5"><li class="tl-i rv-up"><span class="tl-n">01</span><h3>Set the Strategy</h3><p>Your goals, budget, time and comfort with risk. Cash flow, long-term growth, or a project you'll add value to.</p></li><li class="tl-i rv-up"><span class="tl-n">02</span><h3>Get Finance-Ready</h3><p>Pre-approval with a lender who understands rental properties, and a clear picture of your down payment, closing costs and reserves.</p></li><li class="tl-i rv-up"><span class="tl-n">03</span><h3>Find and Analyze</h3><p>I'll send you properties that fit, then we run the numbers on each one the same way, with realistic rents and every cost included.</p></li><li class="tl-i rv-up"><span class="tl-n">04</span><h3>Buy with Protection</h3><p>We write an offer with the right conditions: financing, inspection, and a review of leases and rental history where there are tenants.</p></li><li class="tl-i rv-up"><span class="tl-n">05</span><h3>Lease and Manage</h3><p>From marketing the unit to screening and placing a tenant, I help you start on the right foot.</p></li></ol></div></section><section class="section split-sec"><div class="wrap"><div class="split">
+<div class="split-img rv-up"><img src="assets/photos/invest.jpg" alt="Multi-unit residential buildings" loading="lazy" decoding="async"></div>
+<div class="split-txt rv-up"><span class="eyebrow">An Investor's Perspective</span><h2>Numbers First, Then the Property</h2><p>I invest in real estate myself, so I look at every deal the way you will: what it costs to own, what it earns, and what could go wrong.</p><ul class="dots"><li>Realistic rents, vacancy and repairs in every analysis</li><li>Tested at today's rate and a higher one</li><li>Unit and renovation potential checked before you buy</li><li>Help finding and screening tenants</li></ul><div class="btns"><a href="#guide" class="btn">Read the Investor's Guide<svg><use href="#i-arrow"/></svg></a></div></div>
+</div></div></section><section class="qband"><img src="assets/photos/construction.jpg" alt="" loading="lazy" decoding="async"><div class="wrap rv-up">
+<span class="eyebrow">In My Clients' Words</span><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Rob has looked after our investment property for years and ensured that only the best tenants were selected.”</blockquote><cite>Jim G. · Investment Property Owner</cite>
+<a class="go-link light" href="testimonials.html">Read More Reviews<svg><use href="#i-arrow"/></svg></a></div></section><section class="section" id="faq"><div class="wrap faq2">
+<div class="faq2-side rv-up"><span class="eyebrow">FAQs</span><h2>Frequently Asked Questions</h2><p>A few questions I hear often. If yours isn't here, just ask.</p><a href="contact.html" class="btn">Ask Rob<svg><use href="#i-arrow"/></svg></a></div>
+<div class="rv-up"><div class="faqs"><div class="qa open"><button aria-expanded="true">How much down payment do I need for a rental property?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>For a property you won't live in, lenders generally require at least 20% down. If you'll live in one unit of a two- to four-unit property, smaller down payments may be available. Rules and lender policies change, so confirm the current options with your mortgage broker before you shop.</p></div></div></div><div class="qa"><button aria-expanded="false">What's a good first investment property?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>It depends on your budget, time and goals. A single-family rental is the simplest to finance and manage. A duplex or a house with a legal second unit spreads the risk across more than one rent. We'll look at what fits your situation and run the numbers on each option.</p></div></div></div><div class="qa"><button aria-expanded="false">Can I add a second or third unit to a property?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>Ontario now allows up to three units on many urban residential lots, but zoning, building permits, the Building Code and the Fire Code all apply, and every municipality has its own details. Confirm with the municipality, and get a realistic construction budget, before you buy with a plan to add units.</p></div></div></div><div class="qa"><button aria-expanded="false">How much can I raise the rent?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>For most units in Ontario, rent can go up once every 12 months, with at least 90 days' written notice on the proper form, and by no more than the yearly provincial guideline. Units first occupied for residential purposes after November 15, 2018 are generally exempt from the guideline, but the 12-month and notice rules still apply.</p></div></div></div><div class="qa"><button aria-expanded="false">Do you help find and screen tenants?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>Yes. I help with leasing: marketing the unit, showings, applications, credit and reference checks, and placing a tenant using consistent, written criteria that follow Ontario's Human Rights Code.</p></div></div></div><div class="qa"><button aria-expanded="false">Is rental income taxable?<span class="circle"><svg><use href="#i-down"/></svg></span></button><div class="qa-a"><div><p>Yes. Rental income must be reported, and many expenses can be deducted against it. Selling a rental property can also trigger tax. Talk to an accountant before you buy, so the ownership structure and record-keeping are set up properly from day one.</p></div></div></div></div></div></div></section>
 <section class="pcta on-dark"><div class="wrap rv-up"><h2>Let's Run the Numbers Together</h2><p>Thinking about a rental or a project? Send me the address or the idea, and we'll look at whether it works.</p><div class="btns"><a href="contact.html?interest=Investing" class="btn cream">Talk to Rob<svg><use href="#i-arrow"/></svg></a><a href="#guide" class="btn line-light">Investor's Guide</a></div></div></section>
 </main>
 <nav class="mbar" aria-label="Quick contact"><a class="btn line" href="tel:+14165400175"><svg><use href="#i-phone"/></svg>Call</a><a class="btn" href="contact.html">Book a Consultation</a></nav>

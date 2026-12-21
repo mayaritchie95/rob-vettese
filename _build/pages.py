@@ -161,6 +161,69 @@ PAGE_CSS = '''
 .legal-doc ul{margin:0 0 16px 22px;list-style:disc}
 .legal-doc li{margin-bottom:6px;line-height:1.7}
 .legal-doc a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- richer inner pages ---------- */
+.facts-wrap{position:relative;z-index:2;margin-top:-34px}
+.phero:not(.plain) .wrap{padding-bottom:clamp(62px,6.5vw,84px)}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(27,42,65,.08);overflow:hidden}
+.facts li{padding:20px 24px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+.facts li:first-child{border-left:0}
+.facts b{font-size:clamp(20px,2vw,26px);font-weight:400;color:var(--navy);letter-spacing:-.02em}
+.facts span{font-size:13px;color:var(--muted)}
+.facts-wrap+.section{padding-top:clamp(48px,6vw,80px)}
+.band-n{background:var(--navy);color:var(--cream);border-radius:28px;margin:0 12px 12px;padding:clamp(64px,8vw,104px) 0;position:relative;overflow:hidden}
+.band-n::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(176,141,87,.25)}
+.band-n::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(176,141,87,.18)}
+.bn-head{max-width:640px;margin-bottom:44px;position:relative;z-index:1}
+.bn-head h2{color:var(--cream);font-size:clamp(28px,3vw,42px);margin:12px 0 10px}
+.bn-head p{color:rgba(245,241,232,.72);font-size:16.5px;line-height:1.65}
+.tl{list-style:none;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px;position:relative;z-index:1}
+.tl::before{content:"";position:absolute;left:0;right:0;top:23px;height:1px;background:rgba(176,141,87,.45)}
+.tl.multi::before{display:none}
+.tl.multi{row-gap:40px}
+.tl-i{position:relative;padding-top:64px}
+.tl-n{position:absolute;top:0;left:0;width:47px;height:47px;border-radius:50%;background:var(--navy);border:1px solid var(--brass);color:var(--brass);display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:.04em}
+.tl-i h3{color:var(--cream);font-size:19px;margin-bottom:8px}
+.tl-i p{color:rgba(245,241,232,.68);font-size:14.5px;line-height:1.65}
+.bcards{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:16px;position:relative;z-index:1}
+.bc{background:rgba(245,241,232,.04);border:1px solid rgba(245,241,232,.12);border-radius:18px;padding:26px;transition:border-color .18s,transform .18s}
+.bc:hover{border-color:var(--brass);transform:translateY(-3px)}
+.bc .ico{width:46px;height:46px;border-radius:50%;border:1px solid rgba(176,141,87,.6);color:var(--brass);display:grid;place-items:center;margin-bottom:16px}
+.bc .ico svg{width:20px;height:20px}
+.bc h3{color:var(--cream);font-size:19px;margin-bottom:8px}
+.bc p{color:rgba(245,241,232,.68);font-size:14.5px;line-height:1.65}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,80px);align-items:center}
+.split.rev .split-img{order:2}
+.split-img{border-radius:24px;overflow:hidden;aspect-ratio:4/4.4;background:var(--navy)}
+.split-img img{width:100%;height:100%;object-fit:cover}
+.split-txt h2{font-size:clamp(28px,3vw,42px);margin:12px 0 14px}
+.split-txt p{font-size:16.5px;line-height:1.75;color:var(--charcoal);margin-top:12px}
+.split-txt .dots{margin-top:16px}
+.split-txt .btns{margin-top:26px}
+.section.split-sec{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.qband{position:relative;margin:0 12px 12px;border-radius:28px;overflow:hidden;color:var(--cream);text-align:center;padding:clamp(80px,10vw,130px) 0;background:var(--navy)}
+.qband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.qband::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(27,42,65,.55),rgba(27,42,65,.92))}
+.qband .wrap{position:relative;z-index:1;max-width:860px}
+.qband .stars{color:var(--brass);letter-spacing:4px;margin:14px 0 18px}
+.qband blockquote{font-size:clamp(24px,2.8vw,38px);font-weight:300;line-height:1.35;letter-spacing:-.02em;color:var(--cream)}
+.qband cite{display:block;margin-top:22px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.go-link.light{color:var(--cream);margin-top:26px;display:inline-flex}
+.faq2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(40px,6vw,96px);align-items:start}
+.faq2-side{position:sticky;top:110px}
+.faq2-side h2{font-size:clamp(28px,3vw,42px);margin:12px 0 12px}
+.faq2-side p{font-size:16px;line-height:1.65;margin-bottom:24px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 56px 24px 24px;border:1px solid var(--line);border-radius:18px;background:var(--paper);transition:border-color .18s,transform .18s,box-shadow .18s}
+.tile:hover{border-color:var(--brass);transform:translateY(-3px);box-shadow:0 14px 30px rgba(27,42,65,.08)}
+.tile .ico{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--brass);display:grid;place-items:center;margin-bottom:8px}
+.tile .ico svg{width:19px;height:19px}
+.tile .t{font-size:17px;font-weight:500;color:var(--navy)}
+.tile .d{font-size:14px;color:var(--muted);line-height:1.5}
+.tile .arr{position:absolute;right:22px;top:26px;width:18px;height:18px;color:var(--brass)}
+@media (max-width:1020px){.tl{grid-template-columns:1fr 1fr}.tl::before{display:none}.bcards{grid-template-columns:1fr 1fr}.faq2{grid-template-columns:1fr}.faq2-side{position:static}}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}.facts-wrap{margin-top:-22px}
+  .tl,.bcards,.tiles,.split{grid-template-columns:1fr}.split.rev .split-img{order:0}.split-img{aspect-ratio:4/3}.tl-i{padding:0 0 0 64px;min-height:47px}.band-n::before,.band-n::after{display:none}}
 @media (max-width:1020px){.pl{grid-template-columns:minmax(0,1fr)}.side{position:static;display:grid;grid-template-columns:1fr 1fr}.scard .sc-img{display:none}}
 @media (max-width:760px){.tm-grid{columns:1}.cards2,.cards3,.towns-grid,.areas-list{grid-template-columns:1fr}.side{grid-template-columns:1fr}.gcard{grid-template-columns:96px 1fr}.gcard .gtxt{grid-column:1/-1}.pform .fg{grid-template-columns:1fr}.st{grid-template-columns:44px 1fr;padding:20px}.phero::after{background:linear-gradient(0deg,rgba(27,42,65,.94) 0%,rgba(27,42,65,.7) 60%,rgba(27,42,65,.45) 100%)}}
 '''
@@ -281,8 +344,57 @@ def checks(name, legend, options):
         f'<label><input type="checkbox" name="{name}: {o}" id="{name}-{i}" aria-label="{legend}: {o}">{o}</label>' for i, o in enumerate(options)) + '</div></fieldset>'
 
 
+
+FACTS = '''<div class="facts-wrap"><div class="wrap"><ul class="facts">
+<li><b>2017</b><span>Started in real estate</span></li>
+<li><b>2020</b><span>Licensed REALTOR®</span></li>
+<li><b>100+</b><span>Clients guided</span></li>
+<li><b>Niagara &amp; GTA</b><span>Office in St. Catharines</span></li>
+</ul></div></div>'''
+
+
+def band_steps(eyebrow, title, lede, items):
+    cards = ''.join(f'<li class="tl-i rv-up"><span class="tl-n">{i:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items, 1))
+    return f'''<section class="band-n on-dark"><div class="wrap">
+<div class="bn-head rv-up"><span class="eyebrow">{eyebrow}</span><h2>{title}</h2>{f'<p>{lede}</p>' if lede else ''}</div>
+<ol class="tl{' multi' if len(items) > 5 else ''}" style="--n:{len(items) if len(items) <= 5 else 3}">{cards}</ol></div></section>'''
+
+
+def band_cards(eyebrow, title, lede, items, cols=3):
+    cards = ''.join(f'<div class="bc rv-up"><span class="ico"><svg><use href="#{i}"/></svg></span><h3>{t}</h3><p>{d}</p></div>' for i, t, d in items)
+    return f'''<section class="band-n on-dark"><div class="wrap">
+<div class="bn-head rv-up"><span class="eyebrow">{eyebrow}</span><h2>{title}</h2>{f'<p>{lede}</p>' if lede else ''}</div>
+<div class="bcards" style="--c:{cols}">{cards}</div></div></section>'''
+
+
+def split(img, eyebrow, title, html_body, reverse=False, alt=''):
+    return f'''<section class="section split-sec"><div class="wrap"><div class="split{' rev' if reverse else ''}">
+<div class="split-img rv-up"><img src="assets/photos/{img}" alt="{alt}" loading="lazy" decoding="async"></div>
+<div class="split-txt rv-up"><span class="eyebrow">{eyebrow}</span><h2>{title}</h2>{html_body}</div>
+</div></div></section>'''
+
+
+def quote_band(img, text, who, title='In My Clients\' Words'):
+    return f'''<section class="qband"><img src="assets/photos/{img}" alt="" loading="lazy" decoding="async"><div class="wrap rv-up">
+<span class="eyebrow">{title}</span><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{text}”</blockquote><cite>{who}</cite>
+<a class="go-link light" href="testimonials.html">Read More Reviews<svg><use href="#i-arrow"/></svg></a></div></section>'''
+
+
+def faq_section(items, title='Frequently Asked Questions', lede="A few questions I hear often. If yours isn't here, just ask."):
+    return f'''<section class="section" id="faq"><div class="wrap faq2">
+<div class="faq2-side rv-up"><span class="eyebrow">FAQs</span><h2>{title}</h2><p>{lede}</p><a href="contact.html" class="btn">Ask Rob<svg><use href="#i-arrow"/></svg></a></div>
+<div class="rv-up">{faq(items)}</div></div></section>'''
+
+
+def tiles(items):
+    return '<div class="tiles">' + ''.join(
+        f'<a class="tile rv-up" href="{u}"><span class="ico"><svg><use href="#{i}"/></svg></span><span class="t">{t}</span><span class="d">{d}</span><svg class="arr"><use href="#i-arrow"/></svg></a>'
+        for i, t, d, u in items) + '</div>'
+
 # ---------------------------------------------------------------- page shell
-def page(slug, title, desc, crumbs, h1, sub, img, body, aside=True, hero_btns='', after='', schema=None, plain=False, head_extra=''):
+def page(slug, title, desc, crumbs, h1, sub, img, body, aside=True, hero_btns='', after='', schema=None, plain=False, head_extra='', bands='', facts=None):
+    if facts is None:
+        facts = not plain
     url = f'{DOMAIN}/{slug}'
     crumb_html = '<ol class="crumb"><li><a href="index.html">Home</a></li>' + ''.join(
         f'<li><a href="{u}">{t}</a></li>' if u else f'<li>{t}</li>' for t, u in crumbs) + '</ol>'
@@ -327,7 +439,9 @@ def page(slug, title, desc, crumbs, h1, sub, img, body, aside=True, hero_btns=''
 {header}
 <main id="main">
 <section class="phero{' plain' if plain else ''}">{hero_img}<div class="wrap">{crumb_html}<h1>{h1}</h1>{f'<p>{sub}</p>' if sub else ''}{f'<div class="btns">{hero_btns}</div>' if hero_btns else ''}</div></section>
+{FACTS if facts else ""}
 <section class="section"><div class="wrap">{main}</div></section>
+{bands}
 {after}
 </main>
 {MBAR_P}
