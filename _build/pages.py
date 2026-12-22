@@ -349,7 +349,7 @@ FACTS = '''<div class="facts-wrap"><div class="wrap"><ul class="facts">
 <li><b>2017</b><span>Started in real estate</span></li>
 <li><b>2020</b><span>Licensed REALTOR®</span></li>
 <li><b>100+</b><span>Clients guided</span></li>
-<li><b>100%</b><span>List-to-sell ratio in 2026</span></li>
+<li><b>Niagara &amp; GTA</b><span>Office in St. Catharines</span></li>
 </ul></div></div>'''
 
 

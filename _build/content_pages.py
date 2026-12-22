@@ -140,7 +140,6 @@ def run(b):
 <h2>Hi, I'm Rob</h2>
 <p>Buying, selling, or investing in property is one of the biggest decisions you'll make, and you deserve an advisor who brings both experience and perspective.</p>
 <p>My real estate career began in 2017, when I started as a Leasing Representative at Orangelist while earning my Business Administration degree from Brock University. I became a licensed REALTOR® in 2020, and since then I've guided over 100 clients through a wide range of transactions, from first homes to luxury sales, earning several awards for my sales achievements.</p>
-<p>In 2026, I had a 100% list-to-sell ratio.</p>
 </section>
 <section class="blk prose rv-up"><h2>How I Work</h2>
 <p>As an investor myself, I look at every deal through both a practical and a financial lens. I make sure you understand each step, so you can move forward with confidence.</p>
