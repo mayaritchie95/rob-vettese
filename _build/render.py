@@ -62,7 +62,7 @@ def shell(title,desc,canon,body,schema,depth='../'):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{DOMAIN}/assets/og-image.jpg?v=20261214b">
+<meta property="og:image" content="{DOMAIN}/assets/og-image.jpg?v=20261222">
 <meta name="twitter:card" content="summary_large_image">
 {site.head_links(depth)}
 {site.STYLE.replace('</style>', CSS + '</style>')}

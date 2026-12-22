@@ -426,7 +426,7 @@ def page(slug, title, desc, crumbs, h1, sub, img, body, aside=True, hero_btns=''
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{DOMAIN}/assets/og-image.jpg?v=20261214b">
+<meta property="og:image" content="{DOMAIN}/assets/og-image.jpg?v=20261222">
 <meta name="twitter:card" content="summary_large_image">
 {HEAD_LINKS}
 {head_extra}
