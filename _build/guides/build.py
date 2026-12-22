@@ -53,13 +53,14 @@ h4{font-size:8.8pt;margin:10pt 0 3pt;font-weight:700;letter-spacing:0}
 p{margin:0 0 6pt}
 strong{color:var(--ink);font-weight:600}
 ul{margin:2pt 0 8pt 0;list-style:none}
+ul,ol,.two,.tip,.warn,.quote,.note,.keep{break-inside:avoid}
 ul li{position:relative;padding-left:11pt;margin-bottom:3.2pt}
 ul li::before{content:"";position:absolute;left:1pt;top:5.3pt;width:3.6pt;height:3.6pt;border-radius:50%;background:var(--brass)}
 ul.check li{padding-left:15pt}
 ul.check li::before{width:8pt;height:8pt;border:1pt solid var(--navy);background:transparent;border-radius:1.5pt;top:2.4pt;left:0}
 .section{break-before:page;padding:0 .58in}
 .section.flowon{break-before:auto;margin-top:26pt}
-h3,h4,.sec-head{break-after:avoid}
+h3,h4,.sec-head,.lede{break-after:avoid}
 .eyebrow{font-size:6.6pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
 .sec-head{break-inside:avoid;margin-bottom:10pt;padding-bottom:9pt;border-bottom:.8pt solid var(--brass)}
 .lede{font-size:9.6pt;line-height:1.55;color:var(--ink);margin-bottom:9pt}
@@ -96,16 +97,17 @@ td.blank{min-width:1.1in}
 .full{page:full;width:5.5in;height:8.4999in;position:relative;overflow:hidden;break-before:page}
 .full:first-child{break-before:auto}
 .cover{background:var(--navy);color:var(--cream)}
-.cover .photo{position:absolute;left:0;right:0;top:0;height:4.55in;background-size:cover;background-position:center}
-.cover .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5pt;background:var(--brass)}
-.cover .logo{position:absolute;top:.42in;left:.5in;width:1.9in;padding:7pt 9pt;background:#F5F1E8;border-radius:4pt}
-.cover .logo img{width:100%;display:block}
-.cover .body{position:absolute;left:.5in;right:.5in;top:4.95in}
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover .frame{position:absolute;inset:.26in;border:.7pt solid var(--brass)}
+.cover .logo{position:absolute;top:.62in;left:0;right:0;text-align:center}
+.cover .logo img{width:1.95in;display:inline-block}
+.cover .body{position:absolute;left:.62in;right:.62in;bottom:1.45in}
 .cover .eyebrow{color:var(--brass)}
-.cover h1{color:var(--cream);font-size:31pt;font-weight:400;letter-spacing:-.035em;line-height:1.02;margin:8pt 0 10pt}
-.cover .sub{font-size:9.5pt;color:#C5C5C3;line-height:1.55;max-width:3.6in}
-.cover .foot{position:absolute;left:.5in;right:.5in;bottom:.45in;display:flex;justify-content:space-between;align-items:flex-end;border-top:.6pt solid #4B5666;padding-top:9pt;font-size:7pt;color:#B4B5B6;line-height:1.45}
-.cover .foot strong{color:var(--cream);font-size:8.4pt;display:block;font-weight:600}
+.cover .rule{width:.55in;height:1.4pt;background:var(--brass);margin:10pt 0 12pt}
+.cover h1{color:var(--cream);font-size:33pt;font-weight:300;letter-spacing:-.035em;line-height:1.02;margin:8pt 0 0}
+.cover .sub{font-size:9.4pt;color:#D6D3CB;line-height:1.55;max-width:3.7in}
+.cover .foot{position:absolute;left:.62in;right:.62in;bottom:.55in;display:flex;justify-content:space-between;align-items:flex-end;font-size:7pt;color:#C9C6BE;line-height:1.5}
+.cover .foot strong{color:var(--cream);font-size:8.6pt;display:block;font-weight:600;letter-spacing:.01em}
 .back{background:var(--navy);color:var(--cream);padding:.7in .55in}
 .back h2{color:var(--cream);font-size:24pt;font-weight:400;margin:8pt 0 10pt}
 .back p{color:#C9C9C7;font-size:9pt}
@@ -169,21 +171,56 @@ class Doc:
         n = len(self.sections) + 1
         self.sections.append((sid, n, title, list(subs)))
         head = f'<div class="sec-head"><span class="eyebrow">Section {n:02d}</span><h2 id="{sid}">{title}</h2></div>'
-        self.parts.append(f'<section class="section{" flowon" if flow else ""}" data-sec="{sid}">{head}' + (f'<p class="lede">{lede}</p>' if lede else ''))
+        self.parts.append(f'<section class="section{" flowon" if flow else ""}" data-sec="{sid}">')
+        # keep the heading, lede and first block together so a heading never sits alone at the foot of a page
+        self._pending = head + (f'<p class="lede">{lede}</p>' if lede else '')
 
     def add(self, s):
+        if getattr(self, '_pending', ''):
+            s = f'<div class="keep">{self._pending}{s}</div>'
+            self._pending = ''
         self.parts.append(s)
 
     def end(self):
+        if getattr(self, '_pending', ''):
+            self.parts.append(self._pending)
+            self._pending = ''
         self.parts.append('</section>')
+
+
+def cover_image(photo):
+    """Bake the photo and the navy fade into one opaque JPEG, so every PDF viewer and printer shows the same colours."""
+    from PIL import Image, ImageDraw
+    W, H = 1650, 2550
+    im = Image.open(photo).convert('RGB')
+    r = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+    x, y = (im.width - W) // 2, max(0, (im.height - H) // 3)
+    im = im.crop((x, y, x + W, y + H))
+    navy = (27, 42, 65)
+    mask = Image.new('L', (W, H))
+    d = ImageDraw.Draw(mask)
+    for yy in range(H):
+        t = yy / H
+        if t < .2:
+            a = .78 - t / .2 * .58           # navy shade behind the logo so it reads on bright skies
+        elif t < .42:
+            a = .20
+        else:
+            a = min(.96, .20 + (t - .42) / .30 * .76)
+        d.line([(0, yy), (W, yy)], fill=round(a * 255))
+    im = Image.composite(Image.new('RGB', (W, H), navy), im, mask)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=88)
+    return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 
 
 def cover(title, sub, photo, eyebrow):
     return f'''<div class="full cover">
-  <div class="photo" style="background-image:url('{uri(photo, "image/jpeg")}')"></div>
-  <div class="logo"><img src="{uri(ASSETS + '/logo-horizontal-navy.png', 'image/png')}" alt="Rob Vettese"></div>
-  <div class="body"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><p class="sub">{sub}</p></div>
-  <div class="foot"><div><strong>Rob Vettese</strong>REALTOR®<br>{BROK}</div><div style="text-align:right">416-540-0175<br>robv@remaxniagara.ca<br>{SITE}</div></div>
+  <img class="bg" src="{cover_image(photo)}" alt="">
+  <div class="frame"></div>
+  <div class="logo"><img src="{uri(ASSETS + '/logo-horizontal-light.png', 'image/png')}" alt="Rob Vettese"></div>
+  <div class="body"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><div class="rule"></div><p class="sub">{sub}</p></div>
+  <div class="foot"><div><strong>Rob Vettese, REALTOR®</strong>{BROK}</div><div style="text-align:right">416-540-0175<br>robv@remaxniagara.ca<br>{SITE}</div></div>
 </div>'''
 
 
@@ -222,9 +259,39 @@ def notes_page():
     return '<section class="section notes"><div class="sec-head"><span class="eyebrow">Your Notes</span><h2>Notes</h2></div><div class="lines">' + '<div></div>' * 19 + '</div></section>'
 
 
+TIGHT = {
+    1: 'font-size:8.25pt;line-height:1.5',
+    2: 'font-size:7.95pt;line-height:1.46',
+    3: 'font-size:7.7pt;line-height:1.42',
+}
+
+
+def tight_css(t):
+    out = []
+    for sid, lvl in t.items():
+        sel = f'[data-sec="{sid}"]'
+        out.append(f'{sel}{{{TIGHT[lvl]}}}{sel} h3{{margin-top:{11 - 2 * lvl}pt}}{sel} p{{margin-bottom:{6 - lvl}pt}}'
+                   f'{sel} td{{padding-top:{3.6 - .4 * lvl}pt;padding-bottom:{3.6 - .4 * lvl}pt}}{sel} .tip{{margin:{7 - lvl}pt 0}}'
+                   f'{sel} .step{{margin-top:{12 - 2 * lvl}pt}}{sel} .lede{{font-size:{9.4 - .3 * lvl}pt}}')
+    return ''.join(out)
+
+
+def page_fills(pdf_path):
+    """How far down each page the text reaches (0 to 1), ignoring the footer."""
+    fills = []
+    with pdfplumber.open(pdf_path) as pdf:
+        for pg in pdf.pages:
+            top, bottom = 0.6 * 72, pg.height - 0.72 * 72
+            ws = [w for w in pg.extract_words() if w['bottom'] < bottom]
+            fills.append(max([(w['bottom'] - top) / (bottom - top) for w in ws] or [0]))
+    return fills
+
+
 def assemble(doc, cov, wel, pages, backpage, pad):
     body = ''.join(doc.parts)
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{doc.short} · Rob Vettese</title><style>{CSS.replace('__DOCNAME__', doc.short.replace(chr(39), '\\2019'))}</style></head>
+    for sid in getattr(doc, 'flow', set()):
+        body = body.replace(f'<section class="section" data-sec="{sid}">', f'<section class="section flowon" data-sec="{sid}">')
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{doc.short} · Rob Vettese</title><style>{CSS.replace('__DOCNAME__', doc.short.replace(chr(39), '\\2019'))}{tight_css(getattr(doc, 'tight', {}))}</style></head>
 <body><span class="docname">{doc.short}</span>{cov}{wel}{toc(doc, pages).replace('</section>', getattr(doc, 'toc_extra', '') + '</section>')}{body}{notes_page() * pad}{backpage}</body></html>'''
 
 
@@ -268,19 +335,36 @@ def find_pages(pdf_path, doc):
 
 
 async def build(doc, cov, wel, backpage, filename):
+    """Render, then tighten any section whose last page is only a short spill, so sections end cleanly in print."""
     path = os.path.join(OUT, filename)
-    pages, pad = {}, 0
-    for _ in range(3):
-        await render(assemble(doc, cov, wel, pages, backpage, pad), path)
+    doc.tight, doc.flow = {}, set()
+    pages = {}
+    for _ in range(8):
+        await render(assemble(doc, cov, wel, pages, backpage, 0), path)
         found, n = find_pages(path, doc)
-        need_pad = (-n) % 4
-        if found == pages and need_pad == 0:
-            break
+        fills = page_fills(path)
+        starts = [(found[sid], sid) for sid, *_ in doc.sections if sid in found]
+        changed = found != pages
         pages = found
-        pad += need_pad
+        for i, (p0, sid) in enumerate(starts):
+            end = (starts[i + 1][0] if i + 1 < len(starts) else n) - 1   # last page of this section
+            if end > p0 and fills[end - 1] < .5:
+                last = i + 1 == len(starts)
+                if doc.tight.get(sid, 0) < (3 if last else 2):
+                    doc.tight[sid] = doc.tight.get(sid, 0) + 1
+                    changed = True
+                elif not last and starts[i + 1][1] not in doc.flow:
+                    doc.flow.add(starts[i + 1][1])   # let the next section start on the spill page
+                    changed = True
+        if not changed:
+            break
+    pad = (-n) % 4
+    if pad:
+        await render(assemble(doc, cov, wel, pages, backpage, pad), path)
     found, n = find_pages(path, doc)
-    missing = [s for s in pages if s not in found]
-    print(filename, n, 'pages', 'pad', pad, 'toc', pages, 'missing', missing)
+    fills = page_fills(path)
+    print(filename, n, 'pages, notes', pad, 'tight', doc.tight, 'flow', doc.flow)
+    print('  fills', ' '.join(f'{i + 1}:{f:.2f}' for i, f in enumerate(fills)))
     return path
 
 

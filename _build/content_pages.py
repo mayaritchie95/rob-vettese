@@ -93,10 +93,10 @@ def run(b):
         ("i-chart", "Marketing Strategy", "How I market your home, step by step", "marketing-strategy.html"),
         ("i-home", "Property Tax Calculator", "Useful when you're planning your next move", "mortgage-calculator.html#taxcalc")])}
 </section>'''
-    split_selling = split('sell.jpg', 'Why Work With Me', 'Priced Right, Presented Well', '<p>Much of a sale is decided before the first showing: the price, the preparation and the first impression online.</p><ul class="dots"><li>A market analysis built on real sales near you</li><li>A room-by-room prep plan, and help finding trades</li><li>Professional photos, video, floor plans and social media</li><li>Honest feedback and regular updates while you\'re listed</li></ul><div class="btns"><a href="marketing-strategy.html" class="btn">See the Marketing Plan<svg><use href="#i-arrow"/></svg></a></div>', alt='Exterior of a modern farmhouse-style home')
+    split_selling = split('sell.jpg', 'Why Work With Me', 'Priced Right, Presented Well', '<p>Much of a sale is decided before the first showing: the price, the preparation and the first impression online.</p><ul class="dots"><li>A 100% list-to-sell ratio in 2026</li><li>A market analysis built on real sales near you</li><li>A room-by-room prep plan, and help finding trades</li><li>Professional photos, video, floor plans and social media</li><li>Honest feedback and regular updates while you\'re listed</li></ul><div class="btns"><a href="marketing-strategy.html" class="btn">See the Marketing Plan<svg><use href="#i-arrow"/></svg></a></div>', alt='Exterior of a modern farmhouse-style home')
     bands_selling = band_steps('Step by Step', 'The Selling Process', None, [("Pricing Consultation", "We walk through your home, talk about your goals and timing, and I prepare a market analysis with a realistic price range for today's market."),
         ("Get Market-Ready", "We decide what's worth doing before you list, and what isn't. If you need trades or a stager, I can connect you with people I trust."),
-        ("Launch the Marketing", "Professional photos, video, floor plans, MLS® and realtor.ca, social media and agent outreach, all ready on day one."),
+        ("Launch the Marketing", "A marketing plan tailored to your home, drawing on professional photos and video, floor plans, MLS® and realtor.ca, social media and agent outreach."),
         ("Showings and Feedback", "Buyer agents book through an online system, you approve each time, and I share feedback so we can adjust if needed."),
         ("Offers and Negotiation", "We review every offer together, line by line, and I negotiate the best terms: price, deposit, conditions and closing date."),
         ("Sold to Closed", "Your lawyer takes the lead on closing, and I stay with you through conditions, buyer visits and closing day.")]) + split_selling + quote_band('listing-2.jpg', "One of the things we appreciated most was his honest advice on pricing our home realistically for the current market.", "Teresa B. · Seller, Ridgeway") + faq_section(SELLER_FAQ)
@@ -140,6 +140,7 @@ def run(b):
 <h2>Hi, I'm Rob</h2>
 <p>Buying, selling, or investing in property is one of the biggest decisions you'll make, and you deserve an advisor who brings both experience and perspective.</p>
 <p>My real estate career began in 2017, when I started as a Leasing Representative at Orangelist while earning my Business Administration degree from Brock University. I became a licensed REALTOR® in 2020, and since then I've guided over 100 clients through a wide range of transactions, from first homes to luxury sales, earning several awards for my sales achievements.</p>
+<p>In 2026, I had a 100% list-to-sell ratio.</p>
 </section>
 <section class="blk prose rv-up"><h2>How I Work</h2>
 <p>As an investor myself, I look at every deal through both a practical and a financial lens. I make sure you understand each step, so you can move forward with confidence.</p>
@@ -231,8 +232,8 @@ def run(b):
 
     # ------------------------------------------------------------ MARKETING
     body = f'''<section class="blk prose rv-up"><h2>How I Market Your Home</h2>
-<p>Today's buyers find homes on their phones, so that's where I put yours. I offer a full marketing package, not just a sign and an MLS® entry, and every listing starts with a pricing strategy built on real sales.</p></section>
-<section class="blk"><h2>Luxury Listings</h2><p style="font-size:16.5px;line-height:1.75;margin-top:14px">Luxury listings also get cinematic video, lifestyle storytelling about the home and the area, and targeted outreach to out-of-town buyers from the GTA and beyond.</p></section>
+<p>Today's buyers find homes on their phones, so that's where I put yours. I offer a full listing package, not just a sign and an MLS® entry, and we'll choose the pieces that fit your home. It all starts with a pricing strategy built on real sales.</p></section>
+<section class="blk"><h2>Luxury Listings</h2><p style="font-size:16.5px;line-height:1.75;margin-top:14px">For luxury listings, I can also add cinematic video, lifestyle storytelling about the home and the area, and targeted outreach to out-of-town buyers from the GTA and beyond.</p></section>
 <section class="blk"><h2>From Prep to Offers</h2>
 {steps([("Price It Right", "A comparative market analysis sets a price that brings buyers in during the first two weeks, when interest is highest."),
         ("Prepare and Stage", "A room-by-room plan, from decluttering and small repairs to a full stage, partial stage or a simple consult."),
@@ -240,7 +241,7 @@ def run(b):
         ("Showings and Feedback", "Buyer agents book online, you approve each time, and I share feedback so we can adjust if needed."),
         ("Offers", "Set offer date or offers any time, chosen for your home and the market. We review every offer together.")])}
 </section>'''
-    bands_mk = band_cards('What\'s Included', 'The Marketing Package', 'Every listing gets the full package, not just a sign and an MLS® entry.', [("i-val", "Professional Photography", "Edited and ready for every platform."),
+    bands_mk = band_cards('What\'s Included', 'The Marketing Package', 'I offer a full listing package, and we\'ll choose what fits your home and your goals.', [("i-val", "Professional Photography", "Edited and ready for every platform."),
          ("i-search", "Video Walkthrough", "Built for Instagram Reels and short-form video."),
          ("i-pin", "Drone Photos and Video", "The lot, the neighbourhood and nearby water or wine country."),
          ("i-area", "Floor Plans", "So buyers understand the layout before they visit."),
@@ -250,7 +251,7 @@ def run(b):
          ("i-bell", "Open Houses and Agent Outreach", "With sign-in and follow-up, plus outreach to local agents with active buyers.")], 4)
     b.build('marketing-strategy.html', 'How I Market Your Home | Marketing Strategy | Rob Vettese',
             'Professional photos, video, drone, floor plans, MLS®, social media and RE/MAX network exposure. How Rob Vettese markets your home in Niagara and beyond.',
-            [('Sell', 'selling.html'), ('Marketing Strategy', None)], 'Marketing Strategy', 'A full marketing package, built for how buyers search today.',
+            [('Sell', 'selling.html'), ('Marketing Strategy', None)], 'Marketing Strategy', 'A full listing package, built for how buyers search today.',
             'hero-1600.jpg', body, bands=bands_mk,
             after=cta("Let's Talk About Your Home", "Book a free pricing consultation and I'll walk you through the plan for your home.",
                       A('home-evaluation.html', 'Free Home Evaluation', 'btn cream') + A('contact.html?interest=Selling', 'Book a Consultation', 'btn line-light', False)))
@@ -293,18 +294,18 @@ def run(b):
     b.build('recip.html', 'Search MLS® Listings | Niagara, Hamilton & GTA | Rob Vettese',
             'Search MLS® listings for homes for sale across Niagara, Hamilton, Burlington and the GTA with Rob Vettese, RE/MAX Niagara Realty Ltd., Brokerage.',
             [('Properties', None), ('Search Listings', None)], 'Search Listings', 'Every MLS® listing across Niagara and beyond.', None,
-            f'<div class="mrp-embed">{GUARD}<script id="mrpscript" src="{IDX_SEARCH}" async></script></div>{note}', aside=False, plain=True)
+            f'<div class="mrp-embed"><script id="mrpscript" src="{IDX_SEARCH}" async></script></div>{note}', aside=False, plain=True)
     b.build('map-search.html', 'Map Search | Homes for Sale in Niagara | Rob Vettese',
             'Explore homes for sale on a map, neighbourhood by neighbourhood, across Niagara, Hamilton, Burlington and the GTA.',
             [('Properties', 'recip.html'), ('Map Search', None)], 'Map Search', 'Explore homes for sale neighbourhood by neighbourhood.', None,
-            f'<div class="mrp-embed">{GUARD}<script id="mrpscript" src="{IDX_MAP}" async></script></div>{note}', aside=False, plain=True)
+            f'<div class="mrp-embed"><script id="mrpscript" src="{IDX_MAP}" async></script></div>{note}', aside=False, plain=True)
 
     # ------------------------------------------------------------ AREAS
     AREAS = [
         ('homes-for-sale-niagara.html', 'Niagara Region', 'areas.jpg',
          'Home for more than 12 years, with my office in St. Catharines.',
          ["The Niagara Region is made up of 12 municipalities between Lake Ontario and Lake Erie, from big-city amenities in St. Catharines and Niagara Falls to wine country, lakeside towns and rural properties.",
-          "It's where I live and work, and where most of my clients buy, sell and invest. I help families who already live here, and many who are moving from the GTA, Hamilton or Burlington for more space, a slower pace or a shorter drive to the water."],
+          "It's where I live and work, and where most of my clients buy, sell and invest. I help families who already live here, and families moving from the GTA, Hamilton or Burlington for more space, a slower pace or a shorter drive to the water."],
          [('St. Catharines', 'Niagara\'s largest city, home to Brock University, with established neighbourhoods, newer subdivisions and lakefront in Port Dalhousie.'),
           ('Niagara Falls', 'Tourism, a busy downtown core and a wide range of homes, from older character houses to newer communities.'),
           ('Niagara-on-the-Lake', 'Wine country, the historic Old Town and quieter rural roads, including estate and acreage properties.'),
@@ -332,7 +333,7 @@ def run(b):
         ('homes-for-sale-burlington.html', 'Burlington', 'listing-1.jpg',
          'Helping buyers and sellers in Burlington, including those moving between Halton and Niagara.',
          ["Burlington is in Halton Region on the north shore of Lake Ontario, with a lakefront downtown, waterfront parks and GO train service on the Lakeshore West line.",
-          "I help Burlington homeowners sell and buy, and I work with many families comparing Burlington with Hamilton or Niagara, or moving from one to the other."],
+          "I help Burlington homeowners sell and buy, and I work with families comparing Burlington with Hamilton or Niagara, or moving from one to the other."],
          [('Downtown & Lakeshore', 'Lakefront living, Spencer Smith Park and a walkable downtown.'),
           ('Aldershot', 'Established neighbourhoods in the city\'s west end, close to Hamilton.'),
           ('Alton Village', 'A newer community in north Burlington, popular with families.'),
@@ -342,12 +343,15 @@ def run(b):
          'Burlington'),
         ('homes-for-sale-gta.html', 'GTA & Markham', 'dusk-4.jpg',
          'Markham is where I grew up. I work with clients across the GTA, and with families moving between the GTA and Niagara.',
-         ["I grew up in Markham, so the GTA is familiar ground. I help clients buy and sell in Markham and across the GTA, and I work with many families timing a sale in the GTA with a purchase in Niagara, or the other way around.",
+         ["I grew up in Markham, so the GTA is familiar ground. I help clients buy and sell in Markham and across the GTA, and I work with families timing a sale in the GTA with a purchase in Niagara, or the other way around.",
           "Moving between two markets takes planning: closing dates, financing, and sometimes bridge financing to cover the gap. I'll help you line up both sides so the move goes smoothly."],
          [('Unionville', 'A historic Main Street and established neighbourhoods in central Markham.'),
           ('Cornell', 'A planned community in east Markham with newer homes and townhouses.'),
           ('Berczy Village', 'A family-oriented community in north Markham.'),
           ('Markham Village', 'The original Main Street Markham area, with older and newer homes.'),
+          ('Box Grove', 'A newer community in southeast Markham, close to Highway 407 and the Rouge Valley.'),
+          ('Legacy', 'A family-oriented community in north Markham with newer homes, parks and trails.'),
+          ('Milliken Mills', 'An established community in south Markham near Steeles Avenue, with a wide range of shops and restaurants.'),
           ('Thornhill', 'Established neighbourhoods just north of Steeles Avenue, split between Markham and Vaughan.'),
           ('Across the GTA', 'Help buying and selling across the GTA, and moving between the GTA and Niagara.')],
          'the GTA'),

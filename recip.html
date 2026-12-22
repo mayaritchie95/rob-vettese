@@ -700,6 +700,9 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 
 .home-idx{min-height:120px;margin-bottom:40px}
 
+/* anchors land below the sticky header */
+[id]{scroll-margin-top:104px}
+
 /* ---------- inner pages ---------- */
 .phero{position:relative;margin:0 12px;border-radius:24px;overflow:hidden;background:var(--navy);color:var(--cream);min-height:clamp(220px,22vw,300px);display:flex;align-items:flex-end}
 .phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -937,14 +940,7 @@ section[id],#calculator,#top{scroll-margin-top:90px}
 <main id="main">
 <section class="phero plain"><div class="wrap"><ol class="crumb"><li><a href="index.html">Home</a></li><li>Properties</li><li>Search Listings</li></ol><h1>Search Listings</h1><p>Every MLS® listing across Niagara and beyond.</p></div></section>
 
-<section class="section"><div class="wrap"><div class="mrp-embed"><script>/* Stop the MLS® search from jumping the page down to itself. Upward scrolls (e.g. back to the top of results) still work. */
-(function(){var W=window,E=Element.prototype,y=function(){return W.pageYOffset||document.documentElement.scrollTop||0},ok=function(t){if(W.__rvScroll){W.__rvScroll=0;return true}return t<=y()+4};
-var st=W.scrollTo,sb=W.scrollBy,siv=E.scrollIntoView;
-W.scrollTo=W.scroll=function(a,b){var t=typeof a==='object'&&a?a.top:b;if(t==null||ok(t))return st.apply(W,arguments)};
-W.scrollBy=function(a,b){var d=typeof a==='object'&&a?a.top:b;if(!(d>0)||W.__rvScroll)return sb.apply(W,arguments)};
-E.scrollIntoView=function(){if(ok(this.getBoundingClientRect().top+y()))return siv.apply(this,arguments)};
-var d=Object.getOwnPropertyDescriptor(E,'scrollTop');[document.documentElement,document.body].forEach(function(n){if(!n)return;Object.defineProperty(n,'scrollTop',{configurable:true,get:function(){return d.get.call(this)},set:function(v){if(ok(v))d.set.call(this,v)}})});
-if('scrollRestoration' in history)history.scrollRestoration='manual'})();</script><script id="mrpscript" src="https://idx.myrealpage.com/wps/rest/67716/l/idx2/recip/tmpl~v2,idx_v2_map_pos~43.174295648745584%7C-79.27433400000001,idx_v2_map_radius~2/-/idx.browse.searchform/in.js" async></script></div><p class="idx-note">Listing data is provided by the MLS® system and is deemed reliable but not guaranteed. Not intended to solicit buyers or sellers currently under contract.</p></div></section>
+<section class="section"><div class="wrap"><div class="mrp-embed"><script id="mrpscript" src="https://idx.myrealpage.com/wps/rest/67716/l/idx2/recip/tmpl~v2,idx_v2_map_pos~43.174295648745584%7C-79.27433400000001,idx_v2_map_radius~2/-/idx.browse.searchform/in.js" async></script></div><p class="idx-note">Listing data is provided by the MLS® system and is deemed reliable but not guaranteed. Not intended to solicit buyers or sellers currently under contract.</p></div></section>
 
 
 </main>

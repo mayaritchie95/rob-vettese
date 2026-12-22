@@ -23,7 +23,7 @@ PHONE = '+1 (416) 540-0175'
 TEL = 'tel:+14165400175'
 EMAIL = 'Robv@remaxniagara.ca'
 GBP = 'https://maps.app.goo.gl/k2gL56pMi4iX2fJy5'
-V = '20261221c'
+V = '20261222'
 GUIDES = {
     'buyers': ("Buyer's Guide", 'assets/guides/rob-vettese-buyers-guide.pdf', 'assets/guides/buyers-guide-cover.jpg', 20),
     'sellers': ("Seller's Guide", 'assets/guides/rob-vettese-sellers-guide.pdf', 'assets/guides/sellers-guide-cover.jpg', 16),
@@ -349,7 +349,7 @@ FACTS = '''<div class="facts-wrap"><div class="wrap"><ul class="facts">
 <li><b>2017</b><span>Started in real estate</span></li>
 <li><b>2020</b><span>Licensed REALTOR®</span></li>
 <li><b>100+</b><span>Clients guided</span></li>
-<li><b>Niagara &amp; GTA</b><span>Office in St. Catharines</span></li>
+<li><b>100%</b><span>List-to-sell ratio in 2026</span></li>
 </ul></div></div>'''
 
 

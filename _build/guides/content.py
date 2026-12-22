@@ -189,11 +189,11 @@ async def buyers(b):
     d.add('<h3>Ontario land transfer tax</h3>' + table(['Portion of purchase price', 'Rate'], [
         ['First $55,000', '0.5%'], ['$55,000 to $250,000', '1.0%'], ['$250,000 to $400,000', '1.5%'],
         ['$400,000 to $2,000,000', '2.0%'], ['Over $2,000,000 (one or two single-family residences)', '2.5%']], (1,)))
-    d.add('<p>Examples, with the minimum down payment for each price:</p>' + table(
+    d.add('<div class="keep"><p>Examples, with the minimum down payment for each price:</p>' + table(
         ['Price', 'Land transfer tax', 'After full first-time buyer refund', 'Minimum down payment'], [
             ['$400,000', '$4,475', '$475', '$20,000'], ['$500,000', '$6,475', '$2,475', '$25,000'],
             ['$650,000', '$9,475', '$5,475', '$40,000'], ['$800,000', '$12,475', '$8,475', '$55,000'],
-            ['$1,000,000', '$16,475', '$12,475', '$75,000']], (0, 1, 2, 3)))
+            ['$1,000,000', '$16,475', '$12,475', '$75,000']], (0, 1, 2, 3)) + '</div>')
     d.add('<p class="note">Toronto charges a second, municipal land transfer tax. Niagara municipalities do not.</p>')
     d.add('<h3>Other closing costs</h3>' + table(['Cost', 'What to know'], [
         ['Legal fees and disbursements', 'Often about $1,500 to $2,500 plus HST; get a quote'],
@@ -293,7 +293,7 @@ async def sellers(b):
     d.add('<p class="note">These timeframes are typical, not guaranteed. Your plan depends on your home, the season and the market.</p>')
     d.end()
 
-    d.section('pricing', 'Pricing your home', flow=True, lede=
+    d.section('pricing', 'Pricing your home', lede=
               'Price decides more about your sale than anything else. Set it right and you bring in buyers in the first two weeks, which is when interest is highest.')
     d.add("<h3>How I set your price</h3><p>I prepare a comparative market analysis (CMA). It looks at homes like yours that recently sold, homes on the market now and listings that expired without selling. Then I adjust for your home's size, condition, lot, upgrades and location. Your street matters, and so does your town. Almost every market behaves differently.</p>")
     d.add('<h3>Why overpricing costs you</h3>' + ul([
@@ -328,7 +328,7 @@ async def sellers(b):
     d.end()
 
     d.section('marketing', 'How I market your home',
-              "Today's buyers find homes on their phones, so that's where I put yours. I offer a full marketing package, not just a sign and an MLS® entry.")
+              "Today's buyers find homes on their phones, so that's where I put yours. I offer a full listing package, not just a sign and an MLS® entry, and we'll choose what fits your home.")
     mk = [('Professional photography', 'edited and ready for every platform'),
           ('Video walkthrough', 'built for Instagram Reels and short-form video'),
           ('Drone photos and video', 'of the lot, the neighbourhood and nearby water or wine country'),
@@ -339,7 +339,7 @@ async def sellers(b):
           ('Open houses', 'with sign-in and follow-up'),
           ('Agent outreach', 'to local agents who have active buyers')]
     d.add('<h3>Here are the services offered</h3>' + ul([f'<strong>{a}</strong> {x}' for a, x in mk]))
-    d.add(tip('Luxury Listings', 'Luxury listings also get cinematic video, lifestyle storytelling about the home and the area, and targeted outreach to out-of-town buyers from the GTA and beyond.'))
+    d.add(tip('Luxury Listings', 'For luxury listings, I can also add cinematic video, lifestyle storytelling about the home and the area, and targeted outreach to out-of-town buyers from the GTA and beyond.'))
     d.add('<h3 id="showings">Showings</h3><p>Showings are where buyers fall in love, so a few minutes of prep before each one goes a long way.</p>'
           '<div class="two keep"><div><h4>How it works</h4>' + ul([
               'Buyer agents book through an online showing system. You approve times by text or app.',
@@ -371,7 +371,7 @@ async def sellers(b):
     d.add("<h3>Conditional vs. firm</h3><p>A conditional offer gives the buyer a set number of days, often 5 to 10, to remove its conditions. Once they're removed, the deal is firm. A firm offer has no conditions from the start. It's cleaner, but buyers may offer less in exchange.</p>")
     d.end()
 
-    d.section('costs', 'What it costs to sell', flow=True, lede=
+    d.section('costs', 'What it costs to sell', lede=
               'Knowing your costs up front means you know your real number: what you walk away with. In Ontario the buyer pays land transfer tax, not the seller.')
     d.add('<h3>Common seller costs</h3>' + ul([
         'Commission, as set out in your listing agreement, plus 13% HST',
@@ -387,7 +387,7 @@ async def sellers(b):
     d.add(tip('About Taxes', "If the home is your principal residence, you generally don't pay capital gains tax on the sale. Investment properties, cottages and sellers who don't live in Canada follow different rules. Talk to your accountant and lawyer about your situation."))
     d.end()
 
-    d.section('docs', 'Documents to gather', flow=True, lede=
+    d.section('docs', 'Documents to gather', lede=
               'Having these ready before we list keeps the sale moving and answers buyers\' questions fast.')
     d.add(ul(['Latest property tax bill', 'Utility bills for the past 12 months (hydro, gas, water)',
               'Mortgage details and lender contact', 'Survey of the property, if you have one',
@@ -415,7 +415,9 @@ async def sellers(b):
         ('Keys.', 'Leave keys, garage remotes, alarm codes and manuals as your lawyer directs.'),
         ('Funds.', 'Your lawyer pays off your mortgage and the costs of sale, then sends you the balance.')]) + '</ol>')
     d.add('<p>After closing, keep your documents for tax purposes and update your address with CRA, your bank and your insurer.</p>')
-    d.add('<h3 id="faq">Frequently asked questions</h3>')
+    d.sections[-1] = ('closing', d.sections[-1][1], 'Closing day and after', [])
+    d.end()
+    d.section('faq', 'Frequently asked questions', 'Answers to the questions sellers ask me most. If yours isn\'t here, just ask.')
     for q, a in [
         ('Should I buy first or sell first?', "Selling first means you know your budget, but you may need a short-term place to live. Buying first locks in your next home, but you could end up carrying two properties. We'll weigh your finances, the market and your comfort with risk."),
         ('When is the best time to sell in Niagara?', "Spring usually brings the most buyers, but there's also more competition. The best time is when your home is ready and the plan fits your life."),
@@ -424,7 +426,6 @@ async def sellers(b):
         ('Can I sell a home with a tenant in it?', 'Yes, but tenants have rights under Ontario law. You need to give proper notice for both showings and any request for the tenant to move out.'),
         ('How long do I have to move out after it sells?', 'You stay until closing day, which we negotiate in the offer. Most closings are 30 to 90 days out.')]:
         d.add(f'<div style="break-inside:avoid"><h4>{q}</h4><p>{a}</p></div>')
-    d.sections[-1] = ('closing', d.sections[-1][1], 'Closing day and after', [('faq', 'Frequently asked questions')])
     d.end()
 
     quotes = ('<div style="margin-top:12pt;padding-top:10pt;border-top:.6pt solid var(--line)"><span class="eyebrow">What My Clients Say</span><div style="height:6pt"></div><div class="quotes">'
@@ -462,7 +463,7 @@ async def investors(b):
         '<strong>Follow the rules.</strong> Ontario\'s landlord rules, zoning and the Building Code aren\'t optional, and shortcuts tend to cost more later.']))
     d.end()
 
-    d.section('strategy', 'Set your strategy', flow=True, lede=
+    d.section('strategy', 'Set your strategy', lede=
               'Before we look at a single listing, get clear on what you want the property to do for you. The right property for one investor is the wrong one for another.')
     d.add('<h3>Answer these first</h3>' + ul([
         '<strong>What\'s the goal?</strong> Monthly income, long-term growth, a place for family, or a project you\'ll add value to.',
@@ -512,7 +513,7 @@ async def investors(b):
     d.add(tip('Cash you need to close', 'Down payment $140,000, plus land transfer tax of $10,475 and roughly $3,500 for legal, title insurance and inspection: about $154,000 before any renovation or reserve.'))
     d.end()
 
-    d.section('financing', 'Financing a rental property', flow=True, lede=
+    d.section('financing', 'Financing a rental property', lede=
               'Lenders look at rental properties differently from a home you live in. Talk to a mortgage broker who works with investors before you start shopping.')
     d.add(ul([
         '<strong>Down payment:</strong> for a property you won\'t live in, lenders generally require at least 20%. Mortgage default insurance usually isn\'t available for these purchases.',
@@ -532,7 +533,7 @@ async def investors(b):
     d.sections[-1] = ('financing', d.sections[-1][1], 'Financing and closing costs', [('closingcosts', 'Closing costs on a rental')])
     d.end()
 
-    d.section('tax', 'Taxes to plan for', flow=True, lede='Tax rules for rental property are detailed, and they change. Use this as a checklist of questions for your accountant.')
+    d.section('tax', 'Taxes to plan for', lede='Tax rules for rental property are detailed, and they change. Use this as a checklist of questions for your accountant.')
     d.add(ul(['<strong>Rental income is taxable.</strong> Report it every year. Many expenses, such as mortgage interest, property tax, insurance, repairs and management, can be deducted.',
               '<strong>Repairs vs. improvements.</strong> A repair is usually deducted in the year you pay it. An improvement that lasts is usually claimed over time.',
               '<strong>Selling.</strong> The gain on a rental property is generally taxable when you sell, and depreciation you claimed may be taxed back.',
@@ -541,7 +542,7 @@ async def investors(b):
               '<strong>Keep records.</strong> Receipts, leases and a separate bank account make tax time, and any audit, much easier.']))
     d.end()
 
-    d.section('units', 'Adding a second or third unit', flow=True, lede=
+    d.section('units', 'Adding a second or third unit', lede=
               'Ontario now allows up to three residential units on many urban lots, such as a main home, a basement unit and a garden or garage suite. Done properly, an added unit can change a property\'s numbers.')
     d.add(ul(['<strong>Check zoning first.</strong> Each municipality sets its own details, such as size, setbacks and parking. Confirm with the municipality before you buy with a plan to add units.',
               '<strong>Get a building permit.</strong> Building Code requirements cover fire separation, safe exits, ceiling heights, smoke and carbon monoxide alarms, and more.',
@@ -595,7 +596,7 @@ async def investors(b):
         ('Days 61 to 90', 'Offer and close', 'Write an offer with the right conditions, review leases and permits, arrange landlord insurance, and plan your first tenancy.')]) + '</ul>')
     d.end()
 
-    d.section('mistakes', 'Common investor mistakes', flow=True)
+    d.section('mistakes', 'Common investor mistakes')
     d.add(table(['Mistake', 'What to do instead'], [
         ['Buying on future appreciation alone', 'Make sure the property works on today\'s numbers'],
         ['Leaving out vacancy, repairs and reserves', 'Count every cost, even the irregular ones'],
